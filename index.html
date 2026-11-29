@@ -456,16 +456,25 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, opacity 0.25s;
     }
 
-    .btn-apply-unique:hover {
+    .btn-apply-unique:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 9px 22px rgba(245, 0, 87, 0.38);
       filter: brightness(1.04);
     }
 
-    .btn-apply-unique:active { transform: scale(0.98); }
+    .btn-apply-unique:active:not(:disabled) { transform: scale(0.98); }
+
+    /* শর্তে টিক না দিলে বাটন হালকা ও নিষ্ক্রিয় থাকবে; টিক দিলেই উজ্জ্বল ও চালু হবে */
+    .btn-apply-unique:disabled {
+      opacity: 0.38;
+      filter: grayscale(45%);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
 
     /* ==================== SUB-PAGE HEADERS ==================== */
     .page-header {
@@ -940,27 +949,31 @@
       margin-bottom: 4px;
     }
 
-    .terms-scroll-box {
-      max-height: 195px;
-      overflow-y: auto;
+    /* ১০টি শর্তের জন্য বড় ও খোলামেলা বক্স */
+    .terms-full-box {
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
       color: #334155;
-      line-height: 1.55;
+      line-height: 1.62;
     }
 
-    .terms-scroll-box ol { padding-left: 18px; }
-    .terms-scroll-box li { margin-bottom: 6px; }
-    .terms-scroll-box li strong { color: #0F172A; }
+    .terms-full-box ol { padding-left: 19px; }
+    .terms-full-box li { margin-bottom: 8px; }
+    .terms-full-box li:last-child { margin-bottom: 0; }
+    .terms-full-box li strong { color: #0F172A; }
 
     .agree-check-row {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin-top: 10px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      background: #E0F2F1;
+      border: 1px solid #B2DFDB;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       color: var(--teal-dark);
@@ -968,11 +981,12 @@
     }
 
     .agree-check-row input {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       margin-top: 2px;
       accent-color: var(--teal);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     /* ==================== CART, ORDERS & ACCOUNT ==================== */
@@ -1790,14 +1804,6 @@
             <span style="font-size:20px;color:var(--muted);">›</span>
           </div>
 
-          <!-- মোবাইল ওয়েব ব্যবহারকারীদের জন্য দোকান খোলার আবেদন কার্ড -->
-          <div class="seller-cta-card mobile-seller-wrap">
-            <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
-            <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
-            <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। মাত্র ১ মিনিটে আবেদন করুন—যাচাই শেষে আমরাই যোগাযোগ করব।</p>
-            <button class="btn-apply-unique" onclick="openSellerApplyOverlay()">✨ আবেদন করুন ›</button>
-          </div>
-
           <div class="card" id="accountLoggedOutCard">
             <div class="section-teal-title">প্রোফাইল সেটআপ করুন</div>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
@@ -1823,6 +1829,14 @@
               <button class="btn-teal-full" id="btnUpdateProfile" onclick="saveProfileForm(true)">তথ্য আপডেট সেভ করুন</button>
               <button class="btn-danger-outline" onclick="confirmDeleteAccount()">Delete Account</button>
             </div>
+          </div>
+
+          <!-- মোবাইল ভিউ: প্রোফাইল সেভ করুন কার্ডের নিচে এবং Privacy Policy ও Facebook বাটনের ওপরে -->
+          <div class="seller-cta-card mobile-seller-wrap">
+            <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
+            <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
+            <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। মাত্র ১ মিনিটে আবেদন করুন—যাচাই শেষে আমরাই যোগাযোগ করব।</p>
+            <button class="btn-apply-unique" onclick="openSellerApplyOverlay()">✨ আবেদন করুন ›</button>
           </div>
 
           <div class="dual-links">
@@ -1867,7 +1881,7 @@
         </div>
       </div>
 
-      <!-- সাপ্তাহিক হাট স্পেশাল কার্ডের ঠিক নিচে নতুন বিক্রেতা আবেদন কার্ড -->
+      <!-- সাপ্তাহিক হাট স্পেশাল কার্ডের ঠিক নিচে বিক্রেতা আবেদন কার্ড -->
       <div class="seller-cta-card">
         <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
         <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
@@ -2179,24 +2193,8 @@
         </div>
 
         <div class="card">
-          <div class="section-teal-title" style="margin-bottom:10px;">২. পেমেন্ট (ব্যাংক) তথ্য</div>
-          <div class="form-2col">
-            <div>
-              <label class="field-label">ব্যাংকের নাম *</label>
-              <input id="appBankName" class="field-input" type="text" placeholder="যেমন: ইসলামী ব্যাংক / ডাচ-বাংলা" />
-            </div>
-            <div>
-              <label class="field-label">ব্যাংকের ব্রাঞ্চের নাম *</label>
-              <input id="appBranchName" class="field-input" type="text" placeholder="যেমন: আগ্রাবাদ শাখা" />
-            </div>
-          </div>
-          <label class="field-label">ব্যাংক অ্যাকাউন্ট নম্বর *</label>
-          <input id="appAccountNumber" class="field-input" style="margin-bottom:0;" type="text" inputmode="numeric" placeholder="আপনার সক্রিয় ব্যাংক অ্যাকাউন্ট নম্বর লিখুন" />
-        </div>
-
-        <div class="card">
-          <div class="section-teal-title" style="margin-bottom:8px;">৩. বিক্রেতা নীতিমালা ও ১০টি শর্তাবলি</div>
-          <div class="terms-scroll-box">
+          <div class="section-teal-title" style="margin-bottom:8px;">২. বিক্রেতা নীতিমালা ও ১০টি শর্তাবলি</div>
+          <div class="terms-full-box">
             <ol>
               <li><strong>ভেজাল ও নিম্নমানের পণ্য নিষিদ্ধ:</strong> এই প্ল্যাটফর্মে কোনো ভেজাল, মেয়াদোত্তীর্ণ, নকল বা স্বাস্থ্যের জন্য ক্ষতিকর পণ্য বিক্রি করা সম্পূর্ণ নিষিদ্ধ।</li>
               <li><strong>অবৈধ ও মাদকদ্রব্য নিষিদ্ধ:</strong> বাংলাদেশের প্রচলিত আইনে নিষিদ্ধ কোনো পণ্য, অস্ত্র, চোরাই মালামাল কিংবা যেকোনো ধরনের মাদকদ্রব্য বিক্রি বা প্রচার করা যাবে না।</li>
@@ -2206,17 +2204,17 @@
               <li><strong>রিটার্ন ও অভিযোগ সমাধান:</strong> ক্রেতা পণ্য হাতে পাওয়ার ২৪ ঘণ্টার মধ্যে কোনো যৌক্তিক অভিযোগ বা রিটার্ন আবেদন করলে তা হাটের নীতিমালা অনুযায়ী সমাধান করতে হবে।</li>
               <li><strong>সঠিক মূল্য ও প্ল্যাটফর্ম চার্জ:</strong> পণ্যের ন্যায্য বাজারমূল্য নির্ধারণ করতে হবে এবং হাট কর্তৃপক্ষ নির্ধারিত প্ল্যাটফর্ম কমিশন ও পেমেন্ট উত্তোলনের নিয়ম মেনে চলতে হবে।</li>
               <li><strong>ক্রেতার তথ্যের গোপনীয়তা:</strong> ক্রেতার নাম, ফোন নম্বর ও ঠিকানা শুধুমাত্র পণ্য ডেলিভারির কাজেই ব্যবহার করা যাবে; অন্য কোনো উদ্দেশ্যে ব্যবহার বা শেয়ার করা যাবে না।</li>
-              <li><strong>তথ্যের সত্যতা:</strong> আবেদন ফরমে দেওয়া এনআইডি, ব্যাংক ও ঠিকানার সকল তথ্য সঠিক হতে হবে। কোনো ভুয়া তথ্য প্রমাণিত হলে আবেদন বা দোকান বাতিল বলে গণ্য হবে।</li>
+              <li><strong>তথ্যের সত্যতা:</strong> আবেদন ফরমে দেওয়া এনআইডি ও ঠিকানার সকল তথ্য সঠিক হতে হবে। কোনো ভুয়া তথ্য প্রমাণিত হলে আবেদন বা দোকান বাতিল বলে গণ্য হবে।</li>
               <li><strong>কর্তৃপক্ষের চূড়ান্ত সিদ্ধান্ত:</strong> যেকোনো শর্ত ভঙ্গ, প্রতারণা বা ক্রেতার সাথে অসদাচরণের প্রমাণ পাওয়া গেলে হাট কর্তৃপক্ষ পূর্ব নোটিশ ছাড়াই দোকান সাময়িক স্থগিত বা স্থায়ীভাবে বন্ধ করার পূর্ণ অধিকার সংরক্ষণ করে এবং কর্তৃপক্ষের সিদ্ধান্তই চূড়ান্ত বলে গণ্য হবে।</li>
             </ol>
           </div>
           <label class="agree-check-row">
-            <input id="appAgreeCheck" type="checkbox" />
+            <input id="appAgreeCheck" type="checkbox" onchange="toggleSellerSubmitBtn()" />
             <span>আমি উপরের সকল তথ্য সঠিক বলে ঘোষণা করছি এবং হাট (Haat)-এর ১০টি শর্তাবলি পড়ে সম্পূর্ণ সম্মতি প্রদান করছি।</span>
           </label>
         </div>
 
-        <button class="btn-apply-unique" id="btnSubmitSellerApp" style="padding:13px;font-size:15.5px;" onclick="submitSellerApplicationNow()">আবেদন জমা দিন</button>
+        <button class="btn-apply-unique" id="btnSubmitSellerApp" style="padding:13px;font-size:15.5px;" onclick="submitSellerApplicationNow()" disabled>আবেদন জমা দিন</button>
       </div>
     </div>
   </div>
@@ -2269,7 +2267,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ম্যানুয়াল লিংক কনফিগারেশন (ঐচ্ছিক)
     const MANUAL_WEEKLY_HAAT_IMAGE = "";
     const CUSTOM_LEFT_IMAGE_ADS = [];
     const CUSTOM_RIGHT_MEDIA_ADS = [];
@@ -2336,13 +2333,12 @@
     let checkoutMode = "cart";
     let checkoutItems = [];
 
-    // রিভিউ ছবি স্টেট
     let reviewSelectedFiles = [null, null, null];
     let reviewPreviewDataUrls = ["", "", ""];
     let reviewPhotoRegistry = {};
     let viewerPhotos = [];
 
-    // ==================== Back Button & Navigation State (History API) ====================
+    // ==================== Back Button & Navigation State ====================
     let navState = { depth: 0, tab: "home", overlays: [], modal: false, productId: null, priceCtx: "home" };
 
     function renderNavigationDOM() {
@@ -2621,7 +2617,7 @@
       };
     }
 
-    // ==================== Cloudinary Image Upload Helper (Same as Android App) ====================
+    // ==================== Cloudinary Image Upload Helper ====================
     function compressImageToBlob(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -2668,13 +2664,25 @@
     }
 
     // ==================== SELLER APPLICATION (WEBSITE ONLY -> vendor_applications) ====================
+    window.toggleSellerSubmitBtn = function() {
+      const chk = document.getElementById("appAgreeCheck");
+      const btn = document.getElementById("btnSubmitSellerApp");
+      if (btn && chk) {
+        btn.disabled = !chk.checked;
+      }
+    };
+
     window.openSellerApplyOverlay = function() {
+      toggleSellerSubmitBtn();
       const nextOverlays = navState.overlays.filter(x => x !== "sellerApplyOverlay");
       nextOverlays.push("sellerApplyOverlay");
       pushNavState({ overlays: nextOverlays }, false);
     };
 
     window.submitSellerApplicationNow = async function() {
+      const agreed = document.getElementById("appAgreeCheck").checked;
+      if (!agreed) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
+
       const applicantName = (document.getElementById("appName").value || "").trim();
       const shopName = (document.getElementById("appShopName").value || "").trim();
       const rawPhone = (document.getElementById("appPhone").value || "").trim();
@@ -2684,10 +2692,6 @@
       const division = (document.getElementById("appDivision").value || "").trim();
       const district = (document.getElementById("appDistrict").value || "").trim();
       const address = (document.getElementById("appAddress").value || "").trim();
-      const bankName = (document.getElementById("appBankName").value || "").trim();
-      const branchName = (document.getElementById("appBranchName").value || "").trim();
-      const accountNumber = (document.getElementById("appAccountNumber").value || "").trim();
-      const agreed = document.getElementById("appAgreeCheck").checked;
 
       if (!applicantName) return showToast("আবেদনকারীর পূর্ণ নাম লিখুন");
       if (!shopName) return showToast("আপনার প্রস্তাবিত দোকানের নাম লিখুন");
@@ -2697,10 +2701,6 @@
       if (!division) return showToast("অনুগ্রহ করে আপনার বিভাগ নির্বাচন করুন");
       if (!district) return showToast("আপনার জেলার নাম লিখুন");
       if (!address) return showToast("দোকান/ব্যবসার বিস্তারিত ঠিকানা লিখুন");
-      if (!bankName) return showToast("ব্যাংকের নাম লিখুন");
-      if (!branchName) return showToast("ব্যাংকের ব্রাঞ্চের নাম লিখুন");
-      if (!accountNumber) return showToast("ব্যাংক অ্যাকাউন্ট নম্বর লিখুন");
-      if (!agreed) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
 
       const btn = document.getElementById("btnSubmitSellerApp");
       btn.disabled = true;
@@ -2719,18 +2719,13 @@
           district,
           address,
           fullAddress: `${address}, জেলা: ${district}, ${division} বিভাগ`,
-          bankName,
-          branchName,
-          accountNumber,
           agreedTerms: true,
           status: "pending",
           source: "website",
           createdAt: serverTimestamp()
         });
 
-        // ফরম পরিষ্কার করা
-        ["appName", "appShopName", "appPhone", "appEmail", "appNid", "appDistrict",
-          "appAddress", "appBankName", "appBranchName", "appAccountNumber"].forEach(id => {
+        ["appName", "appShopName", "appPhone", "appEmail", "appNid", "appDistrict", "appAddress"].forEach(id => {
           document.getElementById(id).value = "";
         });
         document.getElementById("appDivision").value = "";
@@ -2752,8 +2747,8 @@
       } catch (e) {
         showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + e.message);
       } finally {
-        btn.disabled = false;
         btn.textContent = "আবেদন জমা দিন";
+        toggleSellerSubmitBtn();
       }
     };
 
@@ -4580,6 +4575,7 @@
     renderWeeklyHaatBannerUI();
     rebuildLeftImageAds();
     rebuildRightMediaAds();
+    toggleSellerSubmitBtn();
   </script>
 </body>
 </html>
