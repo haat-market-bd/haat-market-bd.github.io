@@ -467,7 +467,6 @@
 
     .btn-apply-unique:active:not(:disabled) { transform: scale(0.98); }
 
-    /* শর্তে টিক না দিলে বাটন হালকা ও নিষ্ক্রিয় থাকবে; টিক দিলেই উজ্জ্বল ও চালু হবে */
     .btn-apply-unique:disabled {
       opacity: 0.38;
       filter: grayscale(45%);
@@ -564,7 +563,7 @@
 
     .banner-dot.active { width: 20px; background: #fff; }
 
-    /* ==================== WEEKLY HAAT & OCCASION BANNER (2 SEPARATE CLICK TARGETS) ==================== */
+    /* ==================== WEEKLY HAAT & OCCASION BANNER ==================== */
     .weekly-card {
       margin: 10px 14px;
       border-radius: 18px;
@@ -673,7 +672,7 @@
     .cat-chip:hover { border-color: var(--teal); color: var(--teal); }
     .cat-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 
-    /* ==================== PRODUCT GRID & COMPACT APP-STYLE PRODUCT CARD ==================== */
+    /* ==================== PRODUCT GRID & CARD ==================== */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -949,7 +948,6 @@
       margin-bottom: 4px;
     }
 
-    /* ১০টি শর্তের জন্য বড় ও খোলামেলা বক্স */
     .terms-full-box {
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
@@ -1266,7 +1264,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Mobile-only seller banner inside Account */
     .mobile-seller-wrap { display: block; }
 
     /* ==================== DESKTOP FOOTER ==================== */
@@ -1728,7 +1725,6 @@
           <div class="banner-dots" id="bannerDots"></div>
         </div>
 
-        <!-- অকেশন ব্যানার (চাপ দিলে বিশেষ ডিসকাউন্ট পেজ) + নিচে সাপ্তাহিক হাট বার (চাপ দিলে শুক্রবার সাপ্তাহিক হাট) -->
         <div class="weekly-card" id="weeklyCard">
           <div class="weekly-occasion-img-box" id="weeklyOccasionImgBox" onclick="openSpecialDiscountPage()">
             <img id="weeklyOccasionImg" src="" alt="বিশেষ অফার ব্যানার" />
@@ -1811,7 +1807,7 @@
             </p>
             <input id="accNewName" class="field-input" type="text" placeholder="আপনার পূর্ণ নাম" />
             <input id="accNewPhone" class="field-input" type="tel" placeholder="মোবাইল নম্বর (যেমন: 01811223344)" />
-            <textarea id="accNewAddress" class="field-input" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা (বাসা, এলাকা, থানা, জেলা)"></textarea>
+            <textarea id="accNewAddress" class="field-input" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা (বাসা/অফিস, থানা, জেলা)"></textarea>
             <button class="btn-teal-full" id="btnSaveNewProfile" onclick="saveProfileForm(false)">প্রোফাইল সেভ করুন</button>
           </div>
 
@@ -1881,7 +1877,6 @@
         </div>
       </div>
 
-      <!-- সাপ্তাহিক হাট স্পেশাল কার্ডের ঠিক নিচে বিক্রেতা আবেদন কার্ড -->
       <div class="seller-cta-card">
         <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
         <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
@@ -2004,7 +1999,7 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAY 4: CHECKOUT ==================== -->
+  <!-- ==================== OVERLAY 4: CHECKOUT (সিটি + জেলা + থানা + অফিস/বাসার ঠিকানা) ==================== -->
   <div class="overlay-screen" id="checkoutOverlay" onclick="onOverlayBackdropClick(event, 'checkoutOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
@@ -2015,24 +2010,26 @@
       <div class="overlay-body">
         <div class="content-pad" style="padding:14px;">
           <div class="card">
-            <div class="section-teal-title">ডেলিভারি বিভাগ নির্বাচন করুন *</div>
+            <div class="section-teal-title">ডেলিভারি বিভাগ / সিটি নির্বাচন করুন *</div>
             <select id="checkoutDivisionSelect" class="field-input" style="margin-bottom:0;" onchange="onDivisionChanged()">
-              <option value="">-- বিভাগ বাছাই করুন --</option>
-              <option value="ঢাকা">ঢাকা বিভাগ</option>
-              <option value="চট্টগ্রাম">চট্টগ্রাম বিভাগ</option>
-              <option value="রাজশাহী">রাজশাহী বিভাগ</option>
-              <option value="খুলনা">খুলনা বিভাগ</option>
-              <option value="বরিশাল">বরিশাল বিভাগ</option>
-              <option value="সিলেট">সিলেট বিভাগ</option>
-              <option value="রংপুর">রংপুর বিভাগ</option>
-              <option value="ময়মনসিংহ">ময়মনসিংহ বিভাগ</option>
+              <option value="">-- বিভাগ / সিটি বাছাই করুন --</option>
+              <option value="ঢাকা সিটি">ঢাকা সিটি</option>
+              <option value="চট্টগ্রাম সিটি">চট্টগ্রাম সিটি</option>
+              <option value="রাজশাহী সিটি">রাজশাহী সিটি</option>
+              <option value="খুলনা সিটি">খুলনা সিটি</option>
+              <option value="বরিশাল সিটি">বরিশাল সিটি</option>
+              <option value="সিলেট সিটি">সিলেট সিটি</option>
+              <option value="রংপুর সিটি">রংপুর সিটি</option>
+              <option value="ময়মনসিংহ সিটি">ময়মনসিংহ সিটি</option>
             </select>
           </div>
           <div class="card">
             <div class="section-teal-title">ডেলিভারি ঠিকানা</div>
-            <input id="chkName" class="field-input" type="text" placeholder="আপনার পূর্ণ নাম" />
-            <input id="chkPhone" class="field-input" type="tel" placeholder="মোবাইল নম্বর (যেমন: 01811223344)" />
-            <textarea id="chkAddress" class="field-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা (বাসা, রোড, এলাকা, থানা)"></textarea>
+            <input id="chkName" class="field-input" type="text" placeholder="আপনার পূর্ণ নাম *" />
+            <input id="chkPhone" class="field-input" type="tel" placeholder="মোবাইল নম্বর (যেমন: 01811223344) *" />
+            <input id="chkDistrict" class="field-input" type="text" placeholder="জেলার নাম (যেমন: ঢাকা / চট্টগ্রাম / কুমিল্লা) *" oninput="onDistrictChanged()" />
+            <input id="chkThana" class="field-input" type="text" placeholder="থানা / উপজেলা (যেমন: কোতোয়ালী / সাভার) *" />
+            <textarea id="chkAddress" class="field-input" style="margin-bottom:0;" rows="2" placeholder="অফিস বা বাসার ঠিকানা (বাসা/অফিস নং, রোড, এলাকা) *"></textarea>
           </div>
           <div id="checkoutItemsContainer"></div>
           <div class="card">
@@ -2168,9 +2165,9 @@
               <input id="appNid" class="field-input" type="text" inputmode="numeric" placeholder="১০ / ১৩ / ১৭ ডিজিট" />
             </div>
             <div>
-              <label class="field-label">বিভাগ নির্বাচন করুন *</label>
+              <label class="field-label">বিভাগ / সিটি নির্বাচন করুন *</label>
               <select id="appDivision" class="field-input">
-                <option value="">-- বিভাগ বাছাই করুন --</option>
+                <option value="">-- বিভাগ / সিটি বাছাই করুন --</option>
                 <option value="ঢাকা">ঢাকা বিভাগ</option>
                 <option value="চট্টগ্রাম">চট্টগ্রাম বিভাগ</option>
                 <option value="রাজশাহী">রাজশাহী বিভাগ</option>
@@ -2280,6 +2277,15 @@
     const PROFILE_KEY = "haat_customer_profile";
     const CART_KEY = "haat_cart_items";
     const DIV_KEY = "haat_selected_division";
+    const DIST_KEY = "haat_selected_district";
+    const THANA_KEY = "haat_selected_thana";
+    const STREET_KEY = "haat_saved_street";
+
+    const BD_CITIES = [
+      "ঢাকা সিটি", "চট্টগ্রাম সিটি", "রাজশাহী সিটি", "খুলনা সিটি",
+      "বরিশাল সিটি", "সিলেট সিটি", "রংপুর সিটি", "ময়মনসিংহ সিটি"
+    ];
+
     const ALL_OVERLAYS = [
       "discountOverlay", "weeklyHaatOverlay", "productOverlay", "checkoutOverlay",
       "helpOverlay", "shopOverlay", "sellerApplyOverlay", "photoViewerOverlay"
@@ -2460,7 +2466,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2800);
+      el._t = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function escapeHtml(str) {
@@ -2483,8 +2489,63 @@
       return digits;
     }
 
-    function normalizeDivision(raw) {
+    // সিটি ও ম্যানুয়াল জেলা/শহর ম্যাচিং হেল্পার (Android CartManager-এর হুবহু লজিক)
+    function ensureCityLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const base = s.replace(/বিভাগ/g, "").replace(/সিটি/g, "").trim();
+      for (const city of BD_CITIES) {
+        if (city === s || city.replace(/সিটি/g, "").trim() === base) return city;
+      }
+      return s;
+    }
+
+    function formatAreaDisplay(raw) {
       return String(raw || "").replace(/বিভাগ/g, "").trim();
+    }
+
+    function normalizeArea(raw) {
+      let s = String(raw || "").trim().toLowerCase()
+        .replace(/বিভাগ/g, "")
+        .replace(/সিটি/g, "")
+        .replace(/শহর/g, "")
+        .replace(/সদর/g, "")
+        .replace(/জেলা/g, "")
+        .replace(/উপজেলা/g, "")
+        .replace(/থানা/g, "")
+        .replace(/\bcity\b/g, "")
+        .replace(/\bdivision\b/g, "")
+        .replace(/\bdistrict\b/g, "")
+        .replace(/\bsadar\b/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (s === "dhaka") return "ঢাকা";
+      if (s === "chattogram" || s === "chittagong" || s === "ctg") return "চট্টগ্রাম";
+      if (s === "rajshahi") return "রাজশাহী";
+      if (s === "khulna") return "খুলনা";
+      if (s === "barishal" || s === "barisal") return "বরিশাল";
+      if (s === "sylhet") return "সিলেট";
+      if (s === "rangpur") return "রংপুর";
+      if (s === "mymensingh") return "ময়মনসিংহ";
+      return s;
+    }
+
+    function areasMatch(a, b) {
+      if (!a || !b) return false;
+      if (a === b) return true;
+      if (a.length >= 2 && b.length >= 2) {
+        return a.includes(b) || b.includes(a);
+      }
+      return false;
+    }
+
+    function buildFormattedAddress(street, thana, district) {
+      const parts = [];
+      if (street && street.trim()) parts.push(street.trim());
+      if (thana && thana.trim()) parts.push("থানা: " + thana.trim());
+      if (district && district.trim()) parts.push("জেলা: " + district.trim());
+      return parts.join(", ");
     }
 
     function javaHashCode(str) {
@@ -2745,14 +2806,19 @@
         `;
         pushNavState({ overlays: [], modal: true }, true);
       } catch (e) {
-        showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + e.message);
+        const msg = String(e.message || "");
+        if (msg.toLowerCase().includes("permission")) {
+          showToast("সার্ভার পারমিশন এরর: Firebase Firestore Rules-এ vendor_applications চালু করুন।");
+        } else {
+          showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + msg);
+        }
       } finally {
         btn.textContent = "আবেদন জমা দিন";
         toggleSellerSubmitBtn();
       }
     };
 
-    // ==================== Local Profile & Cart ====================
+    // ==================== Local Profile, Saved Location & Cart ====================
     function getLocalProfile() {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; }
     }
@@ -2767,14 +2833,29 @@
       localStorage.setItem(CART_KEY, JSON.stringify(items));
       updateCartBadge(animate);
     }
-    function getSavedDivision() { return localStorage.getItem(DIV_KEY) || ""; }
-    function saveSelectedDivision(div) { localStorage.setItem(DIV_KEY, normalizeDivision(div)); }
+    function getSavedDivision() { return ensureCityLabel(localStorage.getItem(DIV_KEY) || ""); }
+    function saveSelectedDivision(div) { localStorage.setItem(DIV_KEY, ensureCityLabel(div)); }
+    function getSavedDistrict() { return localStorage.getItem(DIST_KEY) || ""; }
+    function saveSelectedDistrict(dist) { localStorage.setItem(DIST_KEY, String(dist || "").trim()); }
+    function getSavedThana() { return localStorage.getItem(THANA_KEY) || ""; }
+    function saveSelectedThana(thana) { localStorage.setItem(THANA_KEY, String(thana || "").trim()); }
+    function getSavedStreet() { return localStorage.getItem(STREET_KEY) || ""; }
+    function saveStreet(street) { localStorage.setItem(STREET_KEY, String(street || "").trim()); }
 
-    function getItemDeliveryCost(item, customerDivision = "") {
+    function getItemDeliveryCost(item, customerDivision = "", customerDistrict = "") {
       if (item.freeDelivery) return 0;
-      const prodDiv = normalizeDivision(item.deliveryDivision);
-      const custDiv = normalizeDivision(customerDivision);
-      if (prodDiv && custDiv && prodDiv === custDiv) return Number(item.divisionDeliveryCharge || 0);
+      const prodArea = normalizeArea(item.deliveryDivision);
+      const custDiv = normalizeArea(customerDivision);
+      const custDist = normalizeArea(customerDistrict);
+
+      if (prodArea) {
+        if (custDist) {
+          if (areasMatch(prodArea, custDist)) return Number(item.divisionDeliveryCharge || 0);
+        } else if (custDiv && areasMatch(prodArea, custDiv)) {
+          return Number(item.divisionDeliveryCharge || 0);
+        }
+      }
+
       if (Number(item.allBangladeshDeliveryCharge) > 0) return Number(item.allBangladeshDeliveryCharge);
       if (Number(item.deliveryCharge) > 0) return Number(item.deliveryCharge);
       return Number(item.divisionDeliveryCharge || 0);
@@ -3332,13 +3413,14 @@
       const hasDiscount = pricing.oldPrice > pricing.price && pricing.disc > 0;
       const showNew = isNewProduct(p);
 
-      const cleanDelDiv = normalizeDivision(p.deliveryDivision);
+      const displayArea = formatAreaDisplay(p.deliveryDivision);
       const allBdCharge = p.allBangladeshDeliveryCharge > 0 ? p.allBangladeshDeliveryCharge : p.deliveryCharge;
       let delPillHtml = "";
       if (p.freeDelivery) {
         delPillHtml = `<span class="del-pill free">FREE DELIVERY</span>`;
-      } else if (cleanDelDiv) {
-        delPillHtml = `<span class="del-pill paid">${escapeHtml(cleanDelDiv)} ৳${formatPrice(p.divisionDeliveryCharge)} • দেশ ৳${formatPrice(allBdCharge)}</span>`;
+      } else if (displayArea) {
+        const localRateTxt = p.divisionDeliveryCharge <= 0 ? "ফ্রি" : ("৳" + formatPrice(p.divisionDeliveryCharge));
+        delPillHtml = `<span class="del-pill paid">${escapeHtml(displayArea)} ${localRateTxt} • দেশ ৳${formatPrice(allBdCharge)}</span>`;
       } else if (allBdCharge > 0) {
         delPillHtml = `<span class="del-pill paid">ডেলিভারি: ৳${formatPrice(allBdCharge)}</span>`;
       }
@@ -3495,18 +3577,18 @@
       const p = activeProduct;
       if (!p) return;
       const hasDiscount = p.regularPrice > p.price && p.discountPercent > 0;
-      const hasDivRate = Boolean(p.deliveryDivision) && (p.divisionDeliveryCharge > 0 || p.allBangladeshDeliveryCharge > 0);
+      const displayArea = formatAreaDisplay(p.deliveryDivision);
+      const hasAreaRate = Boolean(displayArea) && (p.divisionDeliveryCharge >= 0 || p.allBangladeshDeliveryCharge > 0);
       const effAllBd = p.allBangladeshDeliveryCharge > 0 ? p.allBangladeshDeliveryCharge : p.deliveryCharge;
 
       let delBadge = "FREE DELIVERY";
       let delDetail = "";
-      if (!p.freeDelivery && (hasDivRate || effAllBd > 0)) {
-        if (hasDivRate) {
-          const cleanDiv = normalizeDivision(p.deliveryDivision);
+      if (!p.freeDelivery && (hasAreaRate || effAllBd > 0)) {
+        if (displayArea) {
           const divTxt = p.divisionDeliveryCharge <= 0 ? "ফ্রি" : ("৳" + formatPrice(p.divisionDeliveryCharge));
           const allTxt = effAllBd <= 0 ? divTxt : ("৳" + formatPrice(effAllBd));
-          delBadge = `${cleanDiv} ${divTxt}`;
-          delDetail = `${cleanDiv} বিভাগে ডেলিভারি: ${divTxt}<br/>সারা বাংলাদেশ ডেলিভারি: ${allTxt}`;
+          delBadge = `${displayArea} ${divTxt}`;
+          delDetail = `${displayArea}-এ ডেলিভারি: ${divTxt}<br/>সারা বাংলাদেশ ডেলিভারি: ${allTxt}`;
         } else {
           delBadge = `ডেলিভারি: ৳${formatPrice(effAllBd)}`;
           delDetail = `সারা বাংলাদেশ ডেলিভারি: ৳${formatPrice(effAllBd)}`;
@@ -3923,12 +4005,13 @@
       }
 
       const savedDiv = getSavedDivision();
+      const savedDist = getSavedDistrict();
       let subTotal = 0;
       let delTotal = 0;
       container.innerHTML = items.map((item, idx) => {
         const rowTotal = item.unitPrice * item.quantity;
         subTotal += rowTotal;
-        delTotal += getItemDeliveryCost(item, savedDiv);
+        delTotal += getItemDeliveryCost(item, savedDiv, savedDist);
         const metaParts = [item.shopName];
         if (item.selectedSize) metaParts.push("Size: " + item.selectedSize);
         if (item.selectedColor) metaParts.push("Color: " + item.selectedColor);
@@ -3972,7 +4055,7 @@
       renderCart();
     };
 
-    // ==================== CHECKOUT ====================
+    // ==================== CHECKOUT (সিটি + জেলা + থানা + অফিস/বাসার ঠিকানা) ====================
     window.openCheckout = function(mode) {
       checkoutMode = mode;
       if (mode === "cart") checkoutItems = getCart();
@@ -3980,7 +4063,9 @@
       const prof = getLocalProfile();
       document.getElementById("chkName").value = prof.name || "";
       document.getElementById("chkPhone").value = prof.phone || "";
-      document.getElementById("chkAddress").value = prof.address || "";
+      document.getElementById("chkDistrict").value = getSavedDistrict() || "";
+      document.getElementById("chkThana").value = getSavedThana() || "";
+      document.getElementById("chkAddress").value = getSavedStreet() || prof.address || "";
       document.getElementById("checkoutDivisionSelect").value = getSavedDivision() || "";
       renderCheckoutBill();
       const nextOverlays = navState.overlays.filter(x => x !== "checkoutOverlay");
@@ -3994,6 +4079,12 @@
       renderCheckoutBill();
     };
 
+    window.onDistrictChanged = function() {
+      const dist = (document.getElementById("chkDistrict").value || "").trim();
+      saveSelectedDistrict(dist);
+      renderCheckoutBill();
+    };
+
     window.togglePayNote = function() {
       const val = document.querySelector('input[name="payMethod"]:checked')?.value;
       document.getElementById("mobilePayNote").style.display = val === "bKash / Nagad" ? "block" : "none";
@@ -4001,11 +4092,12 @@
 
     function renderCheckoutBill() {
       const selectedDiv = document.getElementById("checkoutDivisionSelect").value;
+      const selectedDist = (document.getElementById("chkDistrict").value || "").trim();
       let totalProd = 0;
       let totalDel = 0;
       document.getElementById("checkoutItemsContainer").innerHTML = checkoutItems.map(item => {
         const pTotal = item.unitPrice * item.quantity;
-        const dCost = getItemDeliveryCost(item, selectedDiv);
+        const dCost = getItemDeliveryCost(item, selectedDiv, selectedDist);
         totalProd += pTotal;
         totalDel += dCost;
         const meta = [];
@@ -4038,27 +4130,38 @@
     }
 
     window.placeOrderNow = async function() {
-      const selectedDiv = document.getElementById("checkoutDivisionSelect").value;
+      const selectedDiv = ensureCityLabel(document.getElementById("checkoutDivisionSelect").value);
       const custName = document.getElementById("chkName").value.trim();
       const custPhone = document.getElementById("chkPhone").value.trim();
-      const custAddress = document.getElementById("chkAddress").value.trim();
+      const custDistrict = document.getElementById("chkDistrict").value.trim();
+      const custThana = document.getElementById("chkThana").value.trim();
+      const custStreet = document.getElementById("chkAddress").value.trim();
       const paymentMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "Cash on Delivery";
 
-      if (!selectedDiv) return showToast("অনুগ্রহ করে আপনার ডেলিভারি বিভাগ নির্বাচন করুন");
+      if (!selectedDiv) return showToast("অনুগ্রহ করে আপনার ডেলিভারি বিভাগ / সিটি নির্বাচন করুন");
       if (!custName) return showToast("আপনার নাম লিখুন");
       if (normalizePhone(custPhone).length < 10) return showToast("সঠিক মোবাইল নম্বর লিখুন");
-      if (!custAddress) return showToast("সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন");
+      if (!custDistrict) return showToast("আপনার জেলার নাম লিখুন");
+      if (!custThana) return showToast("আপনার থানা / উপজেলার নাম লিখুন");
+      if (!custStreet) return showToast("আপনার অফিস বা বাসার ঠিকানা লিখুন");
+
+      saveSelectedDivision(selectedDiv);
+      saveSelectedDistrict(custDistrict);
+      saveSelectedThana(custThana);
+      saveStreet(custStreet);
+
+      const formattedAddr = buildFormattedAddress(custStreet, custThana, custDistrict);
 
       const btn = document.getElementById("btnConfirmOrder");
       btn.disabled = true;
       btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
       try {
-        const acc = await autoCreateOrUpdateAccount(custName, custPhone, custAddress);
+        const acc = await autoCreateOrUpdateAccount(custName, custPhone, formattedAddr);
         const trackingIds = [];
         for (const item of checkoutItems) {
           const prodTotal = item.unitPrice * item.quantity;
-          const delCharge = getItemDeliveryCost(item, selectedDiv);
+          const delCharge = getItemDeliveryCost(item, selectedDiv, custDistrict);
           const grandTotal = prodTotal + delCharge;
           const sellerCode = generateSellerCode(item.vendorId);
           const random5 = 10000 + Math.floor(Math.random() * 90000);
@@ -4079,12 +4182,14 @@
             quantity: item.quantity,
             productTotal: prodTotal,
             deliveryDivision: selectedDiv,
+            deliveryDistrict: custDistrict,
+            deliveryThana: custThana,
             deliveryCharge: delCharge,
             totalAmount: grandTotal,
             customerId: acc.uid,
             customerName: acc.name,
             customerPhone: acc.phone,
-            customerAddress: `${acc.address} (${selectedDiv} বিভাগ)`,
+            customerAddress: `${formattedAddr} (${selectedDiv})`,
             paymentMethod,
             status: "pending",
             createdAt: serverTimestamp()
