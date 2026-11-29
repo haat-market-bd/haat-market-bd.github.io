@@ -369,6 +369,104 @@
     .side-cat-btn:hover { background: var(--teal-soft); color: var(--teal-dark); }
     .side-cat-btn.active { background: var(--teal); color: #fff; }
 
+    /* ==================== SELLER APPLICATION PROMO CARD & UNIQUE BUTTON ==================== */
+    .seller-cta-card {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FFF8F1 60%, #E0F2F1 100%);
+      border: 1.5px solid #FFCCBC;
+      border-radius: 16px;
+      padding: 15px 14px;
+      box-shadow: 0 6px 20px rgba(245, 114, 36, 0.12);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .seller-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1px solid #FFCC80;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .seller-cta-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .seller-cta-card p {
+      font-size: 12.6px;
+      color: #475569;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .seller-perks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .seller-perks li {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1E293B;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .seller-perks li span.chk {
+      color: var(--teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .seller-cta-note {
+      font-size: 11.8px;
+      color: #64748B;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .btn-apply-unique {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(100deg, #FF6D00 0%, #F50057 52%, #7B1FA2 100%);
+      box-shadow: 0 6px 16px rgba(245, 0, 87, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .btn-apply-unique:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(245, 0, 87, 0.38);
+      filter: brightness(1.04);
+    }
+
+    .btn-apply-unique:active { transform: scale(0.98); }
+
     /* ==================== SUB-PAGE HEADERS ==================== */
     .page-header {
       background: #fff;
@@ -471,7 +569,6 @@
       box-shadow: 0 7px 20px rgba(245, 114, 36, 0.32);
     }
 
-    /* অকেশন ছবি: কোনো কালো বর্ডার ছাড়া পুরো প্রস্থ জুড়ে বসবে, ছবি না থাকলে হাইড হয়ে সাপ্তাহিক হাট ওপরে উঠে যাবে */
     .weekly-occasion-img-box {
       display: none;
       width: 100%;
@@ -512,40 +609,11 @@
       cursor: pointer;
     }
 
-    .weekly-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .weekly-top-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .weekly-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .weekly-live-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: #FFF3E0;
-    }
-
-    .weekly-schedule {
-      font-size: 11.8px;
-      font-weight: 500;
-      color: #FFF8E1;
-      opacity: 0.96;
-    }
+    .weekly-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .weekly-top-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .weekly-title { font-size: 15.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .weekly-live-pill { font-size: 12px; font-weight: 700; color: #FFF3E0; }
+    .weekly-schedule { font-size: 11.8px; font-weight: 500; color: #FFF8E1; opacity: 0.96; }
 
     .countdown-boxes {
       display: flex;
@@ -651,12 +719,7 @@
       box-shadow: 0 2px 5px rgba(0, 105, 92, 0.25);
     }
 
-    .prod-body {
-      padding: 7px 2px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .prod-body { padding: 7px 2px 0; display: flex; flex-direction: column; gap: 3px; }
 
     .prod-title {
       font-size: 14px;
@@ -678,35 +741,11 @@
       text-overflow: ellipsis;
     }
 
-    .prod-old-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .prod-old-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .price-old { font-size: 11.5px; color: #9E9E9E; text-decoration: line-through; }
+    .price-off { font-size: 11px; font-weight: 700; background: #FFF3E0; color: #E65100; padding: 1px 6px; border-radius: 6px; }
 
-    .price-old {
-      font-size: 11.5px;
-      color: #9E9E9E;
-      text-decoration: line-through;
-    }
-
-    .price-off {
-      font-size: 11px;
-      font-weight: 700;
-      background: #FFF3E0;
-      color: #E65100;
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-
-    .prod-badges-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      margin-top: 2px;
-    }
+    .prod-badges-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 2px; }
 
     .offer-badge {
       font-size: 10.5px;
@@ -732,15 +771,8 @@
       display: inline-block;
     }
 
-    .del-pill.free {
-      background: #00897B;
-      color: #fff;
-    }
-
-    .del-pill.paid {
-      background: #ECEFF1;
-      color: #37474F;
-    }
+    .del-pill.free { background: #00897B; color: #fff; }
+    .del-pill.paid { background: #ECEFF1; color: #37474F; }
 
     .prod-bottom-row {
       display: flex;
@@ -782,26 +814,164 @@
     .btn-cart-icon:hover { background: var(--teal); border-color: var(--teal); color: #ffffff; }
     .btn-cart-icon.added { background: var(--green); border-color: var(--green); color: #ffffff; }
 
-    /* Horizontal Related Product Rows in Product Details */
+    /* Horizontal Related Product Rows */
     .related-section { margin-top: 12px; }
-    .related-heading {
-      font-size: 15.5px;
+    .related-heading { font-size: 15.5px; font-weight: 700; color: var(--teal-dark); margin-bottom: 8px; padding: 0 2px; }
+    .related-hscroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .related-hscroll::-webkit-scrollbar { display: none; }
+    .related-hscroll .prod-card { width: 170px; min-width: 170px; flex-shrink: 0; }
+
+    /* ==================== DARAZ-STYLE REVIEW CARDS & PHOTO UPLOAD ==================== */
+    .review-card {
+      background: #F8FAFB;
+      border: 1px solid #EDF2F5;
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-left { flex: 1; min-width: 0; }
+    .review-comment { font-size: 13.5px; color: #263238; line-height: 1.45; }
+    .review-meta-line { display: flex; align-items: center; gap: 7px; margin-top: 4px; flex-wrap: wrap; }
+    .review-author { font-size: 12.5px; font-weight: 700; color: #546E7A; }
+    .review-verified { font-size: 11px; color: var(--teal); margin-top: 3px; }
+
+    .review-thumbs-right { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .review-thumb-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: #ECEFF1;
+      cursor: pointer;
+      border: 1px solid #E2E8F0;
+    }
+
+    .review-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .review-more-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rev-photo-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 6px;
+    }
+
+    .rev-slot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rev-slot-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1.5px dashed #94A3B8;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      font-size: 11.5px;
+      color: #64748B;
+      position: relative;
+    }
+
+    .rev-slot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .rev-slot-clear {
+      border: none;
+      background: none;
+      color: var(--red);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==================== SELLER APPLICATION FORM OVERLAY ==================== */
+    .apply-hero {
+      background: linear-gradient(100deg, #00695C 0%, #00796B 48%, #F57224 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 105, 92, 0.22);
+    }
+
+    .apply-hero h2 { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+    .apply-hero p { font-size: 12.5px; color: #FFF8E1; line-height: 1.45; }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 10px;
+    }
+
+    @media (min-width: 520px) {
+      .form-2col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .terms-scroll-box {
+      max-height: 195px;
+      overflow-y: auto;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .terms-scroll-box ol { padding-left: 18px; }
+    .terms-scroll-box li { margin-bottom: 6px; }
+    .terms-scroll-box li strong { color: #0F172A; }
+
+    .agree-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 10px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--teal-dark);
-      margin-bottom: 8px;
-      padding: 0 2px;
+      cursor: pointer;
     }
-    .related-hscroll {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .related-hscroll::-webkit-scrollbar { display: none; }
-    .related-hscroll .prod-card {
-      width: 170px;
-      min-width: 170px;
+
+    .agree-check-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--teal);
       flex-shrink: 0;
     }
 
@@ -922,64 +1092,22 @@
       cursor: pointer;
     }
 
-    .order-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .order-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .order-prod-title { font-size: 16px; font-weight: 700; }
 
-    .status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 11px;
-      border-radius: 999px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
+    .status-pill { font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px; color: #fff; flex-shrink: 0; }
     .st-pending { background: #F57C00; }
     .st-preparing { background: #0288D1; }
     .st-shipped { background: #6A1B9A; }
     .st-delivered { background: #2E7D32; }
     .st-cancelled { background: #C62828; }
 
-    .steps-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .step-item {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 2px;
-      border-radius: 7px;
-      background: #F1F5F8;
-      color: #90A4AE;
-    }
-
+    .steps-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .step-item { text-align: center; font-size: 11px; font-weight: 600; padding: 5px 2px; border-radius: 7px; background: #F1F5F8; color: #90A4AE; }
     .step-item.done { background: var(--teal-soft); color: var(--teal-dark); }
 
-    .order-body-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .order-meta-list {
-      flex: 1;
-      min-width: 0;
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.65;
-    }
+    .order-body-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .order-meta-list { flex: 1; min-width: 0; font-size: 13px; color: #475569; line-height: 1.65; }
 
     .order-prod-thumb {
       width: 72px;
@@ -992,7 +1120,6 @@
     }
 
     .window-note { font-size: 12px; color: #E65100; font-weight: 600; margin-top: 6px; }
-
     .order-actions { display: flex; gap: 10px; margin-top: 12px; }
 
     .btn-return {
@@ -1023,30 +1150,18 @@
 
     /* Account */
     .help-banner-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-
-    .help-icon-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ECEFF1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
+    .help-icon-circle { width: 44px; height: 44px; border-radius: 50%; background: #ECEFF1; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
     .section-teal-title { font-size: 16px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
 
     .field-input {
       width: 100%;
       border: 1.2px solid #CBD5E1;
       border-radius: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text);
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       outline: none;
       background: #fff;
     }
@@ -1136,6 +1251,9 @@
       gap: 6px;
       box-shadow: var(--shadow);
     }
+
+    /* Mobile-only seller banner inside Account */
+    .mobile-seller-wrap { display: block; }
 
     /* ==================== DESKTOP FOOTER ==================== */
     .desktop-footer {
@@ -1261,21 +1379,11 @@
       flex-shrink: 0;
     }
 
-    .overlay-header.teal-head {
-      background: var(--teal);
-      color: #fff;
-      border-bottom: none;
-    }
-
+    .overlay-header.teal-head { background: var(--teal); color: #fff; border-bottom: none; }
     .overlay-header.teal-head .icon-btn { color: #fff; }
     .overlay-header.teal-head .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
-    .overlay-header.orange-head {
-      background: #E65100;
-      color: #fff;
-      border-bottom: none;
-    }
-
+    .overlay-header.orange-head { background: #E65100; color: #fff; border-bottom: none; }
     .overlay-header.orange-head .icon-btn { color: #fff; }
     .overlay-header.orange-head .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
@@ -1294,7 +1402,6 @@
     }
 
     .icon-btn:hover { background: #F1F5F9; }
-
     .overlay-body { flex: 1; overflow-y: auto; padding-bottom: 30px; }
 
     .overlay-footer {
@@ -1307,144 +1414,83 @@
       flex-shrink: 0;
     }
 
-    /* Special Discount & Weekly Haat Overlay Hero */
-    .discount-hero-box {
-      border-radius: 15px;
-      overflow: hidden;
-      background: #fff;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .discount-hero-img {
+    /* Fullscreen Photo Viewer Overlay */
+    .photo-viewer-sheet {
       width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .weekly-live-hero {
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: linear-gradient(95deg, #F57224, #00695C);
+      height: 100%;
+      background: #0F172A;
+      display: flex;
+      flex-direction: column;
       color: #fff;
-      box-shadow: var(--shadow);
     }
 
-    /* Product Details */
-    .pd-layout { display: block; }
+    .photo-viewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
 
-    .pd-main-img-box {
-      background: #fff;
-      width: 100%;
-      aspect-ratio: 1 / 0.85;
+    .photo-viewer-main {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 10px;
       overflow: hidden;
     }
 
-    .pd-main-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .pd-thumbs {
-      display: flex;
-      gap: 8px;
-      padding: 10px 14px;
-      background: #fff;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border);
+    .photo-viewer-main img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
     }
 
-    .pd-thumb {
+    .photo-viewer-strip {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px 20px;
+      overflow-x: auto;
+    }
+
+    .photo-viewer-strip img {
       width: 58px;
       height: 58px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      overflow: hidden;
-      flex-shrink: 0;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid transparent;
       cursor: pointer;
-      background: #fff;
+      opacity: 0.7;
     }
 
+    .photo-viewer-strip img.active { border-color: #4DB6AC; opacity: 1; }
+
+    /* Special Discount & Weekly Haat Overlay Hero */
+    .discount-hero-box { border-radius: 15px; overflow: hidden; background: #fff; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .discount-hero-img { width: 100%; height: auto; display: block; }
+    .weekly-live-hero { border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; background: linear-gradient(95deg, #F57224, #00695C); color: #fff; box-shadow: var(--shadow); }
+
+    /* Product Details */
+    .pd-layout { display: block; }
+    .pd-main-img-box { background: #fff; width: 100%; aspect-ratio: 1 / 0.85; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .pd-main-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .pd-thumbs { display: flex; gap: 8px; padding: 10px 14px; background: #fff; overflow-x: auto; border-bottom: 1px solid var(--border); }
+    .pd-thumb { width: 58px; height: 58px; border-radius: 10px; border: 2px solid var(--border); overflow: hidden; flex-shrink: 0; cursor: pointer; background: #fff; }
     .pd-thumb.active { border-color: var(--teal); }
     .pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
-
-    .delivery-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #E8F5E9;
-      color: #1B5E20;
-    }
-
+    .delivery-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #E8F5E9; color: #1B5E20; }
     .variant-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-    .variant-btn {
-      border: 1.5px solid #CFD8DC;
-      background: #fff;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .variant-btn { border: 1.5px solid #CFD8DC; background: #fff; color: var(--text); border-radius: 10px; padding: 7px 14px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .variant-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); }
-
     .qty-box-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      border: 1.3px solid #CFD8DC;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
+    .qty-stepper { display: inline-flex; align-items: center; border: 1.3px solid #CFD8DC; border-radius: 10px; overflow: hidden; }
     .qty-stepper button { width: 36px; height: 34px; border: none; background: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
     .qty-stepper span { min-width: 34px; text-align: center; font-weight: 700; }
-
-    .btn-shop-mini {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      background: none;
-      border: none;
-      padding: 2px 8px;
-      cursor: pointer;
-    }
-
-    .btn-add-cart {
-      flex: 1;
-      background: var(--gold);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-buy-now {
-      flex: 1;
-      background: var(--orange-bright);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-shop-mini { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700; color: var(--text); background: none; border: none; padding: 2px 8px; cursor: pointer; }
+    .btn-add-cart { flex: 1; background: var(--gold); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .btn-buy-now { flex: 1; background: var(--orange-bright); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 
     /* ==================== MODAL & TOAST ==================== */
     .modal-backdrop {
@@ -1462,11 +1508,11 @@
 
     .modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: #fff;
       border-radius: 18px;
       padding: 20px;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
@@ -1497,7 +1543,7 @@
     .empty-state { text-align: center; padding: 42px 20px; color: var(--muted); }
     .empty-state .emoji { font-size: 42px; margin-bottom: 8px; }
     .loader { text-align: center; padding: 36px; color: var(--teal); font-weight: 600; }
-    .stars { color: #F59E0B; font-size: 15px; }
+    .stars { color: #F59E0B; font-size: 14px; }
     .radio-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; }
 
     /* ==================== TABLET (680px - 959px) ==================== */
@@ -1515,6 +1561,7 @@
       .desktop-nav { display: flex; }
       .bottom-nav { display: none; }
       .desktop-footer { display: block; }
+      .mobile-seller-wrap { display: none; }
 
       .workspace-shell {
         display: grid;
@@ -1558,6 +1605,8 @@
         border-radius: 20px;
         box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
       }
+
+      .overlay-sheet.narrow-sheet { max-width: 660px; }
 
       .pd-layout {
         display: grid;
@@ -1615,7 +1664,7 @@
   <!-- ==================== 3-COLUMN WORKSPACE SHELL ==================== -->
   <div class="workspace-shell">
 
-    <!-- ========== LEFT SIDEBAR (DESKTOP): HAAT CONTROL + MANUAL IMAGE SLIDER AD ========== -->
+    <!-- ========== LEFT SIDEBAR (DESKTOP) ========== -->
     <aside class="side-column" id="leftSidebar">
       <div class="side-card">
         <div class="side-card-head">
@@ -1741,6 +1790,14 @@
             <span style="font-size:20px;color:var(--muted);">›</span>
           </div>
 
+          <!-- মোবাইল ওয়েব ব্যবহারকারীদের জন্য দোকান খোলার আবেদন কার্ড -->
+          <div class="seller-cta-card mobile-seller-wrap">
+            <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
+            <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
+            <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। মাত্র ১ মিনিটে আবেদন করুন—যাচাই শেষে আমরাই যোগাযোগ করব।</p>
+            <button class="btn-apply-unique" onclick="openSellerApplyOverlay()">✨ আবেদন করুন ›</button>
+          </div>
+
           <div class="card" id="accountLoggedOutCard">
             <div class="section-teal-title">প্রোফাইল সেটআপ করুন</div>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
@@ -1776,7 +1833,7 @@
       </section>
     </main>
 
-    <!-- ========== RIGHT SIDEBAR (DESKTOP): HAAT CONTROL + MANUAL VIDEO/IMG AD ========== -->
+    <!-- ========== RIGHT SIDEBAR (DESKTOP) ========== -->
     <aside class="side-column" id="rightSidebar">
       <div class="side-card">
         <div class="side-card-head">
@@ -1809,6 +1866,21 @@
           <a href="https://www.facebook.com/share/19zFjUBHH1/" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#1877F2;color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:7px;border-radius:9px;">f Facebook</a>
         </div>
       </div>
+
+      <!-- সাপ্তাহিক হাট স্পেশাল কার্ডের ঠিক নিচে নতুন বিক্রেতা আবেদন কার্ড -->
+      <div class="seller-cta-card">
+        <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
+        <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
+        <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। কোনো বাড়তি ঝামেলা ছাড়াই শুরু করুন আপনার নির্ভরযোগ্য অনলাইন ব্যবসা।</p>
+        <ul class="seller-perks">
+          <li><span class="chk">✓</span><span>নিজস্ব দোকানের প্রোফাইল ও আলাদা শপ আইডি</span></li>
+          <li><span class="chk">✓</span><span>মোবাইল অ্যাপেই সহজ পণ্য ও অর্ডার পরিচালনা</span></li>
+          <li><span class="chk">✓</span><span>সাপ্তাহিক হাট ও বিশেষ ছাড়ে বাড়তি বিক্রির সুযোগ</span></li>
+          <li><span class="chk">✓</span><span>সরাসরি ব্যাংক অ্যাকাউন্টে নিরাপদ পেমেন্ট সুবিধা</span></li>
+        </ul>
+        <div class="seller-cta-note">আগ্রহী হলে মাত্র ১ মিনিটে নিচের ফরমটি পূরণ করুন—যাচাই শেষে আমরাই আপনার সাথে যোগাযোগ করব।</div>
+        <button class="btn-apply-unique" onclick="openSellerApplyOverlay()">✨ আবেদন করুন ›</button>
+      </div>
     </aside>
   </div>
 
@@ -1822,6 +1894,7 @@
       <div>
         <h3>প্রয়োজনীয় লিংক</h3>
         <a href="javascript:void(0)" onclick="switchTab('home')">হোম পেজ</a>
+        <a href="javascript:void(0)" onclick="openSellerApplyOverlay()">🏪 দোকান খোলার আবেদন করুন</a>
         <a href="javascript:void(0)" onclick="openSpecialDiscountPage()">বিশেষ ডিসকাউন্ট ও অফার</a>
         <a href="javascript:void(0)" onclick="openWeeklyHaatPage()">সাপ্তাহিক হাট (শুক্রবার)</a>
         <a href="javascript:void(0)" onclick="switchTab('cart')">আমার শপিং কার্ট</a>
@@ -1858,7 +1931,7 @@
     </button>
   </nav>
 
-  <!-- ==================== OVERLAY 1: SPECIAL DISCOUNT PAGE (শুধু বিশেষ ছাড়ের পণ্য) ==================== -->
+  <!-- ==================== OVERLAY 1: SPECIAL DISCOUNT PAGE ==================== -->
   <div class="overlay-screen" id="discountOverlay" onclick="onOverlayBackdropClick(event, 'discountOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header teal-head">
@@ -1880,7 +1953,7 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAY 2: WEEKLY HAAT PAGE (শুধু শুক্রবার সকাল ১০টা - রাত ১০টা) ==================== -->
+  <!-- ==================== OVERLAY 2: WEEKLY HAAT PAGE ==================== -->
   <div class="overlay-screen" id="weeklyHaatOverlay" onclick="onOverlayBackdropClick(event, 'weeklyHaatOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header orange-head">
@@ -2043,6 +2116,125 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY 7: SELLER APPLICATION FORM (WEBSITE ONLY) ==================== -->
+  <div class="overlay-screen" id="sellerApplyOverlay" onclick="onOverlayBackdropClick(event, 'sellerApplyOverlay')">
+    <div class="overlay-sheet narrow-sheet">
+      <div class="overlay-header">
+        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <strong style="font-size:17px;">দোকান খোলার আবেদন ফরম</strong>
+        <div class="brand-logo" style="font-size:22px;cursor:default;"><span class="b1">হা</span><span class="b2">ট</span></div>
+      </div>
+      <div class="overlay-body" style="padding:14px;">
+        <div class="apply-hero">
+          <h2>হাট (Haat)-এ আপনার অনলাইন দোকান খুলুন!</h2>
+          <p>আপনার পণ্য সারা বাংলাদেশে বিক্রি ও সহজে অর্ডার পরিচালনার বিশ্বস্ত মাধ্যম ‘হাট’। নিচের সংক্ষিপ্ত ফরমটি পূরণ করে আবেদন করুন—যাচাই শেষে আমরাই আপনার সাথে যোগাযোগ করব।</p>
+        </div>
+
+        <div class="card">
+          <div class="section-teal-title" style="margin-bottom:10px;">১. ব্যক্তিগত ও দোকানের তথ্য</div>
+          <div class="form-2col">
+            <div>
+              <label class="field-label">আবেদনকারীর নাম *</label>
+              <input id="appName" class="field-input" type="text" placeholder="এনআইডি অনুযায়ী পূর্ণ নাম" />
+            </div>
+            <div>
+              <label class="field-label">দোকানের নাম *</label>
+              <input id="appShopName" class="field-input" type="text" placeholder="আপনার দোকানের নাম" />
+            </div>
+            <div>
+              <label class="field-label">মোবাইল নম্বর *</label>
+              <input id="appPhone" class="field-input" type="tel" placeholder="যেমন: 01811223344" />
+            </div>
+            <div>
+              <label class="field-label">ইমেইল ঠিকানা *</label>
+              <input id="appEmail" class="field-input" type="email" placeholder="example@gmail.com" />
+            </div>
+            <div>
+              <label class="field-label">এনআইডি (NID) নম্বর *</label>
+              <input id="appNid" class="field-input" type="text" inputmode="numeric" placeholder="১০ / ১৩ / ১৭ ডিজিট" />
+            </div>
+            <div>
+              <label class="field-label">বিভাগ নির্বাচন করুন *</label>
+              <select id="appDivision" class="field-input">
+                <option value="">-- বিভাগ বাছাই করুন --</option>
+                <option value="ঢাকা">ঢাকা বিভাগ</option>
+                <option value="চট্টগ্রাম">চট্টগ্রাম বিভাগ</option>
+                <option value="রাজশাহী">রাজশাহী বিভাগ</option>
+                <option value="খুলনা">খুলনা বিভাগ</option>
+                <option value="বরিশাল">বরিশাল বিভাগ</option>
+                <option value="সিলেট">সিলেট বিভাগ</option>
+                <option value="রংপুর">রংপুর বিভাগ</option>
+                <option value="ময়মনসিংহ">ময়মনসিংহ বিভাগ</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">জেলা *</label>
+              <input id="appDistrict" class="field-input" type="text" placeholder="যেমন: চট্টগ্রাম / ঢাকা" />
+            </div>
+            <div>
+              <label class="field-label">বিস্তারিত ঠিকানা *</label>
+              <input id="appAddress" class="field-input" type="text" placeholder="দোকান/বাসা নং, এলাকা, থানা" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-teal-title" style="margin-bottom:10px;">২. পেমেন্ট (ব্যাংক) তথ্য</div>
+          <div class="form-2col">
+            <div>
+              <label class="field-label">ব্যাংকের নাম *</label>
+              <input id="appBankName" class="field-input" type="text" placeholder="যেমন: ইসলামী ব্যাংক / ডাচ-বাংলা" />
+            </div>
+            <div>
+              <label class="field-label">ব্যাংকের ব্রাঞ্চের নাম *</label>
+              <input id="appBranchName" class="field-input" type="text" placeholder="যেমন: আগ্রাবাদ শাখা" />
+            </div>
+          </div>
+          <label class="field-label">ব্যাংক অ্যাকাউন্ট নম্বর *</label>
+          <input id="appAccountNumber" class="field-input" style="margin-bottom:0;" type="text" inputmode="numeric" placeholder="আপনার সক্রিয় ব্যাংক অ্যাকাউন্ট নম্বর লিখুন" />
+        </div>
+
+        <div class="card">
+          <div class="section-teal-title" style="margin-bottom:8px;">৩. বিক্রেতা নীতিমালা ও ১০টি শর্তাবলি</div>
+          <div class="terms-scroll-box">
+            <ol>
+              <li><strong>ভেজাল ও নিম্নমানের পণ্য নিষিদ্ধ:</strong> এই প্ল্যাটফর্মে কোনো ভেজাল, মেয়াদোত্তীর্ণ, নকল বা স্বাস্থ্যের জন্য ক্ষতিকর পণ্য বিক্রি করা সম্পূর্ণ নিষিদ্ধ।</li>
+              <li><strong>অবৈধ ও মাদকদ্রব্য নিষিদ্ধ:</strong> বাংলাদেশের প্রচলিত আইনে নিষিদ্ধ কোনো পণ্য, অস্ত্র, চোরাই মালামাল কিংবা যেকোনো ধরনের মাদকদ্রব্য বিক্রি বা প্রচার করা যাবে না।</li>
+              <li><strong>ছবি ও পণ্যের হুবহু মিল:</strong> পণ্যের যে ছবি, সাইজ, রঙ ও বিবরণ দেওয়া হবে, ক্রেতাকে ঠিক সেই মানের ও সেই পণ্যই সরবরাহ করতে হবে। ভালো পণ্যের ছবি দেখিয়ে নিম্নমানের বা ভিন্ন কোনো পণ্য পাঠানো যাবে না।</li>
+              <li><strong>দ্রুত অর্ডার কনফার্ম ও রেসপন্স:</strong> ক্রেতা অর্ডার করার সাথে সাথেই (সর্বোচ্চ কয়েক ঘণ্টার মধ্যে) অর্ডার কনফার্ম করতে হবে এবং স্টক না থাকলে পণ্যটি দ্রুত ‘স্টক শেষ’ করে রাখতে হবে।</li>
+              <li><strong>সঠিক সময়ে ডেলিভারি:</strong> প্রতিশ্রুত সময়ের মধ্যে সঠিক প্যাকেজিংসহ পণ্য ক্রেতার কাছে পৌঁছে দেওয়ার দায়িত্ব বিক্রেতাকে মেনে চলতে হবে।</li>
+              <li><strong>রিটার্ন ও অভিযোগ সমাধান:</strong> ক্রেতা পণ্য হাতে পাওয়ার ২৪ ঘণ্টার মধ্যে কোনো যৌক্তিক অভিযোগ বা রিটার্ন আবেদন করলে তা হাটের নীতিমালা অনুযায়ী সমাধান করতে হবে।</li>
+              <li><strong>সঠিক মূল্য ও প্ল্যাটফর্ম চার্জ:</strong> পণ্যের ন্যায্য বাজারমূল্য নির্ধারণ করতে হবে এবং হাট কর্তৃপক্ষ নির্ধারিত প্ল্যাটফর্ম কমিশন ও পেমেন্ট উত্তোলনের নিয়ম মেনে চলতে হবে।</li>
+              <li><strong>ক্রেতার তথ্যের গোপনীয়তা:</strong> ক্রেতার নাম, ফোন নম্বর ও ঠিকানা শুধুমাত্র পণ্য ডেলিভারির কাজেই ব্যবহার করা যাবে; অন্য কোনো উদ্দেশ্যে ব্যবহার বা শেয়ার করা যাবে না।</li>
+              <li><strong>তথ্যের সত্যতা:</strong> আবেদন ফরমে দেওয়া এনআইডি, ব্যাংক ও ঠিকানার সকল তথ্য সঠিক হতে হবে। কোনো ভুয়া তথ্য প্রমাণিত হলে আবেদন বা দোকান বাতিল বলে গণ্য হবে।</li>
+              <li><strong>কর্তৃপক্ষের চূড়ান্ত সিদ্ধান্ত:</strong> যেকোনো শর্ত ভঙ্গ, প্রতারণা বা ক্রেতার সাথে অসদাচরণের প্রমাণ পাওয়া গেলে হাট কর্তৃপক্ষ পূর্ব নোটিশ ছাড়াই দোকান সাময়িক স্থগিত বা স্থায়ীভাবে বন্ধ করার পূর্ণ অধিকার সংরক্ষণ করে এবং কর্তৃপক্ষের সিদ্ধান্তই চূড়ান্ত বলে গণ্য হবে।</li>
+            </ol>
+          </div>
+          <label class="agree-check-row">
+            <input id="appAgreeCheck" type="checkbox" />
+            <span>আমি উপরের সকল তথ্য সঠিক বলে ঘোষণা করছি এবং হাট (Haat)-এর ১০টি শর্তাবলি পড়ে সম্পূর্ণ সম্মতি প্রদান করছি।</span>
+          </label>
+        </div>
+
+        <button class="btn-apply-unique" id="btnSubmitSellerApp" style="padding:13px;font-size:15.5px;" onclick="submitSellerApplicationNow()">আবেদন জমা দিন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY 8: FULLSCREEN REVIEW PHOTO VIEWER ==================== -->
+  <div class="overlay-screen" id="photoViewerOverlay" style="background:#0F172A;">
+    <div class="photo-viewer-sheet">
+      <div class="photo-viewer-top">
+        <strong id="photoViewerCounter" style="font-size:15px;">1 / 1</strong>
+        <button class="icon-btn" style="color:#fff;" onclick="closeTopOverlay()">✕</button>
+      </div>
+      <div class="photo-viewer-main">
+        <img id="photoViewerImg" src="" alt="Review Photo" />
+      </div>
+      <div class="photo-viewer-strip" id="photoViewerStrip"></div>
+    </div>
+  </div>
+
   <!-- ==================== GENERIC MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box" id="modalBox"></div>
@@ -2060,7 +2252,7 @@
       updateDoc, deleteDoc, query, where, limit, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ==================== Firebase Config (Haat Project) ====================
+    // ==================== Firebase & Cloudinary Config ====================
     const firebaseConfig = {
       apiKey: "AIzaSyB_1HlPwZ0nCK4J7S2kMZBmSnaubmMVOIs",
       authDomain: "haat-marketplace-2020d.firebaseapp.com",
@@ -2069,6 +2261,9 @@
       messagingSenderId: "857791844240",
       appId: "1:857791844240:web:9ec2d8b263125701002d15"
     };
+
+    const CLOUDINARY_CLOUD_NAME = "slcemw3h";
+    const CLOUDINARY_UPLOAD_PRESET = "haat_upload";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -2088,7 +2283,10 @@
     const PROFILE_KEY = "haat_customer_profile";
     const CART_KEY = "haat_cart_items";
     const DIV_KEY = "haat_selected_division";
-    const ALL_OVERLAYS = ["discountOverlay", "weeklyHaatOverlay", "productOverlay", "checkoutOverlay", "helpOverlay", "shopOverlay"];
+    const ALL_OVERLAYS = [
+      "discountOverlay", "weeklyHaatOverlay", "productOverlay", "checkoutOverlay",
+      "helpOverlay", "shopOverlay", "sellerApplyOverlay", "photoViewerOverlay"
+    ];
 
     const CATEGORY_CHIPS = [
       { key: "ALL", label: "✨ সব" },
@@ -2137,6 +2335,12 @@
     let activeQty = 1;
     let checkoutMode = "cart";
     let checkoutItems = [];
+
+    // রিভিউ ছবি স্টেট
+    let reviewSelectedFiles = [null, null, null];
+    let reviewPreviewDataUrls = ["", "", ""];
+    let reviewPhotoRegistry = {};
+    let viewerPhotos = [];
 
     // ==================== Back Button & Navigation State (History API) ====================
     let navState = { depth: 0, tab: "home", overlays: [], modal: false, productId: null, priceCtx: "home" };
@@ -2314,6 +2518,13 @@
         d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }).toLowerCase();
     }
 
+    function formatShortDate(ts) {
+      const ms = toMillis(ts);
+      if (!ms) return "";
+      const d = new Date(ms);
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
     function parseList(val) {
       if (!val) return [];
       if (Array.isArray(val)) return val.map(v => String(v).trim()).filter(Boolean);
@@ -2410,6 +2621,142 @@
       };
     }
 
+    // ==================== Cloudinary Image Upload Helper (Same as Android App) ====================
+    function compressImageToBlob(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.85);
+          };
+          img.onerror = () => resolve(file);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(file);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageToCloudinary(file) {
+      const blob = await compressImageToBlob(file);
+      const fd = new FormData();
+      fd.append("file", blob, `review_${Date.now()}.jpg`);
+      fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: "POST",
+        body: fd
+      });
+      const json = await res.json();
+      if (!res.ok || !json.secure_url) {
+        throw new Error(json?.error?.message || "ছবি আপলোড ব্যর্থ হয়েছে");
+      }
+      return json.secure_url;
+    }
+
+    // ==================== SELLER APPLICATION (WEBSITE ONLY -> vendor_applications) ====================
+    window.openSellerApplyOverlay = function() {
+      const nextOverlays = navState.overlays.filter(x => x !== "sellerApplyOverlay");
+      nextOverlays.push("sellerApplyOverlay");
+      pushNavState({ overlays: nextOverlays }, false);
+    };
+
+    window.submitSellerApplicationNow = async function() {
+      const applicantName = (document.getElementById("appName").value || "").trim();
+      const shopName = (document.getElementById("appShopName").value || "").trim();
+      const rawPhone = (document.getElementById("appPhone").value || "").trim();
+      const cleanPhone = normalizePhone(rawPhone);
+      const email = (document.getElementById("appEmail").value || "").trim();
+      const nidNumber = (document.getElementById("appNid").value || "").replace(/\s+/g, "").trim();
+      const division = (document.getElementById("appDivision").value || "").trim();
+      const district = (document.getElementById("appDistrict").value || "").trim();
+      const address = (document.getElementById("appAddress").value || "").trim();
+      const bankName = (document.getElementById("appBankName").value || "").trim();
+      const branchName = (document.getElementById("appBranchName").value || "").trim();
+      const accountNumber = (document.getElementById("appAccountNumber").value || "").trim();
+      const agreed = document.getElementById("appAgreeCheck").checked;
+
+      if (!applicantName) return showToast("আবেদনকারীর পূর্ণ নাম লিখুন");
+      if (!shopName) return showToast("আপনার প্রস্তাবিত দোকানের নাম লিখুন");
+      if (cleanPhone.length < 10) return showToast("সঠিক মোবাইল নম্বর লিখুন");
+      if (!email || !email.includes("@")) return showToast("সঠিক ইমেইল ঠিকানা লিখুন");
+      if (nidNumber.length < 8) return showToast("সঠিক জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন");
+      if (!division) return showToast("অনুগ্রহ করে আপনার বিভাগ নির্বাচন করুন");
+      if (!district) return showToast("আপনার জেলার নাম লিখুন");
+      if (!address) return showToast("দোকান/ব্যবসার বিস্তারিত ঠিকানা লিখুন");
+      if (!bankName) return showToast("ব্যাংকের নাম লিখুন");
+      if (!branchName) return showToast("ব্যাংকের ব্রাঞ্চের নাম লিখুন");
+      if (!accountNumber) return showToast("ব্যাংক অ্যাকাউন্ট নম্বর লিখুন");
+      if (!agreed) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
+
+      const btn = document.getElementById("btnSubmitSellerApp");
+      btn.disabled = true;
+      btn.textContent = "আবেদন পাঠানো হচ্ছে...";
+
+      try {
+        const appCode = "APP-" + (10000 + Math.floor(Math.random() * 90000));
+        await addDoc(collection(db, "vendor_applications"), {
+          applicationId: appCode,
+          applicantName,
+          shopName,
+          phone: cleanPhone,
+          email,
+          nidNumber,
+          division,
+          district,
+          address,
+          fullAddress: `${address}, জেলা: ${district}, ${division} বিভাগ`,
+          bankName,
+          branchName,
+          accountNumber,
+          agreedTerms: true,
+          status: "pending",
+          source: "website",
+          createdAt: serverTimestamp()
+        });
+
+        // ফরম পরিষ্কার করা
+        ["appName", "appShopName", "appPhone", "appEmail", "appNid", "appDistrict",
+          "appAddress", "appBankName", "appBranchName", "appAccountNumber"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("appDivision").value = "";
+        document.getElementById("appAgreeCheck").checked = false;
+
+        document.getElementById("modalBox").innerHTML = `
+          <div class="modal-title" style="color:var(--green);">✅ আপনার আবেদন সফলভাবে জমা হয়েছে!</div>
+          <p style="font-size:13.5px;color:#334155;">ধন্যবাদ <strong>${escapeHtml(applicantName)}</strong>! আপনার <strong>${escapeHtml(shopName)}</strong> দোকান খোলার আবেদনটি হাট কর্তৃপক্ষের কাছে পৌঁছে গেছে।</p>
+          <div style="background:var(--teal-soft);padding:10px 12px;border-radius:10px;margin:10px 0;font-weight:700;color:var(--teal-dark);">
+            আবেদন নম্বর: ${escapeHtml(appCode)}
+          </div>
+          <p style="font-size:12.8px;color:var(--muted);">তথ্য যাচাই শেষে আমাদের প্রতিনিধি খুব শীঘ্রই আপনার মোবাইল নম্বর (${escapeHtml(cleanPhone)}) অথবা ইমেইলে যোগাযোগ করে <strong>Haat Control</strong> অ্যাপ প্রদান করবেন।</p>
+          <div class="modal-actions">
+            <button class="btn-sm" style="background:#ECEFF1;" onclick="copyText('${escapeHtml(appCode)}')">নম্বর কপি</button>
+            <button class="btn-sm" style="background:var(--teal);color:#fff;" onclick="switchTab('home')">হোম পেজে যান</button>
+          </div>
+        `;
+        pushNavState({ overlays: [], modal: true }, true);
+      } catch (e) {
+        showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "আবেদন জমা দিন";
+      }
+    };
+
     // ==================== Local Profile & Cart ====================
     function getLocalProfile() {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; }
@@ -2480,7 +2827,7 @@
       });
     }
 
-    // ==================== Auto Auth (Matches CustomerAuthHelper) ====================
+    // ==================== Auto Auth ====================
     function randomHex(len) {
       const arr = new Uint8Array(Math.ceil(len / 2));
       crypto.getRandomValues(arr);
@@ -2511,12 +2858,12 @@
       return { uid: user.uid, name, phone: cleanPhone, address };
     }
 
-    // ==================== WEEKLY HAAT (শুক্রবার ১০টা-১০টা) + SPECIAL DISCOUNT PAGE ====================
+    // ==================== WEEKLY HAAT + SPECIAL DISCOUNT PAGE ====================
     function isWeeklyHaatLiveNow() {
       const mode = String(weeklyHaatConfig.mode || "auto").toLowerCase();
       if (mode === "off" || mode === "closed") return false;
       const now = new Date();
-      const day = now.getDay(); // 5 = Friday
+      const day = now.getDay();
       const hour = now.getHours();
       return day === 5 && hour >= 10 && hour < 22;
     }
@@ -2612,7 +2959,6 @@
     setInterval(updateCountdownClock, 1000);
     updateCountdownClock();
 
-    // ১. বিশেষ ডিসকাউন্ট ও অফার পেজ (শুধু দোকানদারের বিশেষ ছাড়ের পণ্য)
     window.openSpecialDiscountPage = function() {
       renderWeeklyHaatBannerUI();
       renderDiscountProducts();
@@ -2651,7 +2997,6 @@
       grid.innerHTML = specialItems.map(p => productCardHtml(p, "special")).join("");
     }
 
-    // ২. সাপ্তাহিক হাট পেজ (শুধু শুক্রবার সকাল ১০টা - রাত ১০টায় খুলবে)
     window.openWeeklyHaatPage = function() {
       if (!isWeeklyHaatLiveNow()) {
         showToast("সাপ্তাহিক হাট প্রতি শুক্রবার সকাল ১০:০০ থেকে রাত ১০:০০ পর্যন্ত খোলা থাকে!");
@@ -2678,7 +3023,7 @@
       grid.innerHTML = haatItems.map(p => productCardHtml(p, "weekly")).join("");
     }
 
-    // ==================== DESKTOP LEFT SIDEBAR: IMAGE SLIDER ====================
+    // ==================== DESKTOP LEFT & RIGHT SIDEBAR ADS ====================
     function rebuildLeftImageAds() {
       const slides = [];
       firestoreLeftAds.forEach(item => {
@@ -2769,7 +3114,6 @@
       }
     }
 
-    // ==================== DESKTOP RIGHT SIDEBAR: VIDEO & IMAGE AD ====================
     function rebuildRightMediaAds() {
       const slides = [];
       firestoreRightAds.forEach(item => {
@@ -2927,7 +3271,7 @@
       }
     }
 
-    // ==================== CATEGORIES & HOME PRODUCTS (শুধু সাধারণ পণ্য) ====================
+    // ==================== CATEGORIES & HOME PRODUCTS ====================
     window.onGlobalSearchInput = function() {
       if (navState.tab !== "home") switchTab("home");
       renderProducts();
@@ -2959,7 +3303,6 @@
 
     window.renderProducts = function() {
       const q = (document.getElementById("homeSearchInput").value || "").trim().toLowerCase();
-      // মূল হোমস্ক্রিনে সাপ্তাহিক হাট ও বিশেষ ছাড়ের পণ্য কখনোই দেখাবে না
       const filtered = allProducts.filter(p => {
         if (!isRegularProduct(p)) return false;
         const catAll = `${p.mainCategory} ${p.subCategory} ${p.category}`.toLowerCase();
@@ -2988,7 +3331,6 @@
       </svg>
     `;
 
-    // অ্যাপের হোমস্ক্রিন ও দোকান পেজের মতো হুবহু একই প্রিমিয়াম পণ্যের কার্ড
     function productCardHtml(p, priceCtx = "home") {
       const img = p.imageUrls[0] || "";
       const pricing = computeCardPricing(p, priceCtx);
@@ -3084,7 +3426,7 @@
       showToast("পণ্যটি কার্টে যোগ হয়েছে!");
     };
 
-    // ==================== PRODUCT DETAILS OVERLAY + ৩ সারি রিলেটেড পণ্য ====================
+    // ==================== PRODUCT DETAILS + DARAZ-STYLE PHOTO REVIEWS ====================
     window.openProductDetails = function(productId, priceCtx = "home") {
       const p = allProducts.find(x => x.id === productId);
       if (!p) return;
@@ -3115,7 +3457,6 @@
     }
 
     function buildRelatedRowsHtml(cur) {
-      // সাপ্তাহিক হাট ও বিশেষ ছাড়ের পণ্য সম্পূর্ণ বাদ দিয়ে শুধু সাধারণ পণ্য নেওয়া হলো
       const candidates = allProducts.filter(d => d.id !== cur.id && isRegularProduct(d));
       if (!candidates.length) return "";
 
@@ -3242,11 +3583,14 @@
               </div>
 
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <strong style="font-size:15px;">ক্রেতাদের রিভিউ</strong>
-                  <button class="btn-copy-mini" onclick="openReviewModal()">রিভিউ লিখুন</button>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <div>
+                    <strong style="font-size:15px;display:block;">ক্রেতাদের রিভিউ</strong>
+                    <span id="pdReviewSummary" style="font-size:12.5px;font-weight:700;color:#E65100;">লোড হচ্ছে...</span>
+                  </div>
+                  <button class="btn-copy-mini" style="padding:6px 14px;" onclick="openReviewModal()">রিভিউ দিন</button>
                 </div>
-                <div id="pdReviewsList" style="font-size:13.5px;color:var(--muted);">লোড হচ্ছে...</div>
+                <div id="pdReviewsList" style="font-size:13.5px;color:var(--muted);margin-top:6px;">লোড হচ্ছে...</div>
               </div>
             </div>
           </div>
@@ -3304,37 +3648,137 @@
       }
     };
 
+    function extractReviewPhotos(r) {
+      const urls = [];
+      if (Array.isArray(r.imageUrls)) {
+        r.imageUrls.forEach(u => { if (typeof u === "string" && u.trim()) urls.push(u.trim()); });
+      }
+      if (!urls.length && typeof r.imageUrl === "string" && r.imageUrl.trim()) {
+        urls.push(r.imageUrl.trim());
+      }
+      return urls;
+    }
+
     async function loadProductReviews(productId) {
       const box = document.getElementById("pdReviewsList");
+      const summaryEl = document.getElementById("pdReviewSummary");
       if (!box) return;
       try {
         const snap = await getDocs(query(collection(db, "reviews"), where("productId", "==", productId)));
-        const list = snap.docs.map(d => d.data()).sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        const list = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+
         if (!list.length) {
-          box.innerHTML = "এখনো কোনো রিভিউ নেই।";
+          if (summaryEl) summaryEl.textContent = "এখনো কোনো রিভিউ নেই";
+          box.innerHTML = "পণ্যটি কেনার পর আপনিই প্রথম রিভিউ দিন!";
           return;
         }
-        box.innerHTML = list.map(r => `
-          <div style="border-top:1px solid var(--border);padding:8px 0;">
-            <div style="display:flex;justify-content:space-between;">
-              <strong>${escapeHtml(r.customerName || "ক্রেতা")}</strong>
-              <span class="stars">${"★".repeat(r.rating || 5)}${"☆".repeat(5 - (r.rating || 5))}</span>
+
+        let totalStars = 0;
+        let validCount = 0;
+        let photoReviewCount = 0;
+        list.forEach(r => {
+          if (Number(r.rating) > 0) {
+            totalStars += Number(r.rating);
+            validCount++;
+          }
+          if (extractReviewPhotos(r).length > 0) photoReviewCount++;
+        });
+
+        if (summaryEl) {
+          if (validCount > 0) {
+            const avg = (totalStars / validCount).toFixed(1);
+            summaryEl.textContent = `★ ${avg} (${validCount}টি রিভিউ)${photoReviewCount > 0 ? ` • 📷 ${photoReviewCount}` : ""}`;
+          } else {
+            summaryEl.textContent = `${list.length}টি রিভিউ`;
+          }
+        }
+
+        reviewPhotoRegistry = {};
+        box.innerHTML = list.slice(0, 15).map((r, rIdx) => {
+          const photos = extractReviewPhotos(r);
+          const regKey = `rev_${rIdx}`;
+          if (photos.length) reviewPhotoRegistry[regKey] = photos;
+
+          const rating = Math.max(1, Math.min(5, Number(r.rating || 5)));
+          const dateTxt = formatShortDate(r.createdAt);
+
+          let thumbsHtml = "";
+          if (photos.length) {
+            const showCount = Math.min(photos.length, 2);
+            const items = [];
+            for (let i = 0; i < showCount; i++) {
+              const moreHtml = (i === 1 && photos.length > 2)
+                ? `<span class="review-more-overlay">+${photos.length - 2}</span>`
+                : "";
+              items.push(`
+                <div class="review-thumb-box" onclick="openReviewLightbox('${regKey}', ${i})">
+                  <img src="${escapeHtml(photos[i])}" loading="lazy" alt="Review Photo" />
+                  ${moreHtml}
+                </div>
+              `);
+            }
+            thumbsHtml = `<div class="review-thumbs-right">${items.join("")}</div>`;
+          }
+
+          return `
+            <div class="review-card">
+              <div class="review-left">
+                ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
+                <div class="review-meta-line">
+                  <span class="stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span>
+                  <span class="review-author">${escapeHtml(r.customerName || "ক্রেতা")}</span>
+                </div>
+                ${dateTxt ? `<div class="review-verified">✓ ভেরিফায়েড ক্রেতা • ${escapeHtml(dateTxt)}</div>` : ""}
+              </div>
+              ${thumbsHtml}
             </div>
-            <div style="color:#475569;margin-top:2px;">${escapeHtml(r.comment || "")}</div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       } catch {
+        if (summaryEl) summaryEl.textContent = "";
         box.innerHTML = "রিভিউ লোড করা যায়নি।";
       }
     }
+
+    window.openReviewLightbox = function(regKey, startIdx = 0) {
+      const photos = reviewPhotoRegistry[regKey] || [];
+      if (!photos.length) return;
+      viewerPhotos = photos;
+      renderPhotoViewerIndex(startIdx);
+      const nextOverlays = navState.overlays.filter(x => x !== "photoViewerOverlay");
+      nextOverlays.push("photoViewerOverlay");
+      pushNavState({ overlays: nextOverlays }, false);
+    };
+
+    window.renderPhotoViewerIndex = function(idx) {
+      if (!viewerPhotos.length) return;
+      const safeIdx = Math.max(0, Math.min(idx, viewerPhotos.length - 1));
+      document.getElementById("photoViewerImg").src = viewerPhotos[safeIdx];
+      document.getElementById("photoViewerCounter").textContent = `${safeIdx + 1} / ${viewerPhotos.length}`;
+      const strip = document.getElementById("photoViewerStrip");
+      if (viewerPhotos.length > 1) {
+        strip.innerHTML = viewerPhotos.map((u, i) => `
+          <img src="${escapeHtml(u)}" class="${i === safeIdx ? "active" : ""}" onclick="renderPhotoViewerIndex(${i})" />
+        `).join("");
+        strip.style.display = "flex";
+      } else {
+        strip.innerHTML = "";
+        strip.style.display = "none";
+      }
+    };
 
     window.openReviewModal = function() {
       if (!auth.currentUser) {
         showToast("রিভিউ দিতে আগে Account ট্যাবে প্রোফাইল সেভ করুন");
         return;
       }
+      reviewSelectedFiles = [null, null, null];
+      reviewPreviewDataUrls = ["", "", ""];
+
       openModal(`
-        <div class="modal-title">পণ্যের রিভিউ দিন</div>
+        <div class="modal-title">আপনার রিভিউ দিন</div>
         <select id="revRating" class="field-input">
           <option value="5">★★★★★ (৫ স্টার - অসাধারণ)</option>
           <option value="4">★★★★☆ (৪ স্টার - ভালো)</option>
@@ -3342,22 +3786,82 @@
           <option value="2">★★☆☆☆ (২ স্টার)</option>
           <option value="1">★☆☆☆☆ (১ স্টার)</option>
         </select>
-        <textarea id="revComment" class="field-input" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার মতামত লিখুন..."></textarea>
+        <textarea id="revComment" class="field-input" rows="3" placeholder="পণ্যটি ভালো না খারাপ—আপনার মতামত লিখুন..."></textarea>
+        <div style="font-size:12.5px;font-weight:700;color:var(--teal);margin-top:2px;">পণ্যের ছবি যুক্ত করুন (ঐচ্ছিক, সর্বোচ্চ ৩টি):</div>
+        <div class="rev-photo-picker-grid" id="revPhotoGrid"></div>
+        <input id="revPhotoInput0" type="file" accept="image/*" style="display:none;" onchange="onReviewFilePicked(0, this)" />
+        <input id="revPhotoInput1" type="file" accept="image/*" style="display:none;" onchange="onReviewFilePicked(1, this)" />
+        <input id="revPhotoInput2" type="file" accept="image/*" style="display:none;" onchange="onReviewFilePicked(2, this)" />
         <div class="modal-actions">
           <button class="btn-sm" style="background:#ECEFF1;" onclick="closeModal()">বাতিল</button>
-          <button class="btn-sm" style="background:var(--teal);color:#fff;" onclick="submitReviewNow()">প্রকাশ করুন</button>
+          <button class="btn-sm" id="btnSubmitReviewNow" style="background:var(--teal);color:#fff;" onclick="submitReviewNow()">রিভিউ জমা দিন</button>
         </div>
       `);
+      renderReviewPhotoSlots();
+    };
+
+    function renderReviewPhotoSlots() {
+      const grid = document.getElementById("revPhotoGrid");
+      if (!grid) return;
+      grid.innerHTML = [0, 1, 2].map(i => {
+        const preview = reviewPreviewDataUrls[i];
+        return `
+          <div class="rev-slot-wrap">
+            <div class="rev-slot-box" onclick="document.getElementById('revPhotoInput${i}').click()">
+              ${preview
+                ? `<img src="${preview}" alt="Preview ${i + 1}" />`
+                : `<span style="font-size:20px;">📷</span><span>+ ছবি ${i + 1}</span>`}
+            </div>
+            ${preview ? `<button type="button" class="rev-slot-clear" onclick="clearReviewSlot(${i})">✕ মুছুন</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.onReviewFilePicked = function(slot, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      reviewSelectedFiles[slot] = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        reviewPreviewDataUrls[slot] = e.target.result || "";
+        renderReviewPhotoSlots();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearReviewSlot = function(slot) {
+      reviewSelectedFiles[slot] = null;
+      reviewPreviewDataUrls[slot] = "";
+      const inp = document.getElementById("revPhotoInput" + slot);
+      if (inp) inp.value = "";
+      renderReviewPhotoSlots();
     };
 
     window.submitReviewNow = async function() {
       const rating = Number(document.getElementById("revRating").value || 5);
       const comment = (document.getElementById("revComment").value || "").trim();
-      if (!comment) return showToast("অনুগ্রহ করে পণ্যের ব্যাপারে কিছু লিখুন");
+      const filesToUpload = reviewSelectedFiles.filter(Boolean);
+
+      if (!comment && !filesToUpload.length) {
+        return showToast("অনুগ্রহ করে পণ্যের ব্যাপারে কিছু লিখুন অথবা ছবি যুক্ত করুন");
+      }
+
+      const btn = document.getElementById("btnSubmitReviewNow");
+      btn.disabled = true;
+      btn.textContent = filesToUpload.length ? "ছবি আপলোড হচ্ছে..." : "সেভ হচ্ছে...";
+
       const user = auth.currentUser;
       const prof = getLocalProfile();
       const p = activeProduct;
+
       try {
+        const uploadedUrls = [];
+        for (const f of filesToUpload) {
+          const url = await uploadImageToCloudinary(f);
+          uploadedUrls.push(url);
+        }
+
         await setDoc(doc(db, "reviews", `${p.id}_${user.uid}`), {
           productId: p.id,
           vendorId: p.vendorId,
@@ -3367,17 +3871,22 @@
           customerName: prof.name || "ক্রেতা",
           rating,
           comment,
+          imageUrl: uploadedUrls[0] || "",
+          imageUrls: uploadedUrls,
           createdAt: serverTimestamp()
         });
+
         closeModal();
         showToast("ধন্যবাদ! আপনার রিভিউ প্রকাশ হয়েছে।");
         loadProductReviews(p.id);
       } catch (e) {
+        btn.disabled = false;
+        btn.textContent = "রিভিউ জমা দিন";
         showToast("রিভিউ সেভ এরর: " + e.message);
       }
     };
 
-    // ==================== SHOP PROFILE OVERLAY (শুধু সাধারণ পণ্য) ====================
+    // ==================== SHOP PROFILE OVERLAY ====================
     window.openCurrentProductShop = function() {
       if (!activeProduct) return;
       const { vendorId, shopName, sellerCode } = activeProduct;
@@ -3385,7 +3894,6 @@
       document.getElementById("shopHeaderName").textContent = shopName || "দোকান";
       document.getElementById("shopHeaderCode").textContent = "দোকান আইডি: " + (sellerCode || generateSellerCode(vendorId));
 
-      // সাপ্তাহিক হাট ও বিশেষ ছাড়ের পণ্য দোকান পেজে দেখাবে না
       const shopProds = allProducts.filter(p =>
         isRegularProduct(p) && (p.vendorId === vendorId || p.shopName === shopName)
       );
@@ -3612,7 +4120,7 @@
       }
     };
 
-    // ==================== ORDERS & TRACKING (ডান কোণে পণ্যের ছবিসহ) ====================
+    // ==================== ORDERS & TRACKING ====================
     function resolveOrderProductImage(ord) {
       const direct = (ord.imageUrl || ord.productImage || "").trim();
       if (direct) return direct;
@@ -3733,7 +4241,7 @@
 
     window.copyText = function(txt) {
       navigator.clipboard?.writeText(txt).then(() => showToast("কপি হয়েছে: " + txt))
-        .catch(() => showToast("ট্র্যাকিং আইডি: " + txt));
+        .catch(() => showToast("কপি: " + txt));
     };
 
     window.openReturnDialog = function(orderId, productName) {
@@ -3941,7 +4449,6 @@
       document.getElementById("homeLoader").textContent = "পণ্য লোড করতে সমস্যা হয়েছে। ইন্টারনেট চেক করুন।";
     });
 
-    // Weekly Haat + Occasion Banner Image Listener
     onSnapshot(doc(db, "settings", "weekly_haat"), (d) => {
       const data = d.exists() ? d.data() : {};
       weeklyHaatConfig = {
@@ -3953,7 +4460,6 @@
       renderWeeklyHaatBannerUI();
     });
 
-    // Desktop Sidebar Ads Listener
     onSnapshot(collection(db, "web_sidebar_ads"), (snap) => {
       const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .filter(d => d.active === undefined || d.active === null || d.active === true)
