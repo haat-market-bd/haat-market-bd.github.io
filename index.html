@@ -1827,7 +1827,6 @@
             </div>
           </div>
 
-          <!-- মোবাইল ভিউ: প্রোফাইল সেভ করুন কার্ডের নিচে এবং Privacy Policy ও Facebook বাটনের ওপরে -->
           <div class="seller-cta-card mobile-seller-wrap">
             <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
             <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
@@ -1999,7 +1998,7 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAY 4: CHECKOUT (সিটি + জেলা + থানা + অফিস/বাসার ঠিকানা) ==================== -->
+  <!-- ==================== OVERLAY 4: CHECKOUT ==================== -->
   <div class="overlay-screen" id="checkoutOverlay" onclick="onOverlayBackdropClick(event, 'checkoutOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
@@ -2127,7 +2126,7 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAY 7: SELLER APPLICATION FORM (WEBSITE ONLY) ==================== -->
+  <!-- ==================== OVERLAY 7: SELLER APPLICATION FORM ==================== -->
   <div class="overlay-screen" id="sellerApplyOverlay" onclick="onOverlayBackdropClick(event, 'sellerApplyOverlay')">
     <div class="overlay-sheet narrow-sheet">
       <div class="overlay-header">
@@ -2238,31 +2237,82 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
     import {
       getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
       EmailAuthProvider, reauthenticateWithCredential, deleteUser, signOut
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc,
-      updateDoc, deleteDoc, query, where, limit, onSnapshot, serverTimestamp
+      updateDoc, deleteDoc, query, where, limit, onSnapshot, serverTimestamp, increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ==================== Firebase & Cloudinary Config ====================
+    // ==================== Firebase, Analytics & Cloudinary Config ====================
     const firebaseConfig = {
       apiKey: "AIzaSyB_1HlPwZ0nCK4J7S2kMZBmSnaubmMVOIs",
       authDomain: "haat-marketplace-2020d.firebaseapp.com",
       projectId: "haat-marketplace-2020d",
       storageBucket: "haat-marketplace-2020d.firebasestorage.app",
       messagingSenderId: "857791844240",
-      appId: "1:857791844240:web:9ec2d8b263125701002d15"
+      appId: "1:857791844240:web:9ec2d8b263125701002d15",
+      measurementId: "G-7ZBCPLQQWL"
     };
 
     const CLOUDINARY_CLOUD_NAME = "slcemw3h";
     const CLOUDINARY_UPLOAD_PRESET = "haat_upload";
 
     const app = initializeApp(firebaseConfig);
+    let analytics = null;
+    try { analytics = getAnalytics(app); } catch {}
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // ==================== Dual Traffic Tracking (Firestore Daily Stats + Google Analytics) ====================
+    const WEB_LAST_VISIT_KEY = "haat_web_last_visit_date";
+    const WEB_LAST_LOGIN_KEY = "haat_web_last_login_date";
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function sendAnalyticsEvent(eventName, params = {}) {
+      try {
+        if (analytics) logEvent(analytics, eventName, params);
+      } catch {}
+    }
+
+    function incrementDailyWebStat(fieldName) {
+      const today = getTodayDateKey();
+      setDoc(doc(db, "daily_stats", today), {
+        date: today,
+        [fieldName]: increment(1),
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+    }
+
+    function trackDailyWebVisit() {
+      sendAnalyticsEvent("haat_web_browse", { platform: "website" });
+      const today = getTodayDateKey();
+      try {
+        if (localStorage.getItem(WEB_LAST_VISIT_KEY) === today) return;
+        localStorage.setItem(WEB_LAST_VISIT_KEY, today);
+      } catch {}
+      incrementDailyWebStat("webVisits");
+    }
+
+    function trackDailyWebLogin() {
+      sendAnalyticsEvent("login", { method: "web_customer_profile" });
+      const today = getTodayDateKey();
+      try {
+        if (localStorage.getItem(WEB_LAST_LOGIN_KEY) === today) return;
+        localStorage.setItem(WEB_LAST_LOGIN_KEY, today);
+      } catch {}
+      incrementDailyWebStat("webLogins");
+    }
 
     const MANUAL_WEEKLY_HAAT_IMAGE = "";
     const CUSTOM_LEFT_IMAGE_ADS = [];
@@ -2489,7 +2539,6 @@
       return digits;
     }
 
-    // সিটি ও ম্যানুয়াল জেলা/শহর ম্যাচিং হেল্পার (Android CartManager-এর হুবহু লজিক)
     function ensureCityLabel(raw) {
       const s = String(raw || "").trim();
       if (!s) return "";
@@ -2724,7 +2773,7 @@
       return json.secure_url;
     }
 
-    // ==================== SELLER APPLICATION (WEBSITE ONLY -> vendor_applications) ====================
+    // ==================== SELLER APPLICATION ====================
     window.toggleSellerSubmitBtn = function() {
       const chk = document.getElementById("appAgreeCheck");
       const btn = document.getElementById("btnSubmitSellerApp");
@@ -2785,6 +2834,8 @@
           source: "website",
           createdAt: serverTimestamp()
         });
+
+        sendAnalyticsEvent("seller_application_submit", { division });
 
         ["appName", "appShopName", "appPhone", "appEmail", "appNid", "appDistrict", "appAddress"].forEach(id => {
           document.getElementById(id).value = "";
@@ -2882,6 +2933,11 @@
         items.push(newItem);
       }
       saveCart(items, true);
+      sendAnalyticsEvent("add_to_cart", {
+        currency: "BDT",
+        value: Number(newItem.unitPrice || 0) * Number(newItem.quantity || 1),
+        items: [{ item_id: newItem.productId, item_name: newItem.productName, quantity: newItem.quantity }]
+      });
     }
 
     function updateCartBadge(animate = false) {
@@ -2931,6 +2987,7 @@
         updatedAt: serverTimestamp()
       }, { merge: true });
       setLocalProfile({ name, phone: cleanPhone, address });
+      trackDailyWebLogin();
       return { uid: user.uid, name, phone: cleanPhone, address };
     }
 
@@ -3516,6 +3573,12 @@
       const body = document.getElementById("productDetailsBody");
       if (body) body.scrollTop = 0;
 
+      sendAnalyticsEvent("view_item", {
+        currency: "BDT",
+        value: Number(pricing.price || 0),
+        items: [{ item_id: p.id, item_name: p.name, item_category: p.mainCategory || p.category }]
+      });
+
       const nextOverlays = navState.overlays.filter(x => x !== "productOverlay");
       nextOverlays.push("productOverlay");
       pushNavState({ overlays: nextOverlays, productId: p.id, priceCtx }, false);
@@ -4055,7 +4118,7 @@
       renderCart();
     };
 
-    // ==================== CHECKOUT (সিটি + জেলা + থানা + অফিস/বাসার ঠিকানা) ====================
+    // ==================== CHECKOUT ====================
     window.openCheckout = function(mode) {
       checkoutMode = mode;
       if (mode === "cart") checkoutItems = getCart();
@@ -4159,10 +4222,13 @@
       try {
         const acc = await autoCreateOrUpdateAccount(custName, custPhone, formattedAddr);
         const trackingIds = [];
+        let orderTotalValue = 0;
+
         for (const item of checkoutItems) {
           const prodTotal = item.unitPrice * item.quantity;
           const delCharge = getItemDeliveryCost(item, selectedDiv, custDistrict);
           const grandTotal = prodTotal + delCharge;
+          orderTotalValue += grandTotal;
           const sellerCode = generateSellerCode(item.vendorId);
           const random5 = 10000 + Math.floor(Math.random() * 90000);
           const trackingId = `${sellerCode}-${random5}`;
@@ -4196,6 +4262,12 @@
           });
           trackingIds.push(trackingId);
         }
+
+        sendAnalyticsEvent("purchase", {
+          currency: "BDT",
+          value: orderTotalValue,
+          transaction_id: trackingIds.join(",")
+        });
 
         if (checkoutMode === "cart") saveCart([]);
         const joined = trackingIds.join(", ");
@@ -4648,6 +4720,10 @@
         refreshAccountUI();
         return;
       }
+
+      // লগইন করা ক্রেতার আজকের ভিজিট/লগইন কাউন্ট
+      trackDailyWebLogin();
+
       try {
         const uSnap = await getDoc(doc(db, "users", user.uid));
         if (uSnap.exists()) {
@@ -4681,6 +4757,7 @@
     rebuildLeftImageAds();
     rebuildRightMediaAds();
     toggleSellerSubmitBtn();
+    trackDailyWebVisit();
   </script>
 </body>
 </html>
