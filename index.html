@@ -32,12 +32,7 @@
       --radius: 15px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
@@ -47,7 +42,7 @@
       min-height: 100vh;
     }
 
-    /* ==================== TOP HEADER (Mobile + Full Desktop) ==================== */
+    /* ==================== TOP HEADER ==================== */
     .top-navbar {
       position: sticky;
       top: 0;
@@ -105,10 +100,7 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .search-pill:focus-within {
-      border-color: var(--teal);
-      background: #ffffff;
-    }
+    .search-pill:focus-within { border-color: var(--teal); background: #ffffff; }
 
     .search-pill input {
       border: none;
@@ -120,12 +112,7 @@
       background: transparent;
     }
 
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .desktop-nav { display: none; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .dnav-btn {
       border: 1px solid transparent;
@@ -163,18 +150,11 @@
       justify-content: center;
     }
 
-    /* ==================== PAGE SHELL & RESPONSIVE 3-COLUMN LAYOUT ==================== */
-    .workspace-shell {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding-bottom: 76px;
-      display: block;
-    }
-
+    /* ==================== PAGE SHELL & SIDEBARS ==================== */
+    .workspace-shell { max-width: 1480px; margin: 0 auto; padding-bottom: 76px; display: block; }
     .side-column { display: none; }
     .main-column { width: 100%; min-width: 0; }
 
-    /* ==================== SIDEBAR AD BOXES & WIDGETS (DESKTOP) ==================== */
     .side-card {
       background: #fff;
       border-radius: 16px;
@@ -184,31 +164,9 @@
       margin-bottom: 14px;
     }
 
-    .side-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-    }
-
-    .side-card-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ad-tag {
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--orange-soft);
-      color: var(--orange);
-      padding: 1px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-    }
+    .side-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+    .side-card-title { font-size: 14px; font-weight: 700; color: var(--teal-dark); display: flex; align-items: center; gap: 6px; }
+    .ad-tag { font-size: 10px; font-weight: 700; background: var(--orange-soft); color: var(--orange); padding: 1px 7px; border-radius: 999px; }
 
     .side-slider-box {
       position: relative;
@@ -219,25 +177,9 @@
       background: linear-gradient(145deg, #004D40, #00796B);
     }
 
-    .side-slider-box.media-box {
-      aspect-ratio: 9 / 13;
-      background: #0F172A;
-    }
-
-    .side-slide-content {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .side-slide-content img,
-    .side-slide-content video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .side-slider-box.media-box { aspect-ratio: 9 / 13; background: #0F172A; }
+    .side-slide-content { width: 100%; height: 100%; position: relative; cursor: pointer; }
+    .side-slide-content img, .side-slide-content video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .side-slide-caption {
       position: absolute;
@@ -277,32 +219,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
     }
 
     .side-nav-arrow:hover { background: var(--teal); }
     .side-nav-arrow.prev { left: 7px; }
     .side-nav-arrow.next { right: 7px; }
 
-    .side-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 5px;
-      z-index: 4;
-    }
-
-    .side-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
+    .side-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 4; }
+    .side-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: all 0.25s; }
     .side-dot.active { width: 16px; background: #fff; }
 
     .mute-toggle-btn {
@@ -322,32 +246,10 @@
     }
 
     .trust-list { display: flex; flex-direction: column; gap: 9px; }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      color: #334155;
-      background: #F8FAFC;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .trust-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--teal-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
+    .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #334155; background: #F8FAFC; padding: 8px 10px; border-radius: 10px; }
+    .trust-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--teal-soft); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
 
     .side-cat-list { display: flex; flex-direction: column; gap: 5px; }
-
     .side-cat-btn {
       width: 100%;
       text-align: left;
@@ -363,13 +265,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.18s;
     }
-
     .side-cat-btn:hover { background: var(--teal-soft); color: var(--teal-dark); }
     .side-cat-btn.active { background: var(--teal); color: #fff; }
 
-    /* ==================== SELLER APPLICATION PROMO CARD & UNIQUE BUTTON ==================== */
+    /* ==================== SELLER APPLICATION CTA ==================== */
     .seller-cta-card {
       background: linear-gradient(155deg, #FFFFFF 0%, #FFF8F1 60%, #E0F2F1 100%);
       border: 1.5px solid #FFCCBC;
@@ -377,8 +277,6 @@
       padding: 15px 14px;
       box-shadow: 0 6px 20px rgba(245, 114, 36, 0.12);
       margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
     }
 
     .seller-cta-pill {
@@ -395,50 +293,12 @@
       margin-bottom: 8px;
     }
 
-    .seller-cta-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .seller-cta-card p {
-      font-size: 12.6px;
-      color: #475569;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .seller-perks {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 11px;
-    }
-
-    .seller-perks li {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #1E293B;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .seller-perks li span.chk {
-      color: var(--teal);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .seller-cta-note {
-      font-size: 11.8px;
-      color: #64748B;
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
+    .seller-cta-card h3 { font-size: 16.5px; font-weight: 700; color: var(--teal-dark); line-height: 1.3; margin-bottom: 6px; }
+    .seller-cta-card p { font-size: 12.6px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+    .seller-perks { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 11px; }
+    .seller-perks li { font-size: 12.5px; font-weight: 600; color: #1E293B; display: flex; align-items: flex-start; gap: 6px; }
+    .seller-perks li span.chk { color: var(--teal); font-weight: 700; flex-shrink: 0; }
+    .seller-cta-note { font-size: 11.8px; color: #64748B; margin-bottom: 12px; line-height: 1.45; }
 
     .btn-apply-unique {
       width: 100%;
@@ -456,230 +316,49 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, opacity 0.25s;
     }
 
-    .btn-apply-unique:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 9px 22px rgba(245, 0, 87, 0.38);
-      filter: brightness(1.04);
-    }
+    .btn-apply-unique:disabled { opacity: 0.38; filter: grayscale(45%); cursor: not-allowed; box-shadow: none; }
 
-    .btn-apply-unique:active:not(:disabled) { transform: scale(0.98); }
-
-    .btn-apply-unique:disabled {
-      opacity: 0.38;
-      filter: grayscale(45%);
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    /* ==================== SUB-PAGE HEADERS ==================== */
-    .page-header {
-      background: #fff;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-
+    /* ==================== SUB-PAGE HEADERS & BANNERS ==================== */
+    .page-header { background: #fff; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
     .page-header h1 { font-size: 18px; font-weight: 700; color: var(--text); }
-
-    .btn-help-pill {
-      background: var(--teal);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
+    .btn-help-pill { background: var(--teal); color: #fff; border: none; border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* ==================== HERO BANNER ==================== */
-    .banner-wrap {
-      margin: 12px 14px 10px;
-      border-radius: 16px;
-      overflow: hidden;
-      position: relative;
-      background: linear-gradient(135deg, #004D40, #00796B);
-      aspect-ratio: 16 / 9;
-      box-shadow: var(--shadow);
-    }
-
+    .banner-wrap { margin: 12px 14px 10px; border-radius: 16px; overflow: hidden; position: relative; background: linear-gradient(135deg, #004D40, #00796B); aspect-ratio: 16 / 9; box-shadow: var(--shadow); }
     .banner-slide { width: 100%; height: 100%; position: relative; }
-
-    .banner-slide img,
-    .banner-slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .banner-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      padding: 18px;
-      text-align: center;
-      background: linear-gradient(135deg, #F57224 0%, #00695C 100%);
-    }
-
+    .banner-slide img, .banner-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .banner-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; padding: 18px; text-align: center; background: linear-gradient(135deg, #F57224 0%, #00695C 100%); }
     .banner-fallback h2 { font-size: 28px; font-weight: 700; }
     .banner-fallback p { font-size: 14px; opacity: 0.95; }
-
-    .banner-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-
-    .banner-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      transition: all 0.25s;
-      cursor: pointer;
-    }
-
+    .banner-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+    .banner-dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); cursor: pointer; }
     .banner-dot.active { width: 20px; background: #fff; }
 
-    /* ==================== WEEKLY HAAT & OCCASION BANNER ==================== */
-    .weekly-card {
-      margin: 10px 14px;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(245, 114, 36, 0.24);
-      background: linear-gradient(95deg, #F57224 0%, #E65100 42%, #00695C 100%);
-      transition: box-shadow 0.2s;
-    }
-
-    .weekly-card:hover {
-      box-shadow: 0 7px 20px rgba(245, 114, 36, 0.32);
-    }
-
-    .weekly-occasion-img-box {
-      display: none;
-      width: 100%;
-      background: #ffffff;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
+    .weekly-card { margin: 10px 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 14px rgba(245, 114, 36, 0.24); background: linear-gradient(95deg, #F57224 0%, #E65100 42%, #00695C 100%); }
+    .weekly-occasion-img-box { display: none; width: 100%; background: #ffffff; position: relative; overflow: hidden; cursor: pointer; }
     .weekly-occasion-img-box.has-img { display: block; }
-
-    .weekly-occasion-img-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .occasion-tap-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.8);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .weekly-bar {
-      padding: 10px 14px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
+    .weekly-occasion-img-box img { width: 100%; height: auto; display: block; }
+    .occasion-tap-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(15, 23, 42, 0.8); color: #fff; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .weekly-bar { padding: 10px 14px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
     .weekly-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .weekly-top-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .weekly-title { font-size: 15.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
     .weekly-live-pill { font-size: 12px; font-weight: 700; color: #FFF3E0; }
     .weekly-schedule { font-size: 11.8px; font-weight: 500; color: #FFF8E1; opacity: 0.96; }
+    .countdown-boxes { display: flex; align-items: center; gap: 4px; font-weight: 700; flex-shrink: 0; }
+    .cd-box { background: rgba(15, 23, 42, 0.9); color: #fff; min-width: 28px; text-align: center; padding: 4px 5px; border-radius: 7px; font-size: 13px; }
 
-    .countdown-boxes {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .cd-box {
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      min-width: 28px;
-      text-align: center;
-      padding: 4px 5px;
-      border-radius: 7px;
-      font-size: 13px;
-    }
-
-    /* ==================== CATEGORY CHIPS ==================== */
-    .cat-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 14px 10px;
-      scrollbar-width: none;
-    }
-
+    /* ==================== CATEGORIES & PRODUCT GRID ==================== */
+    .cat-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 10px; scrollbar-width: none; }
     .cat-strip::-webkit-scrollbar { display: none; }
-
-    .cat-chip {
-      flex-shrink: 0;
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
-    }
-
+    .cat-chip { flex-shrink: 0; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .cat-chip:hover { border-color: var(--teal); color: var(--teal); }
     .cat-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 
-    /* ==================== PRODUCT GRID & CARD ==================== */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
-      padding: 4px 14px 20px;
-      align-items: start;
-    }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding: 4px 14px 14px; align-items: start; }
 
     .prod-card {
       background: var(--card);
@@ -696,108 +375,24 @@
     }
 
     .prod-card:active { transform: scale(0.985); }
-
-    .prod-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #F7F9FB;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .prod-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .badge-new {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: #00796B;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      box-shadow: 0 2px 5px rgba(0, 105, 92, 0.25);
-    }
-
+    .prod-img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #F7F9FB; border-radius: 10px; overflow: hidden; }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .badge-new { position: absolute; top: 6px; left: 6px; background: #00796B; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
     .prod-body { padding: 7px 2px 0; display: flex; flex-direction: column; gap: 3px; }
-
-    .prod-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #212121;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.3;
-    }
-
-    .price-unit-line {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--orange);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .prod-title { font-size: 14px; font-weight: 700; color: #212121; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+    .price-unit-line { font-size: 14.5px; font-weight: 700; color: var(--orange); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prod-old-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .price-old { font-size: 11.5px; color: #9E9E9E; text-decoration: line-through; }
     .price-off { font-size: 11px; font-weight: 700; background: #FFF3E0; color: #E65100; padding: 1px 6px; border-radius: 6px; }
-
     .prod-badges-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 2px; }
-
-    .offer-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 8px;
-      display: inline-block;
-    }
-
+    .offer-badge { font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 8px; display: inline-block; }
     .offer-badge.special { background: #6A1B9A; }
     .offer-badge.weekly { background: #F57224; }
-
-    .del-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 8px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: inline-block;
-    }
-
+    .del-pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 8px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
     .del-pill.free { background: #00897B; color: #fff; }
     .del-pill.paid { background: #ECEFF1; color: #37474F; }
-
-    .prod-bottom-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
-    .stock-dot-txt {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--green);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .prod-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; }
+    .stock-dot-txt { font-size: 11px; font-weight: 700; color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .btn-cart-icon {
       display: inline-flex;
@@ -814,7 +409,6 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
       flex-shrink: 0;
     }
 
@@ -822,668 +416,178 @@
     .btn-cart-icon:hover { background: var(--teal); border-color: var(--teal); color: #ffffff; }
     .btn-cart-icon.added { background: var(--green); border-color: var(--green); color: #ffffff; }
 
-    /* Horizontal Related Product Rows */
+    .btn-load-more {
+      background: #E0F2F1;
+      color: var(--teal-dark);
+      border: 1.5px solid #80CBC4;
+      border-radius: 999px;
+      padding: 11px 28px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-load-more:hover:not(:disabled) { background: var(--teal); color: #fff; }
+    .btn-load-more:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Related Products */
     .related-section { margin-top: 12px; }
     .related-heading { font-size: 15.5px; font-weight: 700; color: var(--teal-dark); margin-bottom: 8px; padding: 0 2px; }
     .related-hscroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .related-hscroll::-webkit-scrollbar { display: none; }
     .related-hscroll .prod-card { width: 170px; min-width: 170px; flex-shrink: 0; }
 
-    /* ==================== DARAZ-STYLE REVIEW CARDS & PHOTO UPLOAD ==================== */
-    .review-card {
-      background: #F8FAFB;
-      border: 1px solid #EDF2F5;
-      border-radius: 12px;
-      padding: 10px 11px;
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    /* Reviews */
+    .review-card { background: #F8FAFB; border: 1px solid #EDF2F5; border-radius: 12px; padding: 10px 11px; margin-top: 8px; display: flex; align-items: center; gap: 10px; }
     .review-left { flex: 1; min-width: 0; }
     .review-comment { font-size: 13.5px; color: #263238; line-height: 1.45; }
     .review-meta-line { display: flex; align-items: center; gap: 7px; margin-top: 4px; flex-wrap: wrap; }
     .review-author { font-size: 12.5px; font-weight: 700; color: #546E7A; }
     .review-verified { font-size: 11px; color: var(--teal); margin-top: 3px; }
-
     .review-thumbs-right { display: flex; gap: 6px; flex-shrink: 0; }
-
-    .review-thumb-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-      background: #ECEFF1;
-      cursor: pointer;
-      border: 1px solid #E2E8F0;
-    }
-
+    .review-thumb-box { width: 60px; height: 60px; border-radius: 10px; overflow: hidden; position: relative; background: #ECEFF1; cursor: pointer; border: 1px solid #E2E8F0; }
     .review-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .review-more-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .rev-photo-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 8px 0 6px;
-    }
-
-    .rev-slot-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .rev-slot-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      border: 1.5px dashed #94A3B8;
-      background: #F8FAFC;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      font-size: 11.5px;
-      color: #64748B;
-      position: relative;
-    }
-
+    .review-more-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .rev-photo-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 6px; }
+    .rev-slot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .rev-slot-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; border: 1.5px dashed #94A3B8; background: #F8FAFC; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; font-size: 11.5px; color: #64748B; }
     .rev-slot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rev-slot-clear { border: none; background: none; color: var(--red); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    .rev-slot-clear {
-      border: none;
-      background: none;
-      color: var(--red);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* ==================== SELLER APPLICATION FORM OVERLAY ==================== */
-    .apply-hero {
-      background: linear-gradient(100deg, #00695C 0%, #00796B 48%, #F57224 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(0, 105, 92, 0.22);
-    }
-
+    /* Seller Application */
+    .apply-hero { background: linear-gradient(100deg, #00695C 0%, #00796B 48%, #F57224 100%); color: #fff; border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; }
     .apply-hero h2 { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
     .apply-hero p { font-size: 12.5px; color: #FFF8E1; line-height: 1.45; }
-
-    .form-2col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0 10px;
-    }
-
-    @media (min-width: 520px) {
-      .form-2col { grid-template-columns: 1fr 1fr; }
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 4px;
-    }
-
-    .terms-full-box {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 13px;
-      color: #334155;
-      line-height: 1.62;
-    }
-
+    .form-2col { display: grid; grid-template-columns: 1fr; gap: 0 10px; }
+    @media (min-width: 520px) { .form-2col { grid-template-columns: 1fr 1fr; } }
+    .field-label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .terms-full-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 13px 14px; font-size: 13px; color: #334155; line-height: 1.62; }
     .terms-full-box ol { padding-left: 19px; }
     .terms-full-box li { margin-bottom: 8px; }
-    .terms-full-box li:last-child { margin-bottom: 0; }
-    .terms-full-box li strong { color: #0F172A; }
+    .agree-check-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 10px 11px; background: #E0F2F1; border: 1px solid #B2DFDB; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--teal-dark); cursor: pointer; }
+    .agree-check-row input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
 
-    .agree-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-top: 12px;
-      padding: 10px 11px;
-      background: #E0F2F1;
-      border: 1px solid #B2DFDB;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      cursor: pointer;
-    }
-
-    .agree-check-row input {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--teal);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    /* ==================== CART, ORDERS & ACCOUNT ==================== */
+    /* ==================== CART, ORDERS, ACCOUNT & PAYMENT POPUP ==================== */
     .content-pad { padding: 12px 14px 20px; }
-
-    .card {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(226, 232, 240, 0.7);
-      margin-bottom: 12px;
-    }
-
+    .card { background: #fff; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); border: 1px solid rgba(226, 232, 240, 0.7); margin-bottom: 12px; }
     .cart-item { display: flex; gap: 12px; align-items: center; }
-
-    .cart-item img {
-      width: 74px;
-      height: 74px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #F4F6F8;
-      flex-shrink: 0;
-    }
-
+    .cart-item img { width: 74px; height: 74px; border-radius: 10px; object-fit: cover; background: #F4F6F8; flex-shrink: 0; }
     .cart-info { flex: 1; min-width: 0; }
     .cart-name { font-size: 15px; font-weight: 700; color: var(--text); }
     .cart-meta { font-size: 12.5px; color: var(--muted); margin: 2px 0; }
     .cart-price { font-size: 14px; font-weight: 700; color: var(--orange); margin-bottom: 6px; }
     .cart-controls { display: flex; align-items: center; gap: 10px; }
-
-    .qty-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid #CFD8DC;
-      background: #F5F7FA;
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .qty-circle { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #CFD8DC; background: #F5F7FA; color: var(--text); font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .qty-circle.plus { border-color: #B2DFDB; background: var(--teal-soft); color: var(--teal); }
+    .btn-remove { background: #FFEBEE; color: var(--red); border: none; border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; margin-left: 6px; }
 
-    .btn-remove {
-      background: #FFEBEE;
-      color: var(--red);
-      border: none;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-left: 6px;
-    }
-
-    .cart-sticky-summary {
-      position: fixed;
-      bottom: 64px;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      z-index: 35;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
-    }
-
+    .cart-sticky-summary { position: fixed; bottom: 64px; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 12px 16px; z-index: 35; box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06); }
     .summary-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
     .summary-bottom { display: flex; justify-content: space-between; align-items: center; }
     .grand-total-txt { font-size: 17px; font-weight: 700; color: var(--text); }
+    .btn-orange-pill { background: var(--orange); color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-orange-pill:hover { background: var(--orange-bright); }
 
-    .btn-orange-pill {
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 22px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
+    /* Semi-Auto bKash / Nagad Payment Popup */
+    .pay-modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
-    .btn-orange-pill:hover { background: var(--orange-bright); }
+    .pay-bill-banner { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 12px; padding: 10px 14px; margin: 10px 0 12px; }
+    .pay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .pay-tab-btn { border: 1.5px solid #CBD5E1; background: #fff; color: #334155; border-radius: 11px; padding: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .pay-tab-btn.active-bkash { background: #E2136E; border-color: #E2136E; color: #fff; }
+    .pay-tab-btn.active-nagad { background: #ED1C24; border-color: #ED1C24; color: #fff; }
+    .pay-num-box { border: 1.2px solid #CBD5E1; border-radius: 12px; padding: 10px 12px; background: #F8FAFC; margin-bottom: 12px; }
+    .pay-num-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .pay-verify-box { background: #E8F5E9; border: 1px solid #C8E6C9; border-radius: 12px; padding: 12px; }
 
     /* Orders */
     .order-search-wrap { padding: 12px 14px 4px; }
-
-    .order-card-head {
-      background: var(--teal-soft);
-      border-radius: 10px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
+    .order-card-head { background: var(--teal-soft); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .tracking-txt { font-size: 13.5px; font-weight: 700; color: var(--teal-dark); }
-
-    .btn-copy-mini {
-      background: var(--teal);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-copy-mini { background: var(--teal); color: #fff; border: none; border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
     .order-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .order-prod-title { font-size: 16px; font-weight: 700; }
-
     .status-pill { font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px; color: #fff; flex-shrink: 0; }
     .st-pending { background: #F57C00; }
     .st-preparing { background: #0288D1; }
     .st-shipped { background: #6A1B9A; }
     .st-delivered { background: #2E7D32; }
     .st-cancelled { background: #C62828; }
-
     .steps-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
     .step-item { text-align: center; font-size: 11px; font-weight: 600; padding: 5px 2px; border-radius: 7px; background: #F1F5F8; color: #90A4AE; }
     .step-item.done { background: var(--teal-soft); color: var(--teal-dark); }
-
     .order-body-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .order-meta-list { flex: 1; min-width: 0; font-size: 13px; color: #475569; line-height: 1.65; }
-
-    .order-prod-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #F5F7FA;
-      border: 1px solid #E0E7EE;
-      flex-shrink: 0;
-    }
-
+    .order-prod-thumb { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #F5F7FA; border: 1px solid #E0E7EE; flex-shrink: 0; }
     .window-note { font-size: 12px; color: #E65100; font-weight: 600; margin-top: 6px; }
     .order-actions { display: flex; gap: 10px; margin-top: 12px; }
+    .btn-return { flex: 1; background: var(--red); color: #fff; border: none; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-complaint { flex: 1; background: #5E35B1; color: #fff; border: none; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
-    .btn-return {
-      flex: 1;
-      background: var(--red);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-complaint {
-      flex: 1;
-      background: #5E35B1;
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Account */
+    /* Account & Form Inputs */
     .help-banner-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .help-icon-circle { width: 44px; height: 44px; border-radius: 50%; background: #ECEFF1; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
     .section-teal-title { font-size: 16px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
-
-    .field-input {
-      width: 100%;
-      border: 1.2px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      margin-bottom: 10px;
-      outline: none;
-      background: #fff;
-    }
-
+    .field-input { width: 100%; border: 1.2px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; color: var(--text); margin-bottom: 10px; outline: none; background: #fff; }
     .field-input:focus { border-color: var(--teal); }
-
-    .btn-teal-full {
-      width: 100%;
-      background: var(--teal);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .btn-teal-full { width: 100%; background: var(--teal); color: #fff; border: none; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
     .btn-teal-full:hover { background: var(--teal-dark); }
-
-    .btn-danger-outline {
-      width: 100%;
-      background: #FFF5F5;
-      color: var(--red);
-      border: 1.2px solid #FFCDD2;
-      border-radius: 999px;
-      padding: 11px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .profile-avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 32px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      overflow: hidden;
-    }
-
+    .btn-danger-outline { width: 100%; background: #FFF5F5; color: var(--red); border: 1.2px solid #FFCDD2; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .profile-avatar { width: 82px; height: 82px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; overflow: hidden; }
     .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-
     .dual-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-
-    .btn-privacy {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 11px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-facebook {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-    }
-
+    .btn-privacy { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
+    .btn-facebook { background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
     .mobile-seller-wrap { display: block; }
 
-    /* ==================== DESKTOP FOOTER ==================== */
-    .desktop-footer {
-      display: none;
-      background: #0F2926;
-      color: #E2F1EE;
-      margin-top: 24px;
-      padding: 28px 24px;
-      border-top: 4px solid var(--orange);
-    }
-
-    .footer-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 24px;
-    }
-
+    /* Footer & Bottom Nav */
+    .desktop-footer { display: none; background: #0F2926; color: #E2F1EE; margin-top: 24px; padding: 28px 24px; border-top: 4px solid var(--orange); }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
     .footer-inner h3 { font-size: 16px; color: #fff; margin-bottom: 8px; }
     .footer-inner p, .footer-inner a { font-size: 13.5px; color: #B2DFDB; text-decoration: none; display: block; margin-bottom: 5px; }
-    .footer-inner a:hover { color: #fff; }
+    .footer-copy { max-width: 1440px; margin: 18px auto 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; color: #80CBC4; display: flex; justify-content: space-between; }
 
-    .footer-copy {
-      max-width: 1440px;
-      margin: 18px auto 0;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 12.5px;
-      color: #80CBC4;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* ==================== MOBILE BOTTOM NAVIGATION ==================== */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 45;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      font-family: inherit;
-      color: #64748B;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      position: relative;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 45; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04); }
+    .nav-btn { background: none; border: none; font-family: inherit; color: #64748B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; position: relative; font-size: 12px; font-weight: 600; }
     .nav-btn.active { color: var(--teal); }
     .nav-icon { font-size: 20px; line-height: 1.1; }
+    .cart-badge { position: absolute; top: 6px; right: calc(50% - 22px); background: #D32F2F; color: #fff; font-size: 10.5px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; padding: 0 5px; display: none; align-items: center; justify-content: center; }
 
-    .cart-badge {
-      position: absolute;
-      top: 6px;
-      right: calc(50% - 22px);
-      background: #D32F2F;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      padding: 0 5px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @keyframes badgePop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.38); }
-      100% { transform: scale(1); }
-    }
-
-    .badge-pop { animation: badgePop 0.35s ease; }
-
-    /* ==================== OVERLAYS ==================== */
-    .overlay-screen {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
+    /* Overlays & Modals */
+    .overlay-screen { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 60; display: none; align-items: center; justify-content: center; }
     .overlay-screen.open { display: flex; }
-
-    .overlay-sheet {
-      width: 100%;
-      height: 100%;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .overlay-header {
-      background: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
+    .overlay-sheet { width: 100%; height: 100%; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+    .overlay-header { background: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .overlay-header.teal-head { background: var(--teal); color: #fff; border-bottom: none; }
     .overlay-header.teal-head .icon-btn { color: #fff; }
-    .overlay-header.teal-head .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
-
     .overlay-header.orange-head { background: #E65100; color: #fff; border-bottom: none; }
     .overlay-header.orange-head .icon-btn { color: #fff; }
-    .overlay-header.orange-head .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      font-size: 21px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-    }
-
-    .icon-btn:hover { background: #F1F5F9; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); }
     .overlay-body { flex: 1; overflow-y: auto; padding-bottom: 30px; }
+    .overlay-footer { background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
 
-    .overlay-footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-shrink: 0;
-    }
-
-    /* Fullscreen Photo Viewer Overlay */
-    .photo-viewer-sheet {
-      width: 100%;
-      height: 100%;
-      background: #0F172A;
-      display: flex;
-      flex-direction: column;
-      color: #fff;
-    }
-
-    .photo-viewer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-    }
-
-    .photo-viewer-main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      overflow: hidden;
-    }
-
-    .photo-viewer-main img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .photo-viewer-strip {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px 20px;
-      overflow-x: auto;
-    }
-
-    .photo-viewer-strip img {
-      width: 58px;
-      height: 58px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 2px solid transparent;
-      cursor: pointer;
-      opacity: 0.7;
-    }
-
+    .photo-viewer-sheet { width: 100%; height: 100%; background: #0F172A; display: flex; flex-direction: column; color: #fff; }
+    .photo-viewer-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+    .photo-viewer-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
+    .photo-viewer-main img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+    .photo-viewer-strip { display: flex; justify-content: center; gap: 8px; padding: 12px 16px 20px; overflow-x: auto; }
+    .photo-viewer-strip img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; border: 2px solid transparent; cursor: pointer; opacity: 0.7; }
     .photo-viewer-strip img.active { border-color: #4DB6AC; opacity: 1; }
 
-    /* Special Discount & Weekly Haat Overlay Hero */
     .discount-hero-box { border-radius: 15px; overflow: hidden; background: #fff; margin-bottom: 12px; box-shadow: var(--shadow); }
     .discount-hero-img { width: 100%; height: auto; display: block; }
     .weekly-live-hero { border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; background: linear-gradient(95deg, #F57224, #00695C); color: #fff; box-shadow: var(--shadow); }
 
-    /* Product Details */
     .pd-layout { display: block; }
     .pd-main-img-box { background: #fff; width: 100%; aspect-ratio: 1 / 0.85; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .pd-main-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -1503,53 +607,14 @@
     .btn-add-cart { flex: 1; background: var(--gold); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .btn-buy-now { flex: 1; background: var(--orange-bright); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 
-    /* ==================== MODAL & TOAST ==================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      z-index: 95;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 95; display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: #fff;
-      border-radius: 18px;
-      padding: 20px;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
+    .modal-box { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 20px; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
     .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .btn-sm { border: none; border-radius: 9px; padding: 9px 15px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
-    .toast {
-      position: fixed;
-      bottom: 82px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      z-index: 120;
-      max-width: 90%;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-    }
-
+    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13.5px; z-index: 120; max-width: 90%; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
     .toast.show { opacity: 1; }
     .empty-state { text-align: center; padding: 42px 20px; color: var(--muted); }
     .empty-state .emoji { font-size: 42px; margin-bottom: 8px; }
@@ -1557,13 +622,11 @@
     .stars { color: #F59E0B; font-size: 14px; }
     .radio-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; }
 
-    /* ==================== TABLET (680px - 959px) ==================== */
     @media (min-width: 680px) {
       .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .banner-wrap { aspect-ratio: 21 / 9; }
     }
 
-    /* ==================== DESKTOP & LAPTOP FULL-DISPLAY (>= 960px) ==================== */
     @media (min-width: 960px) {
       .top-navbar-inner { padding: 11px 22px; gap: 18px; }
       .brand-logo { font-size: 31px; }
@@ -1574,14 +637,7 @@
       .desktop-footer { display: block; }
       .mobile-seller-wrap { display: none; }
 
-      .workspace-shell {
-        display: grid;
-        grid-template-columns: 255px minmax(0, 1fr) 255px;
-        gap: 18px;
-        padding: 18px 20px 30px;
-        align-items: start;
-      }
-
+      .workspace-shell { display: grid; grid-template-columns: 255px minmax(0, 1fr) 255px; gap: 18px; padding: 18px 20px 30px; align-items: start; }
       .side-column { display: block; position: sticky; top: 76px; }
       .banner-wrap { margin: 0 0 14px; aspect-ratio: 16 / 7.5; border-radius: 18px; }
       .weekly-card { margin: 0 0 14px; border-radius: 16px; }
@@ -1598,44 +654,13 @@
       .page-header { border-radius: 15px; border: 1px solid var(--border); margin-bottom: 12px; }
       .content-pad { padding: 0 0 20px; }
       .order-search-wrap { padding: 0 0 12px; }
-
-      .cart-sticky-summary {
-        position: sticky;
-        bottom: 14px;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: var(--shadow-hover);
-        margin-top: 12px;
-      }
+      .cart-sticky-summary { position: sticky; bottom: 14px; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-hover); margin-top: 12px; }
 
       .overlay-screen { padding: 22px; }
-      .overlay-sheet {
-        max-width: 900px;
-        max-height: 90vh;
-        height: auto;
-        border-radius: 20px;
-        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
-      }
-
+      .overlay-sheet { max-width: 900px; max-height: 90vh; height: auto; border-radius: 20px; box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35); }
       .overlay-sheet.narrow-sheet { max-width: 660px; }
-
-      .pd-layout {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        gap: 16px;
-        padding: 16px;
-        align-items: start;
-      }
-
-      .pd-gallery-col {
-        position: sticky;
-        top: 12px;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-      }
-
+      .pd-layout { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px; align-items: start; }
+      .pd-gallery-col { position: sticky; top: 12px; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
       .pd-info-col .content-pad { padding: 0; }
       .toast { bottom: 26px; }
     }
@@ -1675,7 +700,7 @@
   <!-- ==================== 3-COLUMN WORKSPACE SHELL ==================== -->
   <div class="workspace-shell">
 
-    <!-- ========== LEFT SIDEBAR (DESKTOP) ========== -->
+    <!-- LEFT SIDEBAR -->
     <aside class="side-column" id="leftSidebar">
       <div class="side-card">
         <div class="side-card-head">
@@ -1710,7 +735,7 @@
       </div>
     </aside>
 
-    <!-- ========== CENTER MAIN CONTENT ========== -->
+    <!-- CENTER MAIN CONTENT -->
     <main class="main-column">
 
       <!-- TAB 1: HOME -->
@@ -1749,6 +774,7 @@
         <div class="cat-strip" id="categoryStrip"></div>
         <div id="homeLoader" class="loader">পণ্য লোড হচ্ছে...</div>
         <div class="product-grid" id="productGrid"></div>
+        <div id="homeLoadMoreWrap" style="text-align:center;padding:4px 14px 22px;"></div>
       </section>
 
       <!-- TAB 2: CART -->
@@ -1842,7 +868,7 @@
       </section>
     </main>
 
-    <!-- ========== RIGHT SIDEBAR (DESKTOP) ========== -->
+    <!-- RIGHT SIDEBAR -->
     <aside class="side-column" id="rightSidebar">
       <div class="side-card">
         <div class="side-card-head">
@@ -2041,8 +1067,8 @@
               <input type="radio" name="payMethod" value="bKash / Nagad" onchange="togglePayNote()" />
               <span>বিকাশ / নগদ (bKash / Nagad)</span>
             </label>
-            <div id="mobilePayNote" style="display:none;font-size:12.5px;color:var(--orange);background:var(--orange-soft);padding:8px 10px;border-radius:8px;margin-top:4px;">
-              অর্ডার কনফার্ম করার পর দোকানদার আপনার সাথে যোগাযোগ করে পেমেন্ট নম্বর জানাবেন।
+            <div id="mobilePayNote" style="display:none;font-size:12.5px;color:#AD1457;background:#FCE4EC;padding:8px 10px;border-radius:8px;margin-top:4px;">
+              ‘অর্ডার কনফার্ম করুন’ বাটনে চাপ দিলে bKash ও Nagad নম্বর এবং TrxID দেওয়ার পপ-আপ খুলবে।
             </div>
           </div>
           <div class="card">
@@ -2229,6 +1255,43 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY 9: SEMI-AUTO BKASH / NAGAD PAYMENT POPUP ==================== -->
+  <div class="overlay-screen" id="mobilePayOverlay" style="padding:16px;" onclick="onOverlayBackdropClick(event, 'mobilePayOverlay')">
+    <div class="pay-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:17px;color:#1E293B;">মোবাইল ব্যাংকিং পেমেন্ট</strong>
+        <button class="icon-btn" onclick="closeTopOverlay()">✕</button>
+      </div>
+
+      <div class="pay-bill-banner">
+        <div style="font-size:12px;color:#64748B;">মোট পরিশোধযোগ্য বিল</div>
+        <div id="payPopupTotal" style="font-size:24px;font-weight:700;color:#E65100;">৳0</div>
+      </div>
+
+      <div class="pay-tabs">
+        <button type="button" id="btnPayTabBkash" class="pay-tab-btn active-bkash" onclick="selectMobilePayProvider('bKash')">bKash (বিকাশ)</button>
+        <button type="button" id="btnPayTabNagad" class="pay-tab-btn" onclick="selectMobilePayProvider('Nagad')">Nagad (নগদ)</button>
+      </div>
+
+      <div class="pay-num-box">
+        <div id="payInstructionText" style="font-size:12.5px;color:#475569;">নিচের bKash (Personal) নম্বরে Send Money করুন:</div>
+        <div class="pay-num-row">
+          <strong id="payReceiverNumberText" style="font-size:19px;letter-spacing:0.5px;color:#0F172A;">লোড হচ্ছে...</strong>
+          <button type="button" class="btn-copy-mini" style="padding:6px 14px;font-size:13px;" onclick="copyReceiverPayNumber()">কপি</button>
+        </div>
+      </div>
+
+      <div class="pay-verify-box">
+        <div style="font-size:13.5px;font-weight:700;color:#1B5E20;margin-bottom:8px;">পেমেন্ট নিশ্চিত করার তথ্য দিন</div>
+        <label class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন (সেন্ডার নম্বর):</label>
+        <input id="paySenderInput" class="field-input" type="tel" placeholder="যেমন: 017XXXXXXXX" />
+        <label class="field-label">ট্রানজেকশন আইডি (TrxID):</label>
+        <input id="payTrxIdInput" class="field-input" type="text" placeholder="যেমন: BGH7X9K2M1" style="text-transform:uppercase;" />
+        <button type="button" id="btnConfirmMobilePay" class="btn-teal-full" onclick="submitMobileBankingOrder()">অর্ডার সম্পন্ন করুন</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== GENERIC MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box" id="modalBox"></div>
@@ -2244,7 +1307,8 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc,
-      updateDoc, deleteDoc, query, where, limit, onSnapshot, serverTimestamp, increment
+      updateDoc, deleteDoc, query, where, orderBy, startAt, endAt, startAfter,
+      limit, onSnapshot, serverTimestamp, increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // ==================== Firebase, Analytics & Cloudinary Config ====================
@@ -2267,31 +1331,22 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ==================== Dual Traffic Tracking (Firestore Daily Stats + Google Analytics) ====================
+    // ==================== Traffic Tracking ====================
     const WEB_LAST_VISIT_KEY = "haat_web_last_visit_date";
     const WEB_LAST_LOGIN_KEY = "haat_web_last_login_date";
 
     function getTodayDateKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
 
     function sendAnalyticsEvent(eventName, params = {}) {
-      try {
-        if (analytics) logEvent(analytics, eventName, params);
-      } catch {}
+      try { if (analytics) logEvent(analytics, eventName, params); } catch {}
     }
 
     function incrementDailyWebStat(fieldName) {
       const today = getTodayDateKey();
-      setDoc(doc(db, "daily_stats", today), {
-        date: today,
-        [fieldName]: increment(1),
-        updatedAt: serverTimestamp()
-      }, { merge: true }).catch(() => {});
+      setDoc(doc(db, "daily_stats", today), { date: today, [fieldName]: increment(1), updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
     }
 
     function trackDailyWebVisit() {
@@ -2314,11 +1369,8 @@
       incrementDailyWebStat("webLogins");
     }
 
-    const MANUAL_WEEKLY_HAAT_IMAGE = "";
-    const CUSTOM_LEFT_IMAGE_ADS = [];
-    const CUSTOM_RIGHT_MEDIA_ADS = [];
-
-    // ==================== App State ====================
+    // ==================== App State & Constants ====================
+    const HOME_PAGE_SIZE = 30;
     const NEW_PRODUCT_WINDOW_MS = 48 * 60 * 60 * 1000;
     const RETURN_WINDOW_MS = 24 * 60 * 60 * 1000;
     const DEFAULT_PRIVACY = "https://sites.google.com/view/haat-app-privacy-bd";
@@ -2338,7 +1390,7 @@
 
     const ALL_OVERLAYS = [
       "discountOverlay", "weeklyHaatOverlay", "productOverlay", "checkoutOverlay",
-      "helpOverlay", "shopOverlay", "sellerApplyOverlay", "photoViewerOverlay"
+      "helpOverlay", "shopOverlay", "sellerApplyOverlay", "photoViewerOverlay", "mobilePayOverlay"
     ];
 
     const CATEGORY_CHIPS = [
@@ -2356,6 +1408,14 @@
     ];
 
     let allProducts = [];
+    const productMap = new Map();
+    let lastVisibleProductDoc = null;
+    let hasMoreProducts = true;
+    let isLoadingMoreProducts = false;
+    let useCreatedAtQuery = true;
+    let lastServerSearchTerm = "";
+    let searchDebounceTimer = null;
+
     let adBanners = [];
     let shopBannersList = [];
     let firestoreLeftAds = [];
@@ -2376,6 +1436,16 @@
     let discountFilter = "all";
     let weeklyHaatConfig = { mode: "auto", bannerImageUrl: "", bannerTitle: "", bannerSubtitle: "" };
 
+    // Live Payment Gateway Numbers (Synced with SuperAdminActivity -> settings/payment_info)
+    let paymentConfig = {
+      bkashNumber: "",
+      bkashType: "Personal",
+      nagadNumber: "",
+      nagadType: "Personal"
+    };
+    let selectedMobileProvider = "bKash";
+    let pendingOrderCheckoutData = null;
+
     let myOrders = [];
     let extraTrackedOrders = [];
     let myComplaints = [];
@@ -2394,7 +1464,7 @@
     let reviewPhotoRegistry = {};
     let viewerPhotos = [];
 
-    // ==================== Back Button & Navigation State ====================
+    // ==================== Navigation & Back State ====================
     let navState = { depth: 0, tab: "home", overlays: [], modal: false, productId: null, priceCtx: "home" };
 
     function renderNavigationDOM() {
@@ -2482,9 +1552,8 @@
 
     window.switchTab = function(tabName, replace = false) {
       if (tabName === "home") {
-        if (navState.depth > 0) {
-          history.go(-navState.depth);
-        } else {
+        if (navState.depth > 0) history.go(-navState.depth);
+        else {
           navState = { depth: 0, tab: "home", overlays: [], modal: false, productId: null, priceCtx: "home" };
           renderNavigationDOM();
         }
@@ -2510,7 +1579,7 @@
 
     window.closeModal = function() { if (navState.modal) goBackStep(); };
 
-    // ==================== Utility Helpers ====================
+    // ==================== Helpers ====================
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -2521,11 +1590,8 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function formatPrice(n) {
@@ -2539,6 +1605,19 @@
       return digits;
     }
 
+    function optimizeCloudinaryImageUrl(url, width = 420) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (s.includes("res.cloudinary.com") && s.includes("/image/upload/")) {
+        const idx = s.indexOf("/image/upload/");
+        const after = s.slice(idx + "/image/upload/".length);
+        if (!after.startsWith("w_") && !after.startsWith("c_") && !after.startsWith("q_") && !after.startsWith("f_")) {
+          return s.slice(0, idx + "/image/upload/".length) + `w_${width},q_auto,f_auto/` + after;
+        }
+      }
+      return s;
+    }
+
     function ensureCityLabel(raw) {
       const s = String(raw || "").trim();
       if (!s) return "";
@@ -2549,26 +1628,13 @@
       return s;
     }
 
-    function formatAreaDisplay(raw) {
-      return String(raw || "").replace(/বিভাগ/g, "").trim();
-    }
+    function formatAreaDisplay(raw) { return String(raw || "").replace(/বিভাগ/g, "").trim(); }
 
     function normalizeArea(raw) {
       let s = String(raw || "").trim().toLowerCase()
-        .replace(/বিভাগ/g, "")
-        .replace(/সিটি/g, "")
-        .replace(/শহর/g, "")
-        .replace(/সদর/g, "")
-        .replace(/জেলা/g, "")
-        .replace(/উপজেলা/g, "")
-        .replace(/থানা/g, "")
-        .replace(/\bcity\b/g, "")
-        .replace(/\bdivision\b/g, "")
-        .replace(/\bdistrict\b/g, "")
-        .replace(/\bsadar\b/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-
+        .replace(/বিভাগ|সিটি|শহর|সদর|জেলা|উপজেলা|থানা/g, "")
+        .replace(/\b(city|division|district|sadar)\b/g, "")
+        .replace(/\s+/g, " ").trim();
       if (s === "dhaka") return "ঢাকা";
       if (s === "chattogram" || s === "chittagong" || s === "ctg") return "চট্টগ্রাম";
       if (s === "rajshahi") return "রাজশাহী";
@@ -2583,10 +1649,7 @@
     function areasMatch(a, b) {
       if (!a || !b) return false;
       if (a === b) return true;
-      if (a.length >= 2 && b.length >= 2) {
-        return a.includes(b) || b.includes(a);
-      }
-      return false;
+      return (a.length >= 2 && b.length >= 2) ? (a.includes(b) || b.includes(a)) : false;
     }
 
     function buildFormattedAddress(street, thana, district) {
@@ -2605,8 +1668,7 @@
 
     function generateSellerCode(vendorId) {
       if (!vendorId) return "V1000";
-      const num = 1000 + ((javaHashCode(String(vendorId)) & 0x7fffffff) % 9000);
-      return "V" + num;
+      return "V" + (1000 + ((javaHashCode(String(vendorId)) & 0x7fffffff) % 9000));
     }
 
     function toMillis(ts) {
@@ -2627,8 +1689,7 @@
     function formatShortDate(ts) {
       const ms = toMillis(ts);
       if (!ms) return "";
-      const d = new Date(ms);
-      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      return new Date(ms).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     }
 
     function parseList(val) {
@@ -2642,23 +1703,10 @@
       return l.endsWith(".mp4") || l.endsWith(".webm") || l.endsWith(".mov") || l.includes("/video/upload/");
     }
 
-    function isWeeklyHaatProduct(p) {
-      return Boolean(p.weeklyHaat) && Number(p.weeklyHaatDiscount || 0) > 0;
-    }
-
-    function isSpecialDiscountProduct(p) {
-      return Boolean(p.specialDiscount) && Number(p.specialDiscountPercent || 0) > 0;
-    }
-
-    function isRegularProduct(p) {
-      return !isWeeklyHaatProduct(p) && !isSpecialDiscountProduct(p);
-    }
-
-    function isNewProduct(p) {
-      if (!p.createdAtMs) return false;
-      const diff = Date.now() - p.createdAtMs;
-      return diff >= 0 && diff <= NEW_PRODUCT_WINDOW_MS;
-    }
+    function isWeeklyHaatProduct(p) { return Boolean(p.weeklyHaat) && Number(p.weeklyHaatDiscount || 0) > 0; }
+    function isSpecialDiscountProduct(p) { return Boolean(p.specialDiscount) && Number(p.specialDiscountPercent || 0) > 0; }
+    function isRegularProduct(p) { return !isWeeklyHaatProduct(p) && !isSpecialDiscountProduct(p); }
+    function isNewProduct(p) { return p.createdAtMs && (Date.now() - p.createdAtMs) >= 0 && (Date.now() - p.createdAtMs) <= NEW_PRODUCT_WINDOW_MS; }
 
     function computeCardPricing(p, priceCtx = "home") {
       let displayPrice = p.price;
@@ -2727,7 +1775,22 @@
       };
     }
 
-    // ==================== Cloudinary Image Upload Helper ====================
+    function mergeProductDocs(docSnaps) {
+      let added = false;
+      docSnaps.forEach(snap => {
+        const p = normalizeProduct(snap);
+        if (!p.inStock) {
+          if (productMap.delete(p.id)) added = true;
+          return;
+        }
+        if (!productMap.has(p.id)) added = true;
+        productMap.set(p.id, p);
+      });
+      allProducts = Array.from(productMap.values()).sort((a, b) => b.createdAtMs - a.createdAtMs);
+      return added;
+    }
+
+    // ==================== Cloudinary Upload Helper ====================
     function compressImageToBlob(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -2735,8 +1798,7 @@
           const img = new Image();
           img.onload = () => {
             const maxDim = 1280;
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               const ratio = Math.min(maxDim / w, maxDim / h);
               w = Math.round(w * ratio);
@@ -2745,9 +1807,8 @@
             const canvas = document.createElement("canvas");
             canvas.width = w;
             canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.85);
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            canvas.toBlob((blob) => resolve(blob || file), "image/webp", 0.80);
           };
           img.onerror = () => resolve(file);
           img.src = ev.target.result;
@@ -2760,16 +1821,11 @@
     async function uploadImageToCloudinary(file) {
       const blob = await compressImageToBlob(file);
       const fd = new FormData();
-      fd.append("file", blob, `review_${Date.now()}.jpg`);
+      fd.append("file", blob, `review_${Date.now()}.webp`);
       fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-        method: "POST",
-        body: fd
-      });
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: "POST", body: fd });
       const json = await res.json();
-      if (!res.ok || !json.secure_url) {
-        throw new Error(json?.error?.message || "ছবি আপলোড ব্যর্থ হয়েছে");
-      }
+      if (!res.ok || !json.secure_url) throw new Error(json?.error?.message || "ছবি আপলোড ব্যর্থ হয়েছে");
       return json.secure_url;
     }
 
@@ -2777,9 +1833,7 @@
     window.toggleSellerSubmitBtn = function() {
       const chk = document.getElementById("appAgreeCheck");
       const btn = document.getElementById("btnSubmitSellerApp");
-      if (btn && chk) {
-        btn.disabled = !chk.checked;
-      }
+      if (btn && chk) btn.disabled = !chk.checked;
     };
 
     window.openSellerApplyOverlay = function() {
@@ -2790,13 +1844,11 @@
     };
 
     window.submitSellerApplicationNow = async function() {
-      const agreed = document.getElementById("appAgreeCheck").checked;
-      if (!agreed) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
+      if (!document.getElementById("appAgreeCheck").checked) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
 
       const applicantName = (document.getElementById("appName").value || "").trim();
       const shopName = (document.getElementById("appShopName").value || "").trim();
-      const rawPhone = (document.getElementById("appPhone").value || "").trim();
-      const cleanPhone = normalizePhone(rawPhone);
+      const cleanPhone = normalizePhone(document.getElementById("appPhone").value || "");
       const email = (document.getElementById("appEmail").value || "").trim();
       const nidNumber = (document.getElementById("appNid").value || "").replace(/\s+/g, "").trim();
       const division = (document.getElementById("appDivision").value || "").trim();
@@ -2820,18 +1872,10 @@
         const appCode = "APP-" + (10000 + Math.floor(Math.random() * 90000));
         await addDoc(collection(db, "vendor_applications"), {
           applicationId: appCode,
-          applicantName,
-          shopName,
-          phone: cleanPhone,
-          email,
-          nidNumber,
-          division,
-          district,
-          address,
+          applicantName, shopName, phone: cleanPhone, email, nidNumber,
+          division, district, address,
           fullAddress: `${address}, জেলা: ${district}, ${division} বিভাগ`,
-          agreedTerms: true,
-          status: "pending",
-          source: "website",
+          agreedTerms: true, status: "pending", source: "website",
           createdAt: serverTimestamp()
         });
 
@@ -2857,12 +1901,7 @@
         `;
         pushNavState({ overlays: [], modal: true }, true);
       } catch (e) {
-        const msg = String(e.message || "");
-        if (msg.toLowerCase().includes("permission")) {
-          showToast("সার্ভার পারমিশন এরর: Firebase Firestore Rules-এ vendor_applications চালু করুন।");
-        } else {
-          showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + msg);
-        }
+        showToast("আবেদন পাঠাতে সমস্যা হয়েছে: " + (e.message || ""));
       } finally {
         btn.textContent = "আবেদন জমা দিন";
         toggleSellerSubmitBtn();
@@ -2870,20 +1909,11 @@
     };
 
     // ==================== Local Profile, Saved Location & Cart ====================
-    function getLocalProfile() {
-      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; }
-    }
-    function setLocalProfile(obj) {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...getLocalProfile(), ...obj }));
-    }
+    function getLocalProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; } }
+    function setLocalProfile(obj) { localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...getLocalProfile(), ...obj })); }
     function clearLocalProfile() { localStorage.removeItem(PROFILE_KEY); }
-    function getCart() {
-      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
-    }
-    function saveCart(items, animate = false) {
-      localStorage.setItem(CART_KEY, JSON.stringify(items));
-      updateCartBadge(animate);
-    }
+    function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } }
+    function saveCart(items, animate = false) { localStorage.setItem(CART_KEY, JSON.stringify(items)); updateCartBadge(animate); }
     function getSavedDivision() { return ensureCityLabel(localStorage.getItem(DIV_KEY) || ""); }
     function saveSelectedDivision(div) { localStorage.setItem(DIV_KEY, ensureCityLabel(div)); }
     function getSavedDistrict() { return localStorage.getItem(DIST_KEY) || ""; }
@@ -2906,7 +1936,6 @@
           return Number(item.divisionDeliveryCharge || 0);
         }
       }
-
       if (Number(item.allBangladeshDeliveryCharge) > 0) return Number(item.allBangladeshDeliveryCharge);
       if (Number(item.deliveryCharge) > 0) return Number(item.deliveryCharge);
       return Number(item.divisionDeliveryCharge || 0);
@@ -2948,11 +1977,6 @@
         if (total > 0) {
           badge.textContent = total > 99 ? "99+" : String(total);
           badge.style.display = "inline-flex";
-          if (animate) {
-            badge.classList.remove("badge-pop");
-            void badge.offsetWidth;
-            badge.classList.add("badge-pop");
-          }
         } else {
           badge.style.display = "none";
         }
@@ -2980,25 +2004,19 @@
         setLocalProfile({ auth_email: deviceEmail, auth_pass: devicePass });
       }
       await setDoc(doc(db, "users", user.uid), {
-        role: "customer",
-        name,
-        phone: cleanPhone,
-        address,
-        updatedAt: serverTimestamp()
+        role: "customer", name, phone: cleanPhone, address, updatedAt: serverTimestamp()
       }, { merge: true });
       setLocalProfile({ name, phone: cleanPhone, address });
       trackDailyWebLogin();
       return { uid: user.uid, name, phone: cleanPhone, address };
     }
 
-    // ==================== WEEKLY HAAT + SPECIAL DISCOUNT PAGE ====================
+    // ==================== WEEKLY HAAT & SPECIAL DISCOUNT ====================
     function isWeeklyHaatLiveNow() {
       const mode = String(weeklyHaatConfig.mode || "auto").toLowerCase();
       if (mode === "off" || mode === "closed") return false;
       const now = new Date();
-      const day = now.getDay();
-      const hour = now.getHours();
-      return day === 5 && hour >= 10 && hour < 22;
+      return now.getDay() === 5 && now.getHours() >= 10 && now.getHours() < 22;
     }
 
     function getSecondsUntilNextFriday10AM(now) {
@@ -3006,14 +2024,12 @@
       target.setHours(10, 0, 0, 0);
       const daysUntilFri = (5 - now.getDay() + 7) % 7;
       target.setDate(target.getDate() + daysUntilFri);
-      if (target.getTime() <= now.getTime()) {
-        target.setDate(target.getDate() + 7);
-      }
+      if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 7);
       return Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
     }
 
     function renderWeeklyHaatBannerUI() {
-      const imgUrl = (weeklyHaatConfig.bannerImageUrl || MANUAL_WEEKLY_HAAT_IMAGE || "").trim();
+      const imgUrl = (weeklyHaatConfig.bannerImageUrl || "").trim();
       const title = (weeklyHaatConfig.bannerTitle || "").trim() || DEFAULT_WEEKLY_TITLE;
       const schedule = (weeklyHaatConfig.bannerSubtitle || "").trim() || DEFAULT_WEEKLY_SCHEDULE;
 
@@ -3025,17 +2041,11 @@
       if (imgUrl) {
         imgEl.src = imgUrl;
         imgBox.classList.add("has-img");
-        if (discHeroBox && discImg) {
-          discImg.src = imgUrl;
-          discHeroBox.style.display = "block";
-        }
+        if (discHeroBox && discImg) { discImg.src = imgUrl; discHeroBox.style.display = "block"; }
       } else {
         imgEl.src = "";
         imgBox.classList.remove("has-img");
-        if (discHeroBox && discImg) {
-          discImg.src = "";
-          discHeroBox.style.display = "none";
-        }
+        if (discHeroBox && discImg) { discImg.src = ""; discHeroBox.style.display = "none"; }
       }
 
       document.getElementById("weeklyTitleText").textContent = title;
@@ -3050,7 +2060,7 @@
       const boxes = document.getElementById("countdownBoxes");
 
       const mode = String(weeklyHaatConfig.mode || "auto").toLowerCase();
-      const hasOccasionImg = Boolean((weeklyHaatConfig.bannerImageUrl || MANUAL_WEEKLY_HAAT_IMAGE || "").trim());
+      const hasOccasionImg = Boolean((weeklyHaatConfig.bannerImageUrl || "").trim());
       const liveNow = isWeeklyHaatLiveNow();
 
       if (liveNow) {
@@ -3058,20 +2068,16 @@
         bar.style.display = "flex";
         statusTxt.textContent = "চলছে";
         boxes.style.display = "flex";
-
         const now = new Date();
         const endToday = new Date(now);
         endToday.setHours(22, 0, 0, 0);
-        const diffSec = Math.max(0, Math.floor((endToday.getTime() - now.getTime()) / 1000));
-        setCountdownBoxes(diffSec);
+        setCountdownBoxes(Math.max(0, Math.floor((endToday.getTime() - now.getTime()) / 1000)));
       } else if (mode === "auto") {
         card.style.display = "block";
         bar.style.display = "flex";
         statusTxt.textContent = "শুরু হতে বাকি";
         boxes.style.display = "flex";
-
-        const diffSec = getSecondsUntilNextFriday10AM(new Date());
-        setCountdownBoxes(diffSec);
+        setCountdownBoxes(getSecondsUntilNextFriday10AM(new Date()));
       } else if (hasOccasionImg) {
         card.style.display = "block";
         bar.style.display = "none";
@@ -3081,12 +2087,9 @@
     }
 
     function setCountdownBoxes(totalSec) {
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      document.getElementById("cdH").textContent = h;
-      document.getElementById("cdM").textContent = m;
-      document.getElementById("cdS").textContent = s;
+      document.getElementById("cdH").textContent = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      document.getElementById("cdM").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cdS").textContent = String(totalSec % 60).padStart(2, "0");
     }
 
     setInterval(updateCountdownClock, 1000);
@@ -3098,6 +2101,11 @@
       const nextOverlays = navState.overlays.filter(x => x !== "discountOverlay");
       nextOverlays.push("discountOverlay");
       pushNavState({ overlays: nextOverlays }, false);
+
+      getDocs(query(collection(db, "products"), where("specialDiscount", "==", true), limit(40)))
+        .then(snap => {
+          if (!snap.empty && mergeProductDocs(snap.docs)) renderDiscountProducts();
+        }).catch(() => {});
     };
 
     window.setDiscountFilter = function(f) {
@@ -3113,9 +2121,7 @@
       if (!grid) return;
 
       let specialItems = allProducts.filter(p => isSpecialDiscountProduct(p));
-      if (discountFilter === "free") {
-        specialItems = specialItems.filter(p => p.freeDelivery);
-      }
+      if (discountFilter === "free") specialItems = specialItems.filter(p => p.freeDelivery);
 
       if (discountFilter === "special") {
         specialItems.sort((a, b) => (b.specialDiscountPercent - a.specialDiscountPercent) || (b.createdAtMs - a.createdAtMs));
@@ -3139,6 +2145,11 @@
       const nextOverlays = navState.overlays.filter(x => x !== "weeklyHaatOverlay");
       nextOverlays.push("weeklyHaatOverlay");
       pushNavState({ overlays: nextOverlays }, false);
+
+      getDocs(query(collection(db, "products"), where("weeklyHaat", "==", true), limit(40)))
+        .then(snap => {
+          if (!snap.empty && mergeProductDocs(snap.docs)) renderWeeklyHaatProducts();
+        }).catch(() => {});
     };
 
     function renderWeeklyHaatProducts() {
@@ -3156,41 +2167,28 @@
       grid.innerHTML = haatItems.map(p => productCardHtml(p, "weekly")).join("");
     }
 
-    // ==================== DESKTOP LEFT & RIGHT SIDEBAR ADS ====================
+    // ==================== SIDEBAR ADS & HERO BANNER ====================
     function rebuildLeftImageAds() {
       const slides = [];
       firestoreLeftAds.forEach(item => {
         if (item.mediaUrl && !isVideoUrl(item.mediaUrl)) {
           slides.push({
-            imageUrl: item.mediaUrl,
-            badge: item.badge || "বিজ্ঞাপন",
-            title: item.title || "",
-            subtitle: item.subtitle || "",
-            link: item.clickUrl || "",
-            productId: item.productId || ""
+            imageUrl: item.mediaUrl, badge: item.badge || "বিজ্ঞাপন",
+            title: item.title || "", subtitle: item.subtitle || "",
+            link: item.clickUrl || "", productId: item.productId || ""
           });
         }
       });
-      CUSTOM_LEFT_IMAGE_ADS.forEach(item => {
-        if (item.imageUrl) slides.push(item);
-      });
-
       if (slides.length < 2) {
         shopBannersList.forEach((url, i) => {
           if (slides.length < 6) {
-            slides.push({
-              imageUrl: url,
-              badge: "বিশেষ ব্যানার",
-              title: "হাট স্পেশাল ক্যাম্পেইন #" + (i + 1),
-              subtitle: "সেরা দামে আসল পণ্য",
-              productId: ""
-            });
+            slides.push({ imageUrl: url, badge: "বিশেষ ব্যানার", title: "হাট স্পেশাল ক্যাম্পেইন #" + (i + 1), subtitle: "সেরা দামে আসল পণ্য", productId: "" });
           }
         });
         allProducts.filter(isRegularProduct).forEach(p => {
           if (slides.length < 6 && p.imageUrls[0]) {
             slides.push({
-              imageUrl: p.imageUrls[0],
+              imageUrl: optimizeCloudinaryImageUrl(p.imageUrls[0], 420),
               badge: p.discountPercent > 0 ? `-${p.discountPercent}% ছাড়` : "নতুন কালেকশন",
               title: p.name,
               subtitle: `মাত্র ৳${formatPrice(p.price)}${p.freeDelivery ? " • ফ্রি ডেলিভারি" : ""}`,
@@ -3199,7 +2197,6 @@
           }
         });
       }
-
       leftAdSlides = slides;
       leftAdIdx = 0;
       renderLeftAdSlide();
@@ -3215,36 +2212,21 @@
         dots.innerHTML = "";
         return;
       }
-
       const show = (idx) => {
         leftAdIdx = (idx + leftAdSlides.length) % leftAdSlides.length;
         const s = leftAdSlides[leftAdIdx];
         const hasCaption = Boolean(s.badge || s.title || s.subtitle);
         box.innerHTML = `
           <img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.title || "Ad")}" />
-          ${hasCaption ? `
-            <div class="side-slide-caption">
-              ${s.badge ? `<span class="cap-badge">${escapeHtml(s.badge)}</span>` : ""}
-              ${s.title ? `<h4>${escapeHtml(s.title)}</h4>` : ""}
-              ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ""}
-            </div>
-          ` : ""}
+          ${hasCaption ? `<div class="side-slide-caption">${s.badge ? `<span class="cap-badge">${escapeHtml(s.badge)}</span>` : ""}${s.title ? `<h4>${escapeHtml(s.title)}</h4>` : ""}${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ""}</div>` : ""}
         `;
-        box.onclick = () => {
-          if (s.productId) openProductDetails(s.productId, "home");
-          else if (s.link) window.open(s.link, "_blank", "noopener");
-        };
-        dots.innerHTML = leftAdSlides.map((_, i) =>
-          `<span class="side-dot ${i === leftAdIdx ? "active" : ""}" onclick="event.stopPropagation(); goLeftAd(${i})"></span>`
-        ).join("");
+        box.onclick = () => { if (s.productId) openProductDetails(s.productId, "home"); else if (s.link) window.open(s.link, "_blank", "noopener"); };
+        dots.innerHTML = leftAdSlides.map((_, i) => `<span class="side-dot ${i === leftAdIdx ? "active" : ""}" onclick="event.stopPropagation(); goLeftAd(${i})"></span>`).join("");
       };
-
       window.goLeftAd = (i) => show(i);
       window.stepLeftAd = (d) => show(leftAdIdx + d);
       show(leftAdIdx);
-      if (leftAdSlides.length > 1) {
-        leftAdTimer = setInterval(() => show(leftAdIdx + 1), 3600);
-      }
+      if (leftAdSlides.length > 1) leftAdTimer = setInterval(() => show(leftAdIdx + 1), 3600);
     }
 
     function rebuildRightMediaAds() {
@@ -3254,17 +2236,11 @@
           slides.push({
             mediaUrl: item.mediaUrl,
             badge: item.badge || (isVideoUrl(item.mediaUrl) ? "▶ ভিডিও অ্যাড" : "✨ প্রোমো অ্যাড"),
-            title: item.title || "",
-            subtitle: item.subtitle || "",
-            link: item.clickUrl || "",
-            productId: item.productId || ""
+            title: item.title || "", subtitle: item.subtitle || "",
+            link: item.clickUrl || "", productId: item.productId || ""
           });
         }
       });
-      CUSTOM_RIGHT_MEDIA_ADS.forEach(item => {
-        if (item.mediaUrl) slides.push(item);
-      });
-
       if (slides.length === 0) {
         adBanners.forEach((url, i) => {
           slides.push({
@@ -3279,17 +2255,14 @@
           allProducts.filter(isRegularProduct).slice(0, 4).forEach(p => {
             if (p.imageUrls[0]) {
               slides.push({
-                mediaUrl: p.imageUrls[0],
-                badge: "জনপ্রিয় পণ্য",
-                title: p.name,
-                subtitle: `৳${formatPrice(p.price)} • এখনই দেখুন`,
-                productId: p.id
+                mediaUrl: optimizeCloudinaryImageUrl(p.imageUrls[0], 420),
+                badge: "জনপ্রিয় পণ্য", title: p.name,
+                subtitle: `৳${formatPrice(p.price)} • এখনই দেখুন`, productId: p.id
               });
             }
           });
         }
       }
-
       rightAdSlides = slides;
       rightAdIdx = 0;
       renderRightAdSlide();
@@ -3301,59 +2274,35 @@
       const muteBtn = document.getElementById("rightMuteBtn");
       if (!box || !dots) return;
       clearTimeout(rightAdTimer);
-
       if (!rightAdSlides.length) {
         box.innerHTML = `<div class="banner-fallback" style="padding:16px;"><h2 style="font-size:21px;">ভিডিও ও ইমেজ অ্যাড</h2><p>ডান পাশের বিজ্ঞাপন স্লট</p></div>`;
         dots.innerHTML = "";
         if (muteBtn) muteBtn.style.display = "none";
         return;
       }
-
       const show = (idx) => {
         clearTimeout(rightAdTimer);
         rightAdIdx = (idx + rightAdSlides.length) % rightAdSlides.length;
         const s = rightAdSlides[rightAdIdx];
         const isVid = isVideoUrl(s.mediaUrl);
         const hasCaption = Boolean(s.badge || s.title || s.subtitle);
-        const capHtml = hasCaption ? `
-          <div class="side-slide-caption">
-            ${s.badge ? `<span class="cap-badge">${escapeHtml(s.badge)}</span>` : ""}
-            ${s.title ? `<h4>${escapeHtml(s.title)}</h4>` : ""}
-            ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ""}
-          </div>
-        ` : "";
-
+        const capHtml = hasCaption ? `<div class="side-slide-caption">${s.badge ? `<span class="cap-badge">${escapeHtml(s.badge)}</span>` : ""}${s.title ? `<h4>${escapeHtml(s.title)}</h4>` : ""}${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ""}</div>` : "";
         if (isVid) {
           box.innerHTML = `<video id="rightSidebarVideo" src="${escapeHtml(s.mediaUrl)}" autoplay ${rightAdMuted ? "muted" : ""} playsinline></video>${capHtml}`;
-          if (muteBtn) {
-            muteBtn.style.display = "inline-block";
-            muteBtn.textContent = rightAdMuted ? "🔇 মিউট" : "🔊 সাউন্ড";
-          }
+          if (muteBtn) { muteBtn.style.display = "inline-block"; muteBtn.textContent = rightAdMuted ? "🔇 মিউট" : "🔊 সাউন্ড"; }
           const v = document.getElementById("rightSidebarVideo");
           if (v) {
-            v.onended = () => {
-              if (rightAdSlides.length > 1) show(rightAdIdx + 1);
-              else v.play();
-            };
+            v.onended = () => { if (rightAdSlides.length > 1) show(rightAdIdx + 1); else v.play(); };
             rightAdTimer = setTimeout(() => { if (rightAdSlides.length > 1) show(rightAdIdx + 1); }, 18000);
           }
         } else {
           if (muteBtn) muteBtn.style.display = "none";
           box.innerHTML = `<img src="${escapeHtml(s.mediaUrl)}" alt="${escapeHtml(s.title || "Media Ad")}" />${capHtml}`;
-          if (rightAdSlides.length > 1) {
-            rightAdTimer = setTimeout(() => show(rightAdIdx + 1), 4500);
-          }
+          if (rightAdSlides.length > 1) rightAdTimer = setTimeout(() => show(rightAdIdx + 1), 4500);
         }
-
-        box.onclick = () => {
-          if (s.productId) openProductDetails(s.productId, "home");
-          else if (s.link) window.open(s.link, "_blank", "noopener");
-        };
-        dots.innerHTML = rightAdSlides.map((_, i) =>
-          `<span class="side-dot ${i === rightAdIdx ? "active" : ""}" onclick="event.stopPropagation(); goRightAd(${i})"></span>`
-        ).join("");
+        box.onclick = () => { if (s.productId) openProductDetails(s.productId, "home"); else if (s.link) window.open(s.link, "_blank", "noopener"); };
+        dots.innerHTML = rightAdSlides.map((_, i) => `<span class="side-dot ${i === rightAdIdx ? "active" : ""}" onclick="event.stopPropagation(); goRightAd(${i})"></span>`).join("");
       };
-
       window.goRightAd = (i) => show(i);
       window.stepRightAd = (d) => show(rightAdIdx + d);
       show(rightAdIdx);
@@ -3375,7 +2324,6 @@
       lookupTrackingFromServer();
     };
 
-    // ==================== HERO BANNER ====================
     function renderBannerSlider() {
       const slideEl = document.getElementById("bannerSlide");
       const dotsEl = document.getElementById("bannerDots");
@@ -3388,26 +2336,138 @@
       const showIdx = (idx) => {
         currentBannerIdx = idx % adBanners.length;
         const url = adBanners[currentBannerIdx];
-        if (isVideoUrl(url)) {
-          slideEl.innerHTML = `<video src="${escapeHtml(url)}" autoplay muted loop playsinline></video>`;
-        } else {
-          slideEl.innerHTML = `<img src="${escapeHtml(url)}" alt="Haat Banner" />`;
-        }
-        dotsEl.innerHTML = adBanners.map((_, i) =>
-          `<span class="banner-dot ${i === currentBannerIdx ? "active" : ""}" onclick="goBanner(${i})"></span>`
-        ).join("");
+        slideEl.innerHTML = isVideoUrl(url)
+          ? `<video src="${escapeHtml(url)}" autoplay muted loop playsinline></video>`
+          : `<img src="${escapeHtml(url)}" alt="Haat Banner" />`;
+        dotsEl.innerHTML = adBanners.map((_, i) => `<span class="banner-dot ${i === currentBannerIdx ? "active" : ""}" onclick="goBanner(${i})"></span>`).join("");
       };
       window.goBanner = (i) => showIdx(i);
       showIdx(0);
-      if (adBanners.length > 1) {
-        bannerTimer = setInterval(() => showIdx(currentBannerIdx + 1), 4500);
+      if (adBanners.length > 1) bannerTimer = setInterval(() => showIdx(currentBannerIdx + 1), 4500);
+    }
+
+    // ==================== PAGINATION & SERVER SEARCH ====================
+    async function loadInitialProducts() {
+      try {
+        let snap;
+        try {
+          snap = await getDocs(query(collection(db, "products"), orderBy("createdAt", "desc"), limit(HOME_PAGE_SIZE)));
+          if (snap.empty) {
+            useCreatedAtQuery = false;
+            snap = await getDocs(query(collection(db, "products"), limit(HOME_PAGE_SIZE)));
+          }
+        } catch {
+          useCreatedAtQuery = false;
+          snap = await getDocs(query(collection(db, "products"), limit(HOME_PAGE_SIZE)));
+        }
+
+        document.getElementById("homeLoader").style.display = "none";
+        if (snap && !snap.empty) {
+          lastVisibleProductDoc = snap.docs[snap.docs.length - 1];
+          hasMoreProducts = snap.docs.length >= HOME_PAGE_SIZE;
+          mergeProductDocs(snap.docs);
+        } else {
+          hasMoreProducts = false;
+        }
+        renderCategories();
+        renderProducts();
+        rebuildLeftImageAds();
+        if (!firestoreRightAds.length && !adBanners.length) rebuildRightMediaAds();
+      } catch {
+        document.getElementById("homeLoader").textContent = "পণ্য লোড করতে সমস্যা হয়েছে। ইন্টারনেট চেক করুন।";
       }
+    }
+
+    window.loadMoreProducts = async function() {
+      if (isLoadingMoreProducts || !hasMoreProducts || !lastVisibleProductDoc) return;
+      isLoadingMoreProducts = true;
+      renderLoadMoreButton();
+
+      try {
+        const q = useCreatedAtQuery
+          ? query(collection(db, "products"), orderBy("createdAt", "desc"), startAfter(lastVisibleProductDoc), limit(HOME_PAGE_SIZE))
+          : query(collection(db, "products"), startAfter(lastVisibleProductDoc), limit(HOME_PAGE_SIZE));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          lastVisibleProductDoc = snap.docs[snap.docs.length - 1];
+          hasMoreProducts = snap.docs.length >= HOME_PAGE_SIZE;
+          mergeProductDocs(snap.docs);
+        } else {
+          hasMoreProducts = false;
+        }
+      } catch {
+        showToast("আরও পণ্য লোড করতে সমস্যা হয়েছে");
+      } finally {
+        isLoadingMoreProducts = false;
+        renderProducts();
+      }
+    };
+
+    function renderLoadMoreButton() {
+      const wrap = document.getElementById("homeLoadMoreWrap");
+      if (!wrap) return;
+      if (!hasMoreProducts) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `<button class="btn-load-more" ${isLoadingMoreProducts ? "disabled" : ""} onclick="loadMoreProducts()">${isLoadingMoreProducts ? "লোড হচ্ছে..." : "আরও পণ্য দেখুন"}</button>`;
+    }
+
+    async function triggerServerSearch(rawQuery) {
+      const clean = String(rawQuery || "").trim();
+      if (clean.length < 2) return;
+      const lower = clean.toLowerCase();
+      if (lower === lastServerSearchTerm) return;
+      lastServerSearchTerm = lower;
+
+      const firstWord = lower.split(/\s+/)[0];
+      try {
+        const tasks = [];
+        if (firstWord.length >= 2) {
+          tasks.push(getDocs(query(collection(db, "products"), where("searchKeywords", "array-contains", firstWord), limit(25))));
+        }
+        tasks.push(getDocs(query(collection(db, "products"), orderBy("name"), startAt(clean), endAt(clean + "\uf8ff"), limit(25))));
+
+        const results = await Promise.allSettled(tasks);
+        let merged = false;
+        results.forEach(r => {
+          if (r.status === "fulfilled" && r.value && !r.value.empty) {
+            if (mergeProductDocs(r.value.docs)) merged = true;
+          }
+        });
+        if (merged) renderProducts();
+      } catch {}
+    }
+
+    async function triggerServerCategoryFetch(categoryKey) {
+      if (!categoryKey || categoryKey === "ALL") return;
+      const keyLower = categoryKey.toLowerCase();
+      const localCount = allProducts.filter(p =>
+        isRegularProduct(p) && `${p.mainCategory} ${p.subCategory} ${p.category}`.toLowerCase().includes(keyLower)
+      ).length;
+      if (localCount >= 8) return;
+
+      try {
+        const snap = await getDocs(query(
+          collection(db, "products"),
+          orderBy("mainCategory"),
+          startAt(categoryKey),
+          endAt(categoryKey + "\uf8ff"),
+          limit(25)
+        ));
+        if (!snap.empty && mergeProductDocs(snap.docs)) renderProducts();
+      } catch {}
     }
 
     // ==================== CATEGORIES & HOME PRODUCTS ====================
     window.onGlobalSearchInput = function() {
       if (navState.tab !== "home") switchTab("home");
       renderProducts();
+      clearTimeout(searchDebounceTimer);
+      const q = (document.getElementById("homeSearchInput").value || "").trim();
+      if (q.length >= 2) {
+        searchDebounceTimer = setTimeout(() => triggerServerSearch(q), 450);
+      }
     };
 
     function renderCategories() {
@@ -3432,6 +2492,7 @@
       if (navState.tab !== "home") switchTab("home");
       renderCategories();
       renderProducts();
+      triggerServerCategoryFetch(cat);
     };
 
     window.renderProducts = function() {
@@ -3451,9 +2512,10 @@
       const grid = document.getElementById("productGrid");
       if (!filtered.length) {
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="emoji">🛍️</div>এই ক্যাটাগরিতে কোনো পণ্য পাওয়া যায়নি</div>`;
-        return;
+      } else {
+        grid.innerHTML = filtered.map(p => productCardHtml(p, "home")).join("");
       }
-      grid.innerHTML = filtered.map(p => productCardHtml(p, "home")).join("");
+      renderLoadMoreButton();
     };
 
     const CART_SVG = `
@@ -3465,7 +2527,7 @@
     `;
 
     function productCardHtml(p, priceCtx = "home") {
-      const img = p.imageUrls[0] || "";
+      const img = optimizeCloudinaryImageUrl(p.imageUrls[0] || "", 420);
       const pricing = computeCardPricing(p, priceCtx);
       const hasDiscount = pricing.oldPrice > pricing.price && pricing.disc > 0;
       const showNew = isNewProduct(p);
@@ -3532,35 +2594,23 @@
       }
       const pricing = computeCardPricing(p, priceCtx);
       addToCartData({
-        productId: p.id,
-        vendorId: p.vendorId,
-        shopName: p.shopName,
-        productName: p.name,
-        unit: p.unit,
-        imageUrl: p.imageUrls[0] || "",
-        unitPrice: pricing.price,
-        regularPrice: pricing.oldPrice,
-        deliveryCharge: p.deliveryCharge,
-        deliveryDivision: p.deliveryDivision,
+        productId: p.id, vendorId: p.vendorId, shopName: p.shopName,
+        productName: p.name, unit: p.unit, imageUrl: p.imageUrls[0] || "",
+        unitPrice: pricing.price, regularPrice: pricing.oldPrice,
+        deliveryCharge: p.deliveryCharge, deliveryDivision: p.deliveryDivision,
         divisionDeliveryCharge: p.divisionDeliveryCharge,
         allBangladeshDeliveryCharge: p.allBangladeshDeliveryCharge,
-        freeDelivery: p.freeDelivery,
-        selectedSize: "",
-        selectedColor: "",
-        quantity: 1
+        freeDelivery: p.freeDelivery, selectedSize: "", selectedColor: "", quantity: 1
       });
       if (btnEl) {
         btnEl.classList.add("added");
         btnEl.innerHTML = "✓ যোগ";
-        setTimeout(() => {
-          btnEl.classList.remove("added");
-          btnEl.innerHTML = `${CART_SVG}<span>কার্ট</span>`;
-        }, 850);
+        setTimeout(() => { btnEl.classList.remove("added"); btnEl.innerHTML = `${CART_SVG}<span>কার্ট</span>`; }, 850);
       }
       showToast("পণ্যটি কার্টে যোগ হয়েছে!");
     };
 
-    // ==================== PRODUCT DETAILS + DARAZ-STYLE PHOTO REVIEWS ====================
+    // ==================== PRODUCT DETAILS & REVIEWS ====================
     window.openProductDetails = function(productId, priceCtx = "home") {
       const p = allProducts.find(x => x.id === productId);
       if (!p) return;
@@ -3574,8 +2624,7 @@
       if (body) body.scrollTop = 0;
 
       sendAnalyticsEvent("view_item", {
-        currency: "BDT",
-        value: Number(pricing.price || 0),
+        currency: "BDT", value: Number(pricing.price || 0),
         items: [{ item_id: p.id, item_name: p.name, item_category: p.mainCategory || p.category }]
       });
 
@@ -3599,41 +2648,23 @@
     function buildRelatedRowsHtml(cur) {
       const candidates = allProducts.filter(d => d.id !== cur.id && isRegularProduct(d));
       if (!candidates.length) return "";
-
       const sortedByRel = [...candidates].sort((a, b) => scoreRelatedProduct(cur, b) - scoreRelatedProduct(cur, a));
       const row1 = sortedByRel.slice(0, 8);
       const usedIds = new Set(row1.map(x => x.id));
-
       let row2 = candidates.filter(d => cur.vendorId && d.vendorId === cur.vendorId);
       const hasShopItems = row2.length > 0;
-      if (!hasShopItems) {
-        row2 = sortedByRel.filter(d => !usedIds.has(d.id));
-      }
+      if (!hasShopItems) row2 = sortedByRel.filter(d => !usedIds.has(d.id));
       row2 = row2.slice(0, 8);
       row2.forEach(d => usedIds.add(d.id));
+      const row3 = [...candidates].sort((a, b) => b.createdAtMs - a.createdAtMs).filter(d => !usedIds.has(d.id)).slice(0, 8);
 
-      const byLatest = [...candidates].sort((a, b) => b.createdAtMs - a.createdAtMs);
-      const row3 = byLatest.filter(d => !usedIds.has(d.id)).slice(0, 8);
+      const renderRow = (title, list) => !list.length ? "" : `
+        <div class="related-section">
+          <div class="related-heading">${escapeHtml(title)}</div>
+          <div class="related-hscroll">${list.map(p => productCardHtml(p, "home")).join("")}</div>
+        </div>`;
 
-      const renderRow = (title, list) => {
-        if (!list.length) return "";
-        return `
-          <div class="related-section">
-            <div class="related-heading">${escapeHtml(title)}</div>
-            <div class="related-hscroll">
-              ${list.map(p => productCardHtml(p, "home")).join("")}
-            </div>
-          </div>
-        `;
-      };
-
-      return `
-        <div style="padding:0 14px 16px;">
-          ${renderRow("একই ধরনের আরও পণ্য", row1)}
-          ${renderRow(hasShopItems ? `${cur.shopName} এর আরও পণ্য` : "আরও জনপ্রিয় পণ্য", row2)}
-          ${renderRow("আপনার জন্য আরও পণ্য", row3)}
-        </div>
-      `;
+      return `<div style="padding:0 14px 16px;">${renderRow("একই ধরনের আরও পণ্য", row1)}${renderRow(hasShopItems ? `${cur.shopName} এর আরও পণ্য` : "আরও জনপ্রিয় পণ্য", row2)}${renderRow("আপনার জন্য আরও পণ্য", row3)}</div>`;
     }
 
     function renderProductDetailsContent() {
@@ -3658,24 +2689,17 @@
         }
       }
 
-      const mainImg = p.imageUrls[0] || "";
+      const mainImg = optimizeCloudinaryImageUrl(p.imageUrls[0] || "", 900);
       document.getElementById("productDetailsBody").innerHTML = `
         <div class="pd-layout">
           <div class="pd-gallery-col">
-            <div class="pd-main-img-box">
-              <img id="pdMainImg" src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" />
-            </div>
+            <div class="pd-main-img-box"><img id="pdMainImg" src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" /></div>
             ${p.imageUrls.length > 1 ? `
               <div class="pd-thumbs">
-                ${p.imageUrls.map((u, idx) => `
-                  <div class="pd-thumb ${idx === 0 ? "active" : ""}" onclick="selectPdImage(${idx}, this)">
-                    <img src="${escapeHtml(u)}" />
-                  </div>
-                `).join("")}
+                ${p.imageUrls.map((u, idx) => `<div class="pd-thumb ${idx === 0 ? "active" : ""}" onclick="selectPdImage(${idx}, this)"><img src="${escapeHtml(optimizeCloudinaryImageUrl(u, 220))}" /></div>`).join("")}
               </div>
             ` : ""}
           </div>
-
           <div class="pd-info-col">
             <div class="content-pad">
               <div class="card">
@@ -3691,43 +2715,23 @@
                 </div>
                 ${delDetail ? `<div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:#F4F7F9;font-size:13px;color:#37474F;">🚚 ${delDetail}</div>` : ""}
               </div>
-
               <div class="card">
-                ${p.sizes.length ? `
-                  <div style="font-weight:700;font-size:14.5px;">Size:</div>
-                  <div class="variant-group">
-                    ${p.sizes.map(s => `<button class="variant-btn ${activeSelectedSize === s ? "active" : ""}" onclick="pickVariant('size', '${escapeHtml(s)}')">${escapeHtml(s)}</button>`).join("")}
-                  </div>
-                ` : ""}
-                ${p.colors.length ? `
-                  <div style="font-weight:700;font-size:14.5px;margin-top:${p.sizes.length ? "12px" : "0"};">Color:</div>
-                  <div class="variant-group">
-                    ${p.colors.map(c => `<button class="variant-btn ${activeSelectedColor === c ? "active" : ""}" onclick="pickVariant('color', '${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}
-                  </div>
-                ` : ""}
+                ${p.sizes.length ? `<div style="font-weight:700;font-size:14.5px;">Size:</div><div class="variant-group">${p.sizes.map(s => `<button class="variant-btn ${activeSelectedSize === s ? "active" : ""}" onclick="pickVariant('size', '${escapeHtml(s)}')">${escapeHtml(s)}</button>`).join("")}</div>` : ""}
+                ${p.colors.length ? `<div style="font-weight:700;font-size:14.5px;margin-top:${p.sizes.length ? "12px" : "0"};">Color:</div><div class="variant-group">${p.colors.map(c => `<button class="variant-btn ${activeSelectedColor === c ? "active" : ""}" onclick="pickVariant('color', '${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}</div>` : ""}
                 <div class="qty-box-row">
                   <strong style="font-size:14.5px;">পরিমাণ (Quantity):</strong>
-                  <div class="qty-stepper">
-                    <button onclick="changePdQty(-1)">−</button>
-                    <span id="pdQtySpan">${activeQty}</span>
-                    <button onclick="changePdQty(1)">+</button>
-                  </div>
+                  <div class="qty-stepper"><button onclick="changePdQty(-1)">−</button><span id="pdQtySpan">${activeQty}</span><button onclick="changePdQty(1)">+</button></div>
                 </div>
               </div>
-
               <div class="card">
                 <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Specifications</div>
                 <div style="font-size:13.5px;color:#475569;white-space:pre-line;">Brand: ${escapeHtml(p.brand)}${p.specs ? "\n" + escapeHtml(p.specs) : ""}</div>
                 ${p.highlights ? `<div style="font-weight:700;font-size:15px;margin:12px 0 4px;">Highlights</div><div style="font-size:13.5px;color:#475569;white-space:pre-line;">${escapeHtml(p.highlights)}</div>` : ""}
                 ${p.description ? `<div style="font-weight:700;font-size:15px;margin:12px 0 4px;">Description</div><div style="font-size:13.5px;color:#475569;white-space:pre-line;">${escapeHtml(p.description)}</div>` : ""}
               </div>
-
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <div>
-                    <strong style="font-size:15px;display:block;">ক্রেতাদের রিভিউ</strong>
-                    <span id="pdReviewSummary" style="font-size:12.5px;font-weight:700;color:#E65100;">লোড হচ্ছে...</span>
-                  </div>
+                  <div><strong style="font-size:15px;display:block;">ক্রেতাদের রিভিউ</strong><span id="pdReviewSummary" style="font-size:12.5px;font-weight:700;color:#E65100;">লোড হচ্ছে...</span></div>
                   <button class="btn-copy-mini" style="padding:6px 14px;" onclick="openReviewModal()">রিভিউ দিন</button>
                 </div>
                 <div id="pdReviewsList" style="font-size:13.5px;color:var(--muted);margin-top:6px;">লোড হচ্ছে...</div>
@@ -3740,7 +2744,7 @@
     }
 
     window.selectPdImage = function(idx, el) {
-      document.getElementById("pdMainImg").src = activeProduct.imageUrls[idx];
+      document.getElementById("pdMainImg").src = optimizeCloudinaryImageUrl(activeProduct.imageUrls[idx], 900);
       document.querySelectorAll(".pd-thumb").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
     };
@@ -3761,22 +2765,14 @@
       const p = activeProduct;
       if (!p) return;
       const item = {
-        productId: p.id,
-        vendorId: p.vendorId,
-        shopName: p.shopName,
-        productName: p.name,
-        unit: p.unit,
-        imageUrl: p.imageUrls[0] || "",
-        unitPrice: p.price,
-        regularPrice: p.regularPrice,
-        deliveryCharge: p.deliveryCharge,
-        deliveryDivision: p.deliveryDivision,
+        productId: p.id, vendorId: p.vendorId, shopName: p.shopName,
+        productName: p.name, unit: p.unit, imageUrl: p.imageUrls[0] || "",
+        unitPrice: p.price, regularPrice: p.regularPrice,
+        deliveryCharge: p.deliveryCharge, deliveryDivision: p.deliveryDivision,
         divisionDeliveryCharge: p.divisionDeliveryCharge,
         allBangladeshDeliveryCharge: p.allBangladeshDeliveryCharge,
-        freeDelivery: p.freeDelivery,
-        selectedSize: activeSelectedSize,
-        selectedColor: activeSelectedColor,
-        quantity: activeQty
+        freeDelivery: p.freeDelivery, selectedSize: activeSelectedSize,
+        selectedColor: activeSelectedColor, quantity: activeQty
       };
       if (buyNow) {
         checkoutMode = "direct";
@@ -3790,12 +2786,8 @@
 
     function extractReviewPhotos(r) {
       const urls = [];
-      if (Array.isArray(r.imageUrls)) {
-        r.imageUrls.forEach(u => { if (typeof u === "string" && u.trim()) urls.push(u.trim()); });
-      }
-      if (!urls.length && typeof r.imageUrl === "string" && r.imageUrl.trim()) {
-        urls.push(r.imageUrl.trim());
-      }
+      if (Array.isArray(r.imageUrls)) r.imageUrls.forEach(u => { if (typeof u === "string" && u.trim()) urls.push(u.trim()); });
+      if (!urls.length && typeof r.imageUrl === "string" && r.imageUrl.trim()) urls.push(r.imageUrl.trim());
       return urls;
     }
 
@@ -3804,10 +2796,8 @@
       const summaryEl = document.getElementById("pdReviewSummary");
       if (!box) return;
       try {
-        const snap = await getDocs(query(collection(db, "reviews"), where("productId", "==", productId)));
-        const list = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        const snap = await getDocs(query(collection(db, "reviews"), where("productId", "==", productId), limit(30)));
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
 
         if (!list.length) {
           if (summaryEl) summaryEl.textContent = "এখনো কোনো রিভিউ নেই";
@@ -3815,24 +2805,16 @@
           return;
         }
 
-        let totalStars = 0;
-        let validCount = 0;
-        let photoReviewCount = 0;
+        let totalStars = 0, validCount = 0, photoReviewCount = 0;
         list.forEach(r => {
-          if (Number(r.rating) > 0) {
-            totalStars += Number(r.rating);
-            validCount++;
-          }
+          if (Number(r.rating) > 0) { totalStars += Number(r.rating); validCount++; }
           if (extractReviewPhotos(r).length > 0) photoReviewCount++;
         });
 
         if (summaryEl) {
-          if (validCount > 0) {
-            const avg = (totalStars / validCount).toFixed(1);
-            summaryEl.textContent = `★ ${avg} (${validCount}টি রিভিউ)${photoReviewCount > 0 ? ` • 📷 ${photoReviewCount}` : ""}`;
-          } else {
-            summaryEl.textContent = `${list.length}টি রিভিউ`;
-          }
+          summaryEl.textContent = validCount > 0
+            ? `★ ${(totalStars / validCount).toFixed(1)} (${validCount}টি রিভিউ)${photoReviewCount > 0 ? ` • 📷 ${photoReviewCount}` : ""}`
+            : `${list.length}টি রিভিউ`;
         }
 
         reviewPhotoRegistry = {};
@@ -3840,24 +2822,15 @@
           const photos = extractReviewPhotos(r);
           const regKey = `rev_${rIdx}`;
           if (photos.length) reviewPhotoRegistry[regKey] = photos;
-
           const rating = Math.max(1, Math.min(5, Number(r.rating || 5)));
           const dateTxt = formatShortDate(r.createdAt);
 
           let thumbsHtml = "";
           if (photos.length) {
-            const showCount = Math.min(photos.length, 2);
             const items = [];
-            for (let i = 0; i < showCount; i++) {
-              const moreHtml = (i === 1 && photos.length > 2)
-                ? `<span class="review-more-overlay">+${photos.length - 2}</span>`
-                : "";
-              items.push(`
-                <div class="review-thumb-box" onclick="openReviewLightbox('${regKey}', ${i})">
-                  <img src="${escapeHtml(photos[i])}" loading="lazy" alt="Review Photo" />
-                  ${moreHtml}
-                </div>
-              `);
+            for (let i = 0; i < Math.min(photos.length, 2); i++) {
+              const moreHtml = (i === 1 && photos.length > 2) ? `<span class="review-more-overlay">+${photos.length - 2}</span>` : "";
+              items.push(`<div class="review-thumb-box" onclick="openReviewLightbox('${regKey}', ${i})"><img src="${escapeHtml(optimizeCloudinaryImageUrl(photos[i], 200))}" loading="lazy" />${moreHtml}</div>`);
             }
             thumbsHtml = `<div class="review-thumbs-right">${items.join("")}</div>`;
           }
@@ -3866,10 +2839,7 @@
             <div class="review-card">
               <div class="review-left">
                 ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
-                <div class="review-meta-line">
-                  <span class="stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span>
-                  <span class="review-author">${escapeHtml(r.customerName || "ক্রেতা")}</span>
-                </div>
+                <div class="review-meta-line"><span class="stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span><span class="review-author">${escapeHtml(r.customerName || "ক্রেতা")}</span></div>
                 ${dateTxt ? `<div class="review-verified">✓ ভেরিফায়েড ক্রেতা • ${escapeHtml(dateTxt)}</div>` : ""}
               </div>
               ${thumbsHtml}
@@ -3898,25 +2868,16 @@
       document.getElementById("photoViewerImg").src = viewerPhotos[safeIdx];
       document.getElementById("photoViewerCounter").textContent = `${safeIdx + 1} / ${viewerPhotos.length}`;
       const strip = document.getElementById("photoViewerStrip");
-      if (viewerPhotos.length > 1) {
-        strip.innerHTML = viewerPhotos.map((u, i) => `
-          <img src="${escapeHtml(u)}" class="${i === safeIdx ? "active" : ""}" onclick="renderPhotoViewerIndex(${i})" />
-        `).join("");
-        strip.style.display = "flex";
-      } else {
-        strip.innerHTML = "";
-        strip.style.display = "none";
-      }
+      strip.innerHTML = viewerPhotos.length > 1
+        ? viewerPhotos.map((u, i) => `<img src="${escapeHtml(u)}" class="${i === safeIdx ? "active" : ""}" onclick="renderPhotoViewerIndex(${i})" />`).join("")
+        : "";
+      strip.style.display = viewerPhotos.length > 1 ? "flex" : "none";
     };
 
     window.openReviewModal = function() {
-      if (!auth.currentUser) {
-        showToast("রিভিউ দিতে আগে Account ট্যাবে প্রোফাইল সেভ করুন");
-        return;
-      }
+      if (!auth.currentUser) return showToast("রিভিউ দিতে আগে Account ট্যাবে প্রোফাইল সেভ করুন");
       reviewSelectedFiles = [null, null, null];
       reviewPreviewDataUrls = ["", "", ""];
-
       openModal(`
         <div class="modal-title">আপনার রিভিউ দিন</div>
         <select id="revRating" class="field-input">
@@ -3943,19 +2904,14 @@
     function renderReviewPhotoSlots() {
       const grid = document.getElementById("revPhotoGrid");
       if (!grid) return;
-      grid.innerHTML = [0, 1, 2].map(i => {
-        const preview = reviewPreviewDataUrls[i];
-        return `
-          <div class="rev-slot-wrap">
-            <div class="rev-slot-box" onclick="document.getElementById('revPhotoInput${i}').click()">
-              ${preview
-                ? `<img src="${preview}" alt="Preview ${i + 1}" />`
-                : `<span style="font-size:20px;">📷</span><span>+ ছবি ${i + 1}</span>`}
-            </div>
-            ${preview ? `<button type="button" class="rev-slot-clear" onclick="clearReviewSlot(${i})">✕ মুছুন</button>` : ""}
+      grid.innerHTML = [0, 1, 2].map(i => `
+        <div class="rev-slot-wrap">
+          <div class="rev-slot-box" onclick="document.getElementById('revPhotoInput${i}').click()">
+            ${reviewPreviewDataUrls[i] ? `<img src="${reviewPreviewDataUrls[i]}" />` : `<span style="font-size:20px;">📷</span><span>+ ছবি ${i + 1}</span>`}
           </div>
-        `;
-      }).join("");
+          ${reviewPreviewDataUrls[i] ? `<button type="button" class="rev-slot-clear" onclick="clearReviewSlot(${i})">✕ মুছুন</button>` : ""}
+        </div>
+      `).join("");
     }
 
     window.onReviewFilePicked = function(slot, inputEl) {
@@ -3963,10 +2919,7 @@
       if (!file) return;
       reviewSelectedFiles[slot] = file;
       const reader = new FileReader();
-      reader.onload = (e) => {
-        reviewPreviewDataUrls[slot] = e.target.result || "";
-        renderReviewPhotoSlots();
-      };
+      reader.onload = (e) => { reviewPreviewDataUrls[slot] = e.target.result || ""; renderReviewPhotoSlots(); };
       reader.readAsDataURL(file);
     };
 
@@ -3982,40 +2935,24 @@
       const rating = Number(document.getElementById("revRating").value || 5);
       const comment = (document.getElementById("revComment").value || "").trim();
       const filesToUpload = reviewSelectedFiles.filter(Boolean);
-
-      if (!comment && !filesToUpload.length) {
-        return showToast("অনুগ্রহ করে পণ্যের ব্যাপারে কিছু লিখুন অথবা ছবি যুক্ত করুন");
-      }
+      if (!comment && !filesToUpload.length) return showToast("অনুগ্রহ করে পণ্যের ব্যাপারে কিছু লিখুন অথবা ছবি যুক্ত করুন");
 
       const btn = document.getElementById("btnSubmitReviewNow");
       btn.disabled = true;
       btn.textContent = filesToUpload.length ? "ছবি আপলোড হচ্ছে..." : "সেভ হচ্ছে...";
-
       const user = auth.currentUser;
       const prof = getLocalProfile();
       const p = activeProduct;
 
       try {
         const uploadedUrls = [];
-        for (const f of filesToUpload) {
-          const url = await uploadImageToCloudinary(f);
-          uploadedUrls.push(url);
-        }
+        for (const f of filesToUpload) uploadedUrls.push(await uploadImageToCloudinary(f));
 
         await setDoc(doc(db, "reviews", `${p.id}_${user.uid}`), {
-          productId: p.id,
-          vendorId: p.vendorId,
-          shopName: p.shopName,
-          productName: p.name,
-          customerId: user.uid,
-          customerName: prof.name || "ক্রেতা",
-          rating,
-          comment,
-          imageUrl: uploadedUrls[0] || "",
-          imageUrls: uploadedUrls,
-          createdAt: serverTimestamp()
+          productId: p.id, vendorId: p.vendorId, shopName: p.shopName, productName: p.name,
+          customerId: user.uid, customerName: prof.name || "ক্রেতা", rating, comment,
+          imageUrl: uploadedUrls[0] || "", imageUrls: uploadedUrls, createdAt: serverTimestamp()
         });
-
         closeModal();
         showToast("ধন্যবাদ! আপনার রিভিউ প্রকাশ হয়েছে।");
         loadProductReviews(p.id);
@@ -4027,21 +2964,21 @@
     };
 
     // ==================== SHOP PROFILE OVERLAY ====================
+    function renderShopProductsList(vendorId, shopName) {
+      const shopProds = allProducts.filter(p => isRegularProduct(p) && (p.vendorId === vendorId || p.shopName === shopName));
+      document.getElementById("shopHeaderCount").textContent = `মোট পণ্য: ${shopProds.length}টি`;
+      document.getElementById("shopProductGrid").innerHTML = shopProds.length
+        ? shopProds.map(p => productCardHtml(p, "home")).join("")
+        : `<div class="empty-state" style="grid-column:1/-1;">এই দোকানে কোনো পণ্য পাওয়া যায়নি</div>`;
+    }
+
     window.openCurrentProductShop = function() {
       if (!activeProduct) return;
       const { vendorId, shopName, sellerCode } = activeProduct;
       document.getElementById("shopOverlayTitle").textContent = shopName || "দোকান";
       document.getElementById("shopHeaderName").textContent = shopName || "দোকান";
       document.getElementById("shopHeaderCode").textContent = "দোকান আইডি: " + (sellerCode || generateSellerCode(vendorId));
-
-      const shopProds = allProducts.filter(p =>
-        isRegularProduct(p) && (p.vendorId === vendorId || p.shopName === shopName)
-      );
-      document.getElementById("shopHeaderCount").textContent = `মোট পণ্য: ${shopProds.length}টি`;
-
-      document.getElementById("shopProductGrid").innerHTML = shopProds.length
-        ? shopProds.map(p => productCardHtml(p, "home")).join("")
-        : `<div class="empty-state" style="grid-column:1/-1;">এই দোকানে কোনো পণ্য পাওয়া যায়নি</div>`;
+      renderShopProductsList(vendorId, shopName);
 
       const wrap = document.getElementById("shopBannerWrap");
       if (shopBannersList.length) {
@@ -4054,9 +2991,16 @@
       const nextOverlays = navState.overlays.filter(x => x !== "shopOverlay");
       nextOverlays.push("shopOverlay");
       pushNavState({ overlays: nextOverlays }, false);
+
+      if (vendorId) {
+        getDocs(query(collection(db, "products"), where("vendorId", "==", vendorId), limit(40)))
+          .then(snap => {
+            if (!snap.empty && mergeProductDocs(snap.docs)) renderShopProductsList(vendorId, shopName);
+          }).catch(() => {});
+      }
     };
 
-    // ==================== CART RENDERING ====================
+    // ==================== CART ====================
     function renderCart() {
       const items = getCart();
       const container = document.getElementById("cartListContainer");
@@ -4069,8 +3013,7 @@
 
       const savedDiv = getSavedDivision();
       const savedDist = getSavedDistrict();
-      let subTotal = 0;
-      let delTotal = 0;
+      let subTotal = 0, delTotal = 0;
       container.innerHTML = items.map((item, idx) => {
         const rowTotal = item.unitPrice * item.quantity;
         subTotal += rowTotal;
@@ -4080,7 +3023,7 @@
         if (item.selectedColor) metaParts.push("Color: " + item.selectedColor);
         return `
           <div class="card cart-item">
-            <img src="${escapeHtml(item.imageUrl)}" alt="" />
+            <img src="${escapeHtml(optimizeCloudinaryImageUrl(item.imageUrl, 240))}" alt="" />
             <div class="cart-info">
               <div class="cart-name">${escapeHtml(item.productName)}</div>
               <div class="cart-meta">${escapeHtml(metaParts.join(" • "))}</div>
@@ -4118,7 +3061,7 @@
       renderCart();
     };
 
-    // ==================== CHECKOUT ====================
+    // ==================== CHECKOUT & SEMI-AUTO BKASH/NAGAD POPUP ====================
     window.openCheckout = function(mode) {
       checkoutMode = mode;
       if (mode === "cart") checkoutItems = getCart();
@@ -4143,8 +3086,7 @@
     };
 
     window.onDistrictChanged = function() {
-      const dist = (document.getElementById("chkDistrict").value || "").trim();
-      saveSelectedDistrict(dist);
+      saveSelectedDistrict((document.getElementById("chkDistrict").value || "").trim());
       renderCheckoutBill();
     };
 
@@ -4156,8 +3098,7 @@
     function renderCheckoutBill() {
       const selectedDiv = document.getElementById("checkoutDivisionSelect").value;
       const selectedDist = (document.getElementById("chkDistrict").value || "").trim();
-      let totalProd = 0;
-      let totalDel = 0;
+      let totalProd = 0, totalDel = 0;
       document.getElementById("checkoutItemsContainer").innerHTML = checkoutItems.map(item => {
         const pTotal = item.unitPrice * item.quantity;
         const dCost = getItemDeliveryCost(item, selectedDiv, selectedDist);
@@ -4171,7 +3112,7 @@
           <div class="card">
             <div style="font-weight:700;font-size:14px;margin-bottom:8px;">🏪 ${escapeHtml(item.shopName)}</div>
             <div style="display:flex;gap:12px;align-items:center;">
-              <img src="${escapeHtml(item.imageUrl)}" style="width:64px;height:64px;border-radius:9px;object-fit:cover;background:#F4F6F8;" />
+              <img src="${escapeHtml(optimizeCloudinaryImageUrl(item.imageUrl, 200))}" style="width:64px;height:64px;border-radius:9px;object-fit:cover;background:#F4F6F8;" />
               <div style="flex:1;">
                 <div style="font-weight:700;font-size:14.5px;">${escapeHtml(item.productName)}</div>
                 <div style="font-size:12.5px;color:var(--muted);">${escapeHtml(meta.join(" • "))}</div>
@@ -4191,6 +3132,33 @@
       document.getElementById("billGrandTotal").textContent = "৳" + formatPrice(grand);
       document.getElementById("checkoutBottomTotal").textContent = "সর্বমোট: ৳" + formatPrice(grand);
     }
+
+    window.selectMobilePayProvider = function(provider) {
+      selectedMobileProvider = provider;
+      const btnBkash = document.getElementById("btnPayTabBkash");
+      const btnNagad = document.getElementById("btnPayTabNagad");
+      const instEl = document.getElementById("payInstructionText");
+      const numEl = document.getElementById("payReceiverNumberText");
+
+      const totalTxt = pendingOrderCheckoutData ? `৳${formatPrice(pendingOrderCheckoutData.grandTotal)}` : "";
+      if (provider === "bKash") {
+        btnBkash.className = "pay-tab-btn active-bkash";
+        btnNagad.className = "pay-tab-btn";
+        instEl.textContent = `নিচের bKash (${paymentConfig.bkashType || "Personal"}) নম্বরে ${totalTxt} Send Money করুন:`;
+        numEl.textContent = paymentConfig.bkashNumber || "নম্বর সেট করা হয়নি";
+      } else {
+        btnBkash.className = "pay-tab-btn";
+        btnNagad.className = "pay-tab-btn active-nagad";
+        instEl.textContent = `নিচের Nagad (${paymentConfig.nagadType || "Personal"}) নম্বরে ${totalTxt} Send Money করুন:`;
+        numEl.textContent = paymentConfig.nagadNumber || "নম্বর সেট করা হয়নি";
+      }
+    };
+
+    window.copyReceiverPayNumber = function() {
+      const num = selectedMobileProvider === "bKash" ? paymentConfig.bkashNumber : paymentConfig.nagadNumber;
+      if (!num) return showToast("পেমেন্ট নম্বর এখনো সেট করা হয়নি");
+      copyText(num);
+    };
 
     window.placeOrderNow = async function() {
       const selectedDiv = ensureCityLabel(document.getElementById("checkoutDivisionSelect").value);
@@ -4214,6 +3182,64 @@
       saveStreet(custStreet);
 
       const formattedAddr = buildFormattedAddress(custStreet, custThana, custDistrict);
+      let grandTotal = 0;
+      checkoutItems.forEach(item => {
+        grandTotal += (item.unitPrice * item.quantity) + getItemDeliveryCost(item, selectedDiv, custDistrict);
+      });
+
+      pendingOrderCheckoutData = { selectedDiv, custName, custPhone, custDistrict, custThana, formattedAddr, grandTotal };
+
+      if (paymentMethod === "bKash / Nagad") {
+        document.getElementById("payPopupTotal").textContent = "৳" + formatPrice(grandTotal);
+        document.getElementById("paySenderInput").value = "";
+        document.getElementById("payTrxIdInput").value = "";
+        selectMobilePayProvider("bKash");
+        const nextOverlays = navState.overlays.filter(x => x !== "mobilePayOverlay");
+        nextOverlays.push("mobilePayOverlay");
+        pushNavState({ overlays: nextOverlays }, false);
+        return;
+      }
+
+      await executeOrderPlacement({
+        paymentMethod: "Cash on Delivery",
+        paymentProvider: "",
+        paymentSenderNumber: "",
+        paymentReceiverNumber: "",
+        paymentTrxId: "",
+        paymentStatus: "cod"
+      });
+    };
+
+    window.submitMobileBankingOrder = async function() {
+      const senderNum = normalizePhone(document.getElementById("paySenderInput").value || "");
+      const trxId = (document.getElementById("payTrxIdInput").value || "").trim().toUpperCase();
+      const receiverNum = selectedMobileProvider === "bKash" ? paymentConfig.bkashNumber : paymentConfig.nagadNumber;
+
+      if (!receiverNum) return showToast("বর্তমানে এই পেমেন্ট নম্বরটি সক্রিয় নেই");
+      if (senderNum.length < 10) return showToast("যে নম্বর থেকে টাকা পাঠিয়েছেন সেই সঠিক নম্বরটি লিখুন");
+      if (trxId.length < 4) return showToast("সঠিক ট্রানজেকশন আইডি (TrxID) লিখুন");
+
+      const btn = document.getElementById("btnConfirmMobilePay");
+      btn.disabled = true;
+      btn.textContent = "অর্ডার সম্পন্ন হচ্ছে...";
+      try {
+        await executeOrderPlacement({
+          paymentMethod: selectedMobileProvider,
+          paymentProvider: selectedMobileProvider,
+          paymentSenderNumber: senderNum,
+          paymentReceiverNumber: receiverNum,
+          paymentTrxId: trxId,
+          paymentStatus: "pending_verification"
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "অর্ডার সম্পন্ন করুন";
+      }
+    };
+
+    async function executeOrderPlacement(payMeta) {
+      if (!pendingOrderCheckoutData) return;
+      const { selectedDiv, custName, custPhone, custDistrict, custThana, formattedAddr } = pendingOrderCheckoutData;
 
       const btn = document.getElementById("btnConfirmOrder");
       btn.disabled = true;
@@ -4234,8 +3260,7 @@
           const trackingId = `${sellerCode}-${random5}`;
 
           await addDoc(collection(db, "orders"), {
-            trackingId,
-            sellerCode,
+            trackingId, sellerCode,
             vendorId: item.vendorId || "",
             shopName: item.shopName || "দোকান",
             productId: item.productId || "",
@@ -4256,26 +3281,32 @@
             customerName: acc.name,
             customerPhone: acc.phone,
             customerAddress: `${formattedAddr} (${selectedDiv})`,
-            paymentMethod,
+            paymentMethod: payMeta.paymentMethod,
+            paymentProvider: payMeta.paymentProvider,
+            paymentSenderNumber: payMeta.paymentSenderNumber,
+            paymentReceiverNumber: payMeta.paymentReceiverNumber,
+            paymentTrxId: payMeta.paymentTrxId,
+            paymentStatus: payMeta.paymentStatus,
             status: "pending",
             createdAt: serverTimestamp()
           });
           trackingIds.push(trackingId);
         }
 
-        sendAnalyticsEvent("purchase", {
-          currency: "BDT",
-          value: orderTotalValue,
-          transaction_id: trackingIds.join(",")
-        });
+        sendAnalyticsEvent("purchase", { currency: "BDT", value: orderTotalValue, transaction_id: trackingIds.join(",") });
 
         if (checkoutMode === "cart") saveCart([]);
         const joined = trackingIds.join(", ");
+        const payConfirmLine = payMeta.paymentTrxId
+          ? `<div style="font-size:12.5px;color:#1B5E20;margin-top:4px;">💳 ${escapeHtml(payMeta.paymentProvider)} • TrxID: <strong>${escapeHtml(payMeta.paymentTrxId)}</strong></div>`
+          : "";
+
         document.getElementById("modalBox").innerHTML = `
           <div class="modal-title" style="color:var(--green);">✅ অর্ডার সফল হয়েছে!</div>
           <p style="font-size:14px;color:#37474F;">আপনার অর্ডারটি সফলভাবে দোকানদারের কাছে পাঠানো হয়েছে।</p>
           <div style="background:var(--teal-soft);padding:10px;border-radius:10px;margin:10px 0;font-weight:700;color:var(--teal-dark);">
             ট্র্যাকিং আইডি: ${escapeHtml(joined)}
+            ${payConfirmLine}
           </div>
           <p style="font-size:13px;color:var(--muted);">'Orders' ট্যাব থেকে পণ্যের লাইভ অবস্থা দেখতে এবং প্রয়োজনে আইডি কপি করে অভিযোগ বা রিটার্ন করতে পারবেন।</p>
           <div class="modal-actions">
@@ -4290,20 +3321,20 @@
         btn.disabled = false;
         btn.textContent = "অর্ডার কনফার্ম করুন";
       }
-    };
+    }
 
     // ==================== ORDERS & TRACKING ====================
     function resolveOrderProductImage(ord) {
       const direct = (ord.imageUrl || ord.productImage || "").trim();
-      if (direct) return direct;
+      if (direct) return optimizeCloudinaryImageUrl(direct, 240);
       if (ord.productId) {
         const byId = allProducts.find(p => p.id === ord.productId);
-        if (byId && byId.imageUrls[0]) return byId.imageUrls[0];
+        if (byId && byId.imageUrls[0]) return optimizeCloudinaryImageUrl(byId.imageUrls[0], 240);
       }
       if (ord.productName) {
         const target = String(ord.productName).trim().toLowerCase();
         const byName = allProducts.find(p => p.name.toLowerCase() === target);
-        if (byName && byName.imageUrls[0]) return byName.imageUrls[0];
+        if (byName && byName.imageUrls[0]) return optimizeCloudinaryImageUrl(byName.imageUrls[0], 240);
       }
       return "";
     }
@@ -4370,6 +3401,14 @@
         if (o.selectedColor) metaVar.push("Color: " + o.selectedColor);
         const thumbUrl = resolveOrderProductImage(o);
 
+        let payLineHtml = "";
+        if (o.paymentTrxId) {
+          const isVerified = o.paymentStatus === "verified";
+          payLineHtml = `<div style="color:${isVerified ? "#1B5E20" : "#AD1457"};font-weight:700;">💳 ${escapeHtml(o.paymentProvider || o.paymentMethod)} • TrxID: ${escapeHtml(o.paymentTrxId)} (${isVerified ? "✓ Paid" : "যাচাইধীন"})</div>`;
+        } else if (o.paymentMethod) {
+          payLineHtml = `<div>পেমেন্ট: ${escapeHtml(o.paymentMethod)}</div>`;
+        }
+
         return `
           <div class="card">
             <div class="order-card-head">
@@ -4393,6 +3432,7 @@
                 <div>দোকান: ${escapeHtml(o.shopName || "দোকান")}</div>
                 ${metaVar.length ? `<div>${escapeHtml(metaVar.join("  "))}</div>` : ""}
                 <div>মোট বিল: ৳${formatPrice(o.totalAmount)}</div>
+                ${payLineHtml}
                 <div>ঠিকানা: ${escapeHtml(o.customerAddress || "")}</div>
                 <div>সময়: ${formatDate(o.createdAt)}</div>
               </div>
@@ -4432,11 +3472,7 @@
       const reason = (document.getElementById("returnReasonInput").value || "").trim();
       if (!reason) return showToast("অনুগ্রহ করে রিটার্নের কারণ লিখুন");
       try {
-        await updateDoc(doc(db, "orders", orderId), {
-          returnStatus: "requested",
-          returnReason: reason,
-          returnRequestedAt: serverTimestamp()
-        });
+        await updateDoc(doc(db, "orders", orderId), { returnStatus: "requested", returnReason: reason, returnRequestedAt: serverTimestamp() });
         closeModal();
         showToast("পণ্য ফেরতের আবেদন পাঠানো হয়েছে!");
       } catch (e) {
@@ -4444,7 +3480,7 @@
       }
     };
 
-    // ==================== HELP DESK & COMPLAINTS ====================
+    // ==================== HELP DESK & ACCOUNT ====================
     window.openHelpDesk = function(prefillTracking = "") {
       const prof = getLocalProfile();
       document.getElementById("compTrackingId").value = prefillTracking || "";
@@ -4485,17 +3521,11 @@
         const sellerCode = matched?.sellerCode || (trackingId.includes("-") ? trackingId.split("-")[0] : "");
         await addDoc(collection(db, "complaints"), {
           customerId: auth.currentUser ? auth.currentUser.uid : "",
-          customerName: name,
-          customerPhone: phone,
-          trackingId,
-          orderId: matched?.id || "",
-          vendorId: matched?.vendorId || "",
-          sellerCode,
-          shopName: matched?.shopName || "",
-          productName: matched?.productName || "",
-          message,
-          status: "pending",
-          createdAt: serverTimestamp()
+          customerName: name, customerPhone: phone, trackingId,
+          orderId: matched?.id || "", vendorId: matched?.vendorId || "",
+          sellerCode, shopName: matched?.shopName || "",
+          productName: matched?.productName || "", message,
+          status: "pending", createdAt: serverTimestamp()
         });
         document.getElementById("compTrackingId").value = "";
         document.getElementById("compMessage").value = "";
@@ -4526,7 +3556,6 @@
       `).join("");
     }
 
-    // ==================== ACCOUNT TAB ====================
     function refreshAccountUI() {
       const user = auth.currentUser;
       const prof = getLocalProfile();
@@ -4585,9 +3614,7 @@
       try {
         const prof = getLocalProfile();
         if (prof.auth_email && prof.auth_pass) {
-          try {
-            await reauthenticateWithCredential(user, EmailAuthProvider.credential(prof.auth_email, prof.auth_pass));
-          } catch {}
+          try { await reauthenticateWithCredential(user, EmailAuthProvider.credential(prof.auth_email, prof.auth_pass)); } catch {}
         }
         try { await deleteDoc(doc(db, "users", user.uid)); } catch {}
         await deleteUser(user);
@@ -4602,23 +3629,18 @@
       }
     };
 
-    // ==================== REALTIME FIRESTORE LISTENERS ====================
-    onSnapshot(collection(db, "products"), (snap) => {
-      document.getElementById("homeLoader").style.display = "none";
-      allProducts = snap.docs
-        .map(normalizeProduct)
-        .filter(p => p.inStock)
-        .sort((a, b) => b.createdAtMs - a.createdAtMs);
-
-      renderCategories();
-      renderProducts();
-      if (navState.tab === "orders") renderOrders();
-      if (navState.overlays.includes("discountOverlay")) renderDiscountProducts();
-      if (navState.overlays.includes("weeklyHaatOverlay")) renderWeeklyHaatProducts();
-      rebuildLeftImageAds();
-      if (!firestoreRightAds.length && !adBanners.length) rebuildRightMediaAds();
-    }, () => {
-      document.getElementById("homeLoader").textContent = "পণ্য লোড করতে সমস্যা হয়েছে। ইন্টারনেট চেক করুন।";
+    // ==================== CONFIG & REALTIME LISTENERS ====================
+    onSnapshot(doc(db, "settings", "payment_info"), (d) => {
+      const data = d.exists() ? d.data() : {};
+      paymentConfig = {
+        bkashNumber: (data.bkashNumber || "").trim(),
+        bkashType: (data.bkashType || "Personal").trim(),
+        nagadNumber: (data.nagadNumber || "").trim(),
+        nagadType: (data.nagadType || "Personal").trim()
+      };
+      if (navState.overlays.includes("mobilePayOverlay")) {
+        selectMobilePayProvider(selectedMobileProvider);
+      }
     });
 
     onSnapshot(doc(db, "settings", "weekly_haat"), (d) => {
@@ -4632,59 +3654,34 @@
       renderWeeklyHaatBannerUI();
     });
 
-    onSnapshot(collection(db, "web_sidebar_ads"), (snap) => {
+    onSnapshot(query(collection(db, "web_sidebar_ads"), limit(20)), (snap) => {
       const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .filter(d => d.active === undefined || d.active === null || d.active === true)
-        .sort((a, b) => {
-          if (a.order != null && b.order != null && a.order !== b.order) return a.order - b.order;
-          return toMillis(b.createdAt) - toMillis(a.createdAt);
-        });
+        .sort((a, b) => (a.order != null && b.order != null && a.order !== b.order) ? a.order - b.order : toMillis(b.createdAt) - toMillis(a.createdAt));
 
-      firestoreLeftAds = docs
-        .filter(d => String(d.position || "left").toLowerCase() === "left")
-        .map(d => ({
-          mediaUrl: (d.mediaUrl || d.imageUrl || d.url || "").trim(),
-          badge: d.badge || "",
-          title: d.title || "",
-          subtitle: d.subtitle || "",
-          clickUrl: d.clickUrl || d.link || "",
-          productId: d.productId || ""
-        }))
+      firestoreLeftAds = docs.filter(d => String(d.position || "left").toLowerCase() === "left")
+        .map(d => ({ mediaUrl: (d.mediaUrl || d.imageUrl || d.url || "").trim(), badge: d.badge || "", title: d.title || "", subtitle: d.subtitle || "", clickUrl: d.clickUrl || d.link || "", productId: d.productId || "" }))
         .filter(d => d.mediaUrl);
 
-      firestoreRightAds = docs
-        .filter(d => String(d.position || "left").toLowerCase() === "right")
-        .map(d => ({
-          mediaUrl: (d.mediaUrl || d.videoUrl || d.imageUrl || d.url || "").trim(),
-          badge: d.badge || "",
-          title: d.title || "",
-          subtitle: d.subtitle || "",
-          clickUrl: d.clickUrl || d.link || "",
-          productId: d.productId || ""
-        }))
+      firestoreRightAds = docs.filter(d => String(d.position || "left").toLowerCase() === "right")
+        .map(d => ({ mediaUrl: (d.mediaUrl || d.videoUrl || d.imageUrl || d.url || "").trim(), badge: d.badge || "", title: d.title || "", subtitle: d.subtitle || "", clickUrl: d.clickUrl || d.link || "", productId: d.productId || "" }))
         .filter(d => d.mediaUrl);
 
       rebuildLeftImageAds();
       rebuildRightMediaAds();
     });
 
-    onSnapshot(collection(db, "ad_videos"), (snap) => {
-      const docs = snap.docs.map(d => d.data()).sort((a, b) => {
-        if (a.order != null && b.order != null && a.order !== b.order) return a.order - b.order;
-        return toMillis(b.createdAt) - toMillis(a.createdAt);
-      });
-      adBanners = docs
-        .filter(d => d.active === undefined || d.active === null || d.active === true)
-        .map(d => d.videoUrl || d.mediaUrl || d.imageUrl || d.url || "")
-        .filter(Boolean);
+    onSnapshot(query(collection(db, "ad_videos"), limit(15)), (snap) => {
+      const docs = snap.docs.map(d => d.data()).sort((a, b) => (a.order != null && b.order != null && a.order !== b.order) ? a.order - b.order : toMillis(b.createdAt) - toMillis(a.createdAt));
+      adBanners = docs.filter(d => d.active === undefined || d.active === null || d.active === true)
+        .map(d => d.videoUrl || d.mediaUrl || d.imageUrl || d.url || "").filter(Boolean);
       renderBannerSlider();
       rebuildRightMediaAds();
     });
 
-    onSnapshot(collection(db, "shop_banners"), (snap) => {
+    onSnapshot(query(collection(db, "shop_banners"), limit(15)), (snap) => {
       const docs = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-      shopBannersList = docs
-        .filter(d => (d.active === undefined || d.active) && d.imageUrl && !isVideoUrl(d.imageUrl))
+      shopBannersList = docs.filter(d => (d.active === undefined || d.active) && d.imageUrl && !isVideoUrl(d.imageUrl))
         .map(d => d.imageUrl.trim());
       rebuildLeftImageAds();
     });
@@ -4721,7 +3718,6 @@
         return;
       }
 
-      // লগইন করা ক্রেতার আজকের ভিজিট/লগইন কাউন্ট
       trackDailyWebLogin();
 
       try {
@@ -4737,14 +3733,13 @@
         }
       } catch {}
 
-      unsubOrders = onSnapshot(query(collection(db, "orders"), where("customerId", "==", user.uid)), (snap) => {
+      unsubOrders = onSnapshot(query(collection(db, "orders"), where("customerId", "==", user.uid), limit(100)), (snap) => {
         myOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderOrders();
       });
 
-      unsubComplaints = onSnapshot(query(collection(db, "complaints"), where("customerId", "==", user.uid)), (snap) => {
-        myComplaints = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+      unsubComplaints = onSnapshot(query(collection(db, "complaints"), where("customerId", "==", user.uid), limit(50)), (snap) => {
+        myComplaints = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
         renderComplaintsList();
       });
 
@@ -4758,6 +3753,7 @@
     rebuildRightMediaAds();
     toggleSellerSubmitBtn();
     trackDailyWebVisit();
+    loadInitialProducts();
   </script>
 </body>
 </html>
