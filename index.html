@@ -1755,6 +1755,8 @@
     const CLOUDINARY_CLOUD_NAME = "slcemw3h";
     const CLOUDINARY_UPLOAD_PRESET = "haat_upload";
     const ASSISTANT_WORKER_URL = "https://haat-chat.moheuddin-kishor.workers.dev";
+    const GUEST_CHAT_COUNT_KEY = "haat_guest_chat_count";
+    const GUEST_MAX_QUESTIONS = 3;
 
     const app = initializeApp(firebaseConfig);
     let analytics = null;
@@ -1880,7 +1882,6 @@
     let discountFilter = "all";
     let weeklyHaatConfig = { mode: "auto", bannerImageUrl: "", bannerTitle: "", bannerSubtitle: "" };
 
-    // Live Payment Gateway Numbers (Synced with SuperAdminActivity -> settings/payment_info)
     let paymentConfig = {
       bkashNumber: "",
       bkashType: "Personal",
@@ -2045,6 +2046,11 @@
       return String(str || "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function toBanglaDigits(val) {
+      const map = { "0": "০", "1": "১", "2": "২", "3": "৩", "4": "৪", "5": "৫", "6": "৬", "7": "৭", "8": "৮", "9": "৯" };
+      return String(val).replace(/[0-9]/g, d => map[d]);
     }
 
     function normalizeBn(str) {
@@ -2247,7 +2253,39 @@
       return added;
     }
 
-    // ==================== DIGITAL ASSISTANT CHATBOX ====================
+    // ==================== DIGITAL ASSISTANT CHATBOX (HYBRID 3-FREE + ACCOUNT LOGS ONLY) ====================
+    function getGuestChatCount() {
+      try {
+        const n = parseInt(localStorage.getItem(GUEST_CHAT_COUNT_KEY) || "0", 10);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function incrementGuestChatCount() {
+      const next = getGuestChatCount() + 1;
+      try { localStorage.setItem(GUEST_CHAT_COUNT_KEY, String(next)); } catch {}
+      return next;
+    }
+
+    function resetGuestChatCount() {
+      try { localStorage.removeItem(GUEST_CHAT_COUNT_KEY); } catch {}
+    }
+
+    function updateAssistantAccessUI() {
+      const inp = document.getElementById("assistantInput");
+      if (!inp) return;
+      if (auth.currentUser) {
+        inp.placeholder = "আপনার প্রশ্ন বা ট্র্যাকিং আইডি লিখুন...";
+        return;
+      }
+      const left = Math.max(0, GUEST_MAX_QUESTIONS - getGuestChatCount());
+      inp.placeholder = left > 0
+        ? `আপনার প্রশ্ন লিখুন (অ্যাকাউন্ট ছাড়া বাকি ${toBanglaDigits(left)}টি)...`
+        : "আরও চ্যাট করতে প্রোফাইল সেভ করুন...";
+    }
+
     function initAssistantChatUI() {
       if (assistantInitialized) return;
       assistantInitialized = true;
@@ -2264,10 +2302,18 @@
         "আসসালামু আলাইকুম! আমি হাট (Haat)-এর স্বয়ংক্রিয় ডিজিটাল সহকারী। অর্ডার ট্র্যাকিং, ডেলিভারি, রিটার্ন বা যেকোনো বিষয়ে প্রমিত বাংলায় আমাকে জিজ্ঞাসা করতে পারেন।",
         null
       );
+
+      if (!auth.currentUser && getGuestChatCount() >= GUEST_MAX_QUESTIONS) {
+        appendAssistantAccountPrompt(
+          "অ্যাকাউন্ট ছাড়া আপনার ফ্রি ৩টি প্রশ্ন সম্পন্ন হয়েছে। নিরবচ্ছিন্নভাবে সব ধরনের চ্যাট ও অর্ডার সাপোর্ট পেতে মাত্র ১০ সেকেন্ডে আপনার নাম ও মোবাইল নম্বর দিয়ে প্রোফাইল সেভ করুন।"
+        );
+      }
+      updateAssistantAccessUI();
     }
 
     window.openAssistantChat = function() {
       initAssistantChatUI();
+      updateAssistantAccessUI();
       const nextOverlays = navState.overlays.filter(x => x !== "assistantOverlay");
       nextOverlays.push("assistantOverlay");
       pushNavState({ overlays: nextOverlays }, false);
@@ -2277,11 +2323,43 @@
       }, 150);
     };
 
+    window.openAccountFromAssistant = function() {
+      pushNavState({ tab: "account", overlays: [], modal: false }, false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        const nameInp = document.getElementById("accNewName");
+        if (nameInp) nameInp.focus();
+      }, 250);
+    };
+
     window.sendAssistantQuick = function(idx) {
       const item = ASSISTANT_QUICK_PROMPTS[idx];
       if (!item) return;
       sendAssistantMessage(item.text);
     };
+
+    function appendAssistantAccountPrompt(messageText) {
+      const area = document.getElementById("assistantMessages");
+      if (!area) return;
+
+      const row = document.createElement("div");
+      row.className = "chat-row bot";
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.style.borderColor = "#80CBC4";
+      bubble.style.background = "#F0FDFA";
+      bubble.innerHTML = `
+        <div style="margin-bottom:9px;color:#0F172A;">${escapeHtml(messageText)}</div>
+        <button type="button" class="btn-teal-full" style="padding:8px 14px;font-size:13px;" onclick="openAccountFromAssistant()">
+          👤 প্রোফাইল সেভ করুন (১০ সেকেন্ডে) ›
+        </button>
+      `;
+
+      row.appendChild(bubble);
+      area.appendChild(row);
+      area.scrollTop = area.scrollHeight;
+    }
 
     function appendAssistantBubble(sender, text, meta) {
       const area = document.getElementById("assistantMessages");
@@ -2342,9 +2420,11 @@
       };
     }
 
+    // শুধু অ্যাকাউন্ট করা (লগইন) ক্রেতাদের চ্যাটই Haat Control-এর assistant_logs-এ সেভ হবে
     function saveAssistantLog(userMessage, assistantReply, trackingId, reported = false) {
+      if (!auth.currentUser) return Promise.resolve(null);
       return addDoc(collection(db, "assistant_logs"), {
-        customerId: auth.currentUser ? auth.currentUser.uid : "web_guest",
+        customerId: auth.currentUser.uid,
         source: "website",
         trackingId: trackingId || "",
         userMessage: String(userMessage || "").slice(0, 500),
@@ -2357,6 +2437,15 @@
     async function reportAssistantReply(historyIdx, btnEl) {
       const entry = assistantChatHistory[historyIdx];
       if (!entry || entry.isReported) return;
+
+      if (!auth.currentUser) {
+        showToast("রিপোর্ট জমা দিতে আগে প্রোফাইল সেভ করুন অথবা হেল্প ডেস্ক ব্যবহার করুন।");
+        appendAssistantAccountPrompt(
+          "ভুল উত্তর সুপার অ্যাডমিনের কাছে রিপোর্ট করতে হলে অনুগ্রহ করে আগে আপনার প্রোফাইল সেভ করুন।"
+        );
+        return;
+      }
+
       entry.isReported = true;
       if (btnEl) {
         btnEl.textContent = "✓ রিপোর্ট জমা হয়েছে";
@@ -2372,6 +2461,18 @@
       const inp = document.getElementById("assistantInput");
       const text = (presetText || (inp ? inp.value : "")).trim();
       if (!text) return;
+
+      const isLoggedIn = Boolean(auth.currentUser);
+
+      // অ্যাকাউন্ট ছাড়া ভিজিটর ৩টি প্রশ্ন শেষ করে ফেললে প্রোফাইল সেভ করার অনুরোধ দেখাবে
+      if (!isLoggedIn && getGuestChatCount() >= GUEST_MAX_QUESTIONS) {
+        if (inp && !presetText) inp.value = "";
+        appendAssistantAccountPrompt(
+          "আপনি অ্যাকাউন্ট ছাড়া ফ্রি ৩টি প্রশ্ন সম্পন্ন করেছেন। এখন থেকে ডিজিটাল সহকারীর সাথে সব ধরনের চ্যাট ও অর্ডার সাপোর্ট পেতে মাত্র ১০ সেকেন্ডে আপনার নাম ও মোবাইল নম্বর দিয়ে প্রোফাইল সেভ করুন।"
+        );
+        updateAssistantAccessUI();
+        return;
+      }
 
       if (inp && !presetText) inp.value = "";
       appendAssistantBubble("user", text, null);
@@ -2394,16 +2495,30 @@
         });
 
         let reply = "দুঃখিত, এই মুহূর্তে উত্তর তৈরি করা যাচ্ছে না। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।";
+        let gotValidReply = false;
         if (res.ok) {
           const data = await res.json().catch(() => ({}));
           if (data && typeof data.reply === "string" && data.reply.trim()) {
             reply = data.reply.trim();
+            gotValidReply = true;
           }
         }
 
         const tid = orderSummary && orderSummary.trackingId ? orderSummary.trackingId : "";
         appendAssistantBubble("bot", reply, { userMessage: text, assistantReply: reply, trackingId: tid, isReported: false });
-        saveAssistantLog(text, reply, tid, false);
+
+        if (auth.currentUser) {
+          // অ্যাকাউন্ট করা ব্যক্তিদের চ্যাট Haat Control-এ যুক্ত হবে
+          saveAssistantLog(text, reply, tid, false);
+        } else if (gotValidReply) {
+          // গেস্টদের চ্যাট Haat Control-এ যাবে না, শুধু ৩টির কাউন্ট বাড়বে
+          const used = incrementGuestChatCount();
+          if (used >= GUEST_MAX_QUESTIONS) {
+            appendAssistantAccountPrompt(
+              "অ্যাকাউন্ট ছাড়া আপনার ফ্রি ৩টি প্রশ্ন শেষ হয়েছে। এরপর থেকে নিরবচ্ছিন্নভাবে সব ধরনের চ্যাট ও অর্ডার সাপোর্ট পেতে মাত্র ১০ সেকেন্ডে আপনার প্রোফাইল সেভ করুন।"
+            );
+          }
+        }
       } catch {
         const fallback = "দুঃখিত, এই মুহূর্তে ডিজিটাল সহকারীর সাথে সংযোগ করা যাচ্ছে না। অনুগ্রহ করে একটু পর চেষ্টা করুন অথবা হেল্প ডেস্ক ব্যবহার করুন।";
         appendAssistantBubble("bot", fallback, { userMessage: text, assistantReply: fallback, trackingId: "", isReported: false });
@@ -2411,6 +2526,7 @@
         assistantBusy = false;
         if (sendBtn) sendBtn.disabled = false;
         if (typingEl) typingEl.style.display = "none";
+        updateAssistantAccessUI();
       }
     };
 
@@ -2633,6 +2749,8 @@
         role: "customer", name, phone: cleanPhone, address, updatedAt: serverTimestamp()
       }, { merge: true });
       setLocalProfile({ name, phone: cleanPhone, address });
+      resetGuestChatCount();
+      updateAssistantAccessUI();
       trackDailyWebLogin();
       return { uid: user.uid, name, phone: cleanPhone, address };
     }
@@ -4218,7 +4336,7 @@
       btn.textContent = "সেভ হচ্ছে...";
       try {
         await autoCreateOrUpdateAccount(name, phone, address);
-        showToast("প্রোফাইল সফলভাবে সেভ হয়েছে!");
+        showToast("প্রোফাইল সফলভাবে সেভ হয়েছে! এখন ডিজিটাল সহকারীর সাথে সব ধরনের চ্যাট করতে পারবেন।");
         refreshAccountUI();
       } catch (e) {
         showToast(e.message);
@@ -4255,6 +4373,7 @@
         closeModal();
         showToast("আপনার অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলা হয়েছে।");
         refreshAccountUI();
+        updateAssistantAccessUI();
       } catch (e) {
         showToast("অ্যাকাউন্ট মুছতে সমস্যা হয়েছে: " + e.message);
       }
@@ -4346,9 +4465,12 @@
         myComplaints = [];
         renderOrders();
         refreshAccountUI();
+        updateAssistantAccessUI();
         return;
       }
 
+      resetGuestChatCount();
+      updateAssistantAccessUI();
       trackDailyWebLogin();
 
       try {
@@ -4383,6 +4505,7 @@
     rebuildLeftImageAds();
     rebuildRightMediaAds();
     toggleSellerSubmitBtn();
+    updateAssistantAccessUI();
     trackDailyWebVisit();
     loadInitialProducts();
   </script>
