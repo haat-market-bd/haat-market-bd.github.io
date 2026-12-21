@@ -6,9 +6,10 @@
   <title>হাট (Haat) - অনলাইন শপিং বাংলাদেশ</title>
   <meta name="description" content="চট্টগ্রামে ১২ ঘণ্টায় এবং সারা বাংলাদেশে ২৪ ঘণ্টায় দ্রুত হোম ডেলিভারি। ফ্যাশন, ইলেকট্রনিক্স ও গ্রোসারি কেনাকাটা করুন সহজে।" />
   <meta name="theme-color" content="#00695C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 44H98L104 102C104.5 107.5 100.2 112 94.6 112H25.4C19.8 112 15.5 107.5 16 102L22 44Z' fill='%23007C6E'/%3E%3Cpath d='M60 44H98L104 102C104.5 107.5 100.2 112 94.6 112H60V44Z' fill='%2300665A'/%3E%3Cpath d='M31 15C31 11.7 33.7 9 37 9H83C86.3 9 89 11.7 89 15V19H31V15Z' fill='%23F26F29'/%3E%3Cpath d='M31 19H89L105 42H15L31 19Z' fill='%23F26F29'/%3E%3Cpath d='M43 19H55L52 42H33L43 19Z' fill='%23DC5516'/%3E%3Cpath d='M65 19H77L87 42H68L65 19Z' fill='%23DC5516'/%3E%3Cpath d='M15 42C15 47.5 19 52 24 52C29 52 33 47.5 33 42H15Z' fill='%23E66424'/%3E%3Cpath d='M33 42C33 47.5 37.5 52 42.5 52C47.5 52 52 47.5 52 42H33Z' fill='%23DC5516'/%3E%3Cpath d='M52 42C52 47.5 55.6 52 60 52C64.4 52 68 47.5 68 42H52Z' fill='%23F26F29'/%3E%3Cpath d='M68 42C68 47.5 72.5 52 77.5 52C82.5 52 87 47.5 87 42H68Z' fill='%23DC5516'/%3E%3Cpath d='M87 42C87 47.5 91 52 96 52C101 52 105 47.5 105 42H87Z' fill='%23E66424'/%3E%3Ctext x='60' y='92' text-anchor='middle' fill='%23FFFFFF' font-size='37' font-weight='700' font-family='sans-serif'%3E%E0%A6%B9%E0%A6%BE%E0%A6%9F%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --teal: #00695C;
@@ -35,11 +36,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     /* ==================== TOP HEADER ==================== */
@@ -155,7 +158,7 @@
 
     /* ==================== PAGE SHELL & SIDEBARS ==================== */
     .workspace-shell { max-width: 1480px; margin: 0 auto; padding-bottom: 84px; display: block; }
-    .side-column { display: none; }
+    .side-column { display: none; padding-bottom: 72px; }
     .main-column { width: 100%; min-width: 0; }
 
     .side-card {
@@ -399,8 +402,24 @@
       padding: 20px 22px;
       margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(0, 105, 92, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
+    .apply-hero-logo {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apply-hero-text { flex: 1; min-width: 240px; }
     .apply-hero h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
     .apply-hero p { font-size: 13.8px; color: #FFF8E1; line-height: 1.55; max-width: 820px; }
 
@@ -450,6 +469,7 @@
       padding-bottom: 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
 
     .dash-step-pill {
@@ -482,6 +502,13 @@
       border-bottom: 1px dashed #E2E8F0;
     }
     .terms-full-box li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .terms-highlight {
+      background: #FFF8F1;
+      border: 1px solid #FFCC80;
+      border-radius: 10px;
+      padding: 8px 10px !important;
+      border-bottom: 1px solid #FFCC80 !important;
+    }
 
     .agree-check-row {
       display: flex;
@@ -650,15 +677,15 @@
     .rev-slot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rev-slot-clear { border: none; background: none; color: var(--red); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* ==================== DIGITAL ASSISTANT CHATBOX ==================== */
+    /* ==================== DIGITAL ASSISTANT CHATBOX (FIXED LEFT BOTTOM) ==================== */
     .haat-chat-fab {
       position: fixed;
-      right: 14px;
-      bottom: 76px;
+      left: 22px;
+      bottom: 22px;
       z-index: 48;
       border: 2px solid #ffffff;
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       background: linear-gradient(135deg, #00695C, #00796B);
       color: #ffffff;
       font-family: inherit;
@@ -904,7 +931,7 @@
     .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .dual-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
     .btn-privacy { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
-    .btn-facebook { background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
+    .btn-facebook { background: var(--orange); color: #fff; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
     .mobile-seller-wrap { display: block; }
 
     .desktop-footer { display: none; background: #004D40; color: #E0F2F1; margin-top: 24px; padding: 28px 24px; border-top: 4px solid var(--orange); }
@@ -992,7 +1019,7 @@
       .bottom-nav { display: none; }
       .desktop-footer { display: block; }
       .mobile-seller-wrap { display: none; }
-      .haat-chat-fab { right: 24px; bottom: 24px; padding: 12px 20px; font-size: 14.5px; }
+      .haat-chat-fab { left: 22px; bottom: 22px; padding: 11px 18px; font-size: 14px; }
 
       .workspace-shell { display: grid; grid-template-columns: 255px minmax(0, 1fr) 255px; gap: 18px; padding: 18px 20px 30px; align-items: start; }
       .side-column { display: block; position: sticky; top: 76px; }
@@ -1068,8 +1095,8 @@
         </div>
         <div class="side-slider-box">
           <div class="side-slide-content" id="leftAdSlideContent"></div>
-          <button class="side-nav-arrow prev" onclick="stepLeftAd(-1)" aria-label="Previous">‹</button>
-          <button class="side-nav-arrow next" onclick="stepLeftAd(1)" aria-label="Next">›</button>
+          <button class="side-nav-arrow prev" onclick="stepLeftAd(-1)" aria-label="আগের স্লাইড">‹</button>
+          <button class="side-nav-arrow next" onclick="stepLeftAd(1)" aria-label="পরের স্লাইড">›</button>
           <div class="side-dots" id="leftAdDots"></div>
         </div>
       </div>
@@ -1225,7 +1252,7 @@
           <div class="seller-cta-card mobile-seller-wrap">
             <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
             <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
-            <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। মাত্র ১ মিনিটে আবেদন করুন—যাচাই শেষে আমরাই যোগাযোগ করব।</p>
+            <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। নতুন দোকানের জন্য প্রথম ১ মাস সম্পূর্ণ ফ্রি—মাত্র ১ মিনিটে আবেদন করুন।</p>
             <button class="btn-apply-unique" onclick="openSellerApplyOverlay()">✨ আবেদন করুন ›</button>
           </div>
 
@@ -1247,8 +1274,8 @@
         <div class="side-slider-box media-box">
           <div class="side-slide-content" id="rightAdSlideContent"></div>
           <button class="mute-toggle-btn" id="rightMuteBtn" style="display:none;" onclick="toggleRightAdMute()">🔇 মিউট</button>
-          <button class="side-nav-arrow prev" onclick="stepRightAd(-1)" aria-label="Previous">‹</button>
-          <button class="side-nav-arrow next" onclick="stepRightAd(1)" aria-label="Next">›</button>
+          <button class="side-nav-arrow prev" onclick="stepRightAd(-1)" aria-label="আগের স্লাইড">‹</button>
+          <button class="side-nav-arrow next" onclick="stepRightAd(1)" aria-label="পরের স্লাইড">›</button>
           <div class="side-dots" id="rightAdDots"></div>
         </div>
       </div>
@@ -1267,18 +1294,18 @@
         <div style="font-size:12.5px;color:#E0F2F1;margin-bottom:10px;">প্রতি শুক্রবার সকাল ১০টা থেকে রাত ১০টা পর্যন্ত আকর্ষণীয় ছাড়ে কেনাকাটা করুন!</div>
         <div style="display:flex;gap:7px;" onclick="event.stopPropagation()">
           <a id="sidePrivacyLink" href="https://sites.google.com/view/haat-app-privacy-bd/home" target="_blank" rel="noopener" style="flex:1;text-align:center;background:rgba(255,255,255,0.16);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:7px;border-radius:9px;">🛡️ Privacy</a>
-          <a href="https://www.facebook.com/share/19zFjUBHH1/" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#1877F2;color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:7px;border-radius:9px;">f Facebook</a>
+          <a href="https://www.facebook.com/share/19zFjUBHH1/" target="_blank" rel="noopener" style="flex:1;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:7px;border-radius:9px;">f Facebook</a>
         </div>
       </div>
 
       <div class="seller-cta-card">
         <div class="seller-cta-pill">🏪 বিক্রেতা হিসেবে যুক্ত হোন</div>
         <h3>হাট-এ আপনার অনলাইন দোকান খুলুন!</h3>
-        <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। কোনো বাড়তি ঝামেলা ছাড়াই শুরু করুন আপনার নির্ভরযোগ্য অনলাইন ব্যবসা।</p>
+        <p>ঘরে বসেই আপনার পণ্য সারা বাংলাদেশে ক্রেতাদের কাছে পৌঁছে দিন। নতুন দোকানের জন্য প্রথম ১ মাস সম্পূর্ণ ফ্রি বিক্রি করার সুযোগ।</p>
         <ul class="seller-perks">
+          <li><span class="chk">✓</span><span>১ম মাস সম্পূর্ণ ফ্রি (কোনো ভ্যাট/ট্যাক্স নেই)</span></li>
           <li><span class="chk">✓</span><span>নিজস্ব দোকানের প্রোফাইল ও আলাদা শপ আইডি</span></li>
           <li><span class="chk">✓</span><span>মোবাইল অ্যাপেই সহজ পণ্য ও অর্ডার পরিচালনা</span></li>
-          <li><span class="chk">✓</span><span>সাপ্তাহিক হাট ও বিশেষ ছাড়ে বাড়তি বিক্রির সুযোগ</span></li>
           <li><span class="chk">✓</span><span>সরাসরি ব্যাংক অ্যাকাউন্টে নিরাপদ পেমেন্ট সুবিধা</span></li>
         </ul>
         <div class="seller-cta-note">আগ্রহী হলে মাত্র ১ মিনিটে নিচের ফরমটি পূরণ করুন—যাচাই শেষে আমরাই আপনার সাথে যোগাযোগ করব।</div>
@@ -1318,7 +1345,7 @@
     </div>
   </footer>
 
-  <!-- ==================== FLOATING DIGITAL ASSISTANT BUTTON (DESKTOP) ==================== -->
+  <!-- ==================== FLOATING DIGITAL ASSISTANT BUTTON (DESKTOP FIXED LEFT) ==================== -->
   <button id="assistantFab" class="haat-chat-fab" onclick="openAssistantChat()" aria-label="হাট ডিজিটাল সহকারী">
     <span class="haat-chat-fab-dot"></span>
     <span>🤖 ডিজিটাল সহকারী</span>
@@ -1363,9 +1390,9 @@
   <div class="overlay-screen" id="discountOverlay" onclick="onOverlayBackdropClick(event, 'discountOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header teal-head">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="ডিসকাউন্ট পেজ বন্ধ করুন">←</button>
         <strong style="font-size:17px;">🎉 বিশেষ ডিসকাউন্ট ও অফার</strong>
-        <button class="icon-btn" onclick="openCartFromProduct()">🛒</button>
+        <button class="icon-btn" onclick="openCartFromProduct()" aria-label="কার্ট দেখুন">🛒</button>
       </div>
       <div class="overlay-body" style="padding:14px;">
         <div class="discount-hero-box" id="discountHeroBox" style="display:none;">
@@ -1385,9 +1412,9 @@
   <div class="overlay-screen" id="weeklyHaatOverlay" onclick="onOverlayBackdropClick(event, 'weeklyHaatOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header orange-head">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="সাপ্তাহিক হাট বন্ধ করুন">←</button>
         <strong style="font-size:17px;">🔥 সাপ্তাহিক হাট (লাইভ)</strong>
-        <button class="icon-btn" onclick="openCartFromProduct()">🛒</button>
+        <button class="icon-btn" onclick="openCartFromProduct()" aria-label="কার্ট দেখুন">🛒</button>
       </div>
       <div class="overlay-body" style="padding:14px;">
         <div class="weekly-live-hero">
@@ -1403,9 +1430,9 @@
   <div class="overlay-screen" id="productOverlay" onclick="onOverlayBackdropClick(event, 'productOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="পণ্যের বিবরণ বন্ধ করুন">←</button>
         <strong style="font-size:17px;">পণ্য বিবরণ</strong>
-        <button class="icon-btn" onclick="openCartFromProduct()">🛒</button>
+        <button class="icon-btn" onclick="openCartFromProduct()" aria-label="কার্ট দেখুন">🛒</button>
       </div>
       <div class="overlay-body" id="productDetailsBody"></div>
       <div class="overlay-footer">
@@ -1422,7 +1449,7 @@
   <div class="overlay-screen" id="checkoutOverlay" onclick="onOverlayBackdropClick(event, 'checkoutOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="চেকআউট বন্ধ করুন">←</button>
         <strong style="font-size:17px;">চেকআউট ও অর্ডার</strong>
         <span style="width:36px;"></span>
       </div>
@@ -1491,7 +1518,7 @@
   <div class="overlay-screen" id="helpOverlay" onclick="onOverlayBackdropClick(event, 'helpOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="হেল্প ডেস্ক বন্ধ করুন">←</button>
         <strong style="font-size:17px;">হেল্প ডেস্ক ও কমপ্লেইন বক্স</strong>
         <span style="width:36px;"></span>
       </div>
@@ -1535,9 +1562,9 @@
   <div class="overlay-screen" id="shopOverlay" onclick="onOverlayBackdropClick(event, 'shopOverlay')">
     <div class="overlay-sheet">
       <div class="overlay-header">
-        <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="দোকানের প্রোফাইল বন্ধ করুন">←</button>
         <strong id="shopOverlayTitle" style="font-size:17px;">দোকান</strong>
-        <button class="icon-btn" onclick="openCartFromProduct()">🛒</button>
+        <button class="icon-btn" onclick="openCartFromProduct()" aria-label="কার্ট দেখুন">🛒</button>
       </div>
       <div class="overlay-body" style="padding:14px;">
         <div id="shopBannerWrap" class="banner-wrap" style="display:none;margin:0 0 12px;"></div>
@@ -1559,10 +1586,23 @@
     <div class="overlay-sheet">
       <div class="seller-dash-topbar">
         <div class="seller-dash-topbar-inner">
-          <button class="seller-dash-back" onclick="closeTopOverlay()">← বাজারে ফিরুন</button>
+          <button class="seller-dash-back" onclick="closeTopOverlay()" aria-label="বাজারে ফিরে যান">← বাজারে ফিরুন</button>
           <div style="display:flex;align-items:center;gap:8px;">
-            <div class="brand-logo" style="font-size:23px;cursor:default;"><span class="b1">হা</span><span class="b2">ট</span></div>
-            <strong style="font-size:15.5px;color:var(--teal-dark);">বিক্রেতা নিবন্ধন ড্যাশবোর্ড</strong>
+            <svg width="34" height="34" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M22 44H98L104 102C104.5 107.5 100.2 112 94.6 112H25.4C19.8 112 15.5 107.5 16 102L22 44Z" fill="#007C6E"/>
+              <path d="M60 44H98L104 102C104.5 107.5 100.2 112 94.6 112H60V44Z" fill="#00665A"/>
+              <path d="M31 15C31 11.7 33.7 9 37 9H83C86.3 9 89 11.7 89 15V19H31V15Z" fill="#F26F29"/>
+              <path d="M31 19H89L105 42H15L31 19Z" fill="#F26F29"/>
+              <path d="M43 19H55L52 42H33L43 19Z" fill="#DC5516"/>
+              <path d="M65 19H77L87 42H68L65 19Z" fill="#DC5516"/>
+              <path d="M15 42C15 47.5 19 52 24 52C29 52 33 47.5 33 42H15Z" fill="#E66424"/>
+              <path d="M33 42C33 47.5 37.5 52 42.5 52C47.5 52 52 47.5 52 42H33Z" fill="#DC5516"/>
+              <path d="M52 42C52 47.5 55.6 52 60 52C64.4 52 68 47.5 68 42H52Z" fill="#F26F29"/>
+              <path d="M68 42C68 47.5 72.5 52 77.5 52C82.5 52 87 47.5 87 42H68Z" fill="#DC5516"/>
+              <path d="M87 42C87 47.5 91 52 96 52C101 52 105 47.5 105 42H87Z" fill="#E66424"/>
+              <text x="60" y="92" text-anchor="middle" fill="#FFFFFF" font-size="37" font-weight="700" font-family="Noto Sans Bengali, sans-serif">হাট</text>
+            </svg>
+            <strong style="font-size:15.5px;color:var(--teal-dark);">হাট বিক্রেতা নিবন্ধন ড্যাশবোর্ড</strong>
           </div>
           <span class="dash-step-pill">১ মিনিটে আবেদন</span>
         </div>
@@ -1571,13 +1611,31 @@
       <div class="overlay-body">
         <div class="seller-dash-container">
           <div class="apply-hero">
-            <h2>🏪 হাট (Haat)-এ আপনার অনলাইন দোকান খুলুন!</h2>
-            <p>আপনার পণ্য চট্টগ্রামে ১২ ঘণ্টায় এবং সারা বাংলাদেশে ২৪ ঘণ্টায় ক্রেতাদের কাছে পৌঁছে দিন। নিচের ফরমটি পূরণ করে ১০টি শর্তাবলিতে সম্মতি দিয়ে আবেদন জমা দিন—তথ্য যাচাই শেষে আমরাই আপনার সাথে যোগাযোগ করব।</p>
-            <div class="apply-hero-badges">
-              <span class="apply-hero-badge">✓ নিজস্ব শপ আইডি</span>
-              <span class="apply-hero-badge">✓ Haat Control সেলার অ্যাপ</span>
-              <span class="apply-hero-badge">✓ শুক্রবার সাপ্তাহিক হাট সুবিধা</span>
-              <span class="apply-hero-badge">✓ সরাসরি ব্যাংক/মোবাইল ব্যাংকিং পেমেন্ট</span>
+            <div class="apply-hero-logo" aria-hidden="true">
+              <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+                <path d="M22 44H98L104 102C104.5 107.5 100.2 112 94.6 112H25.4C19.8 112 15.5 107.5 16 102L22 44Z" fill="#007C6E"/>
+                <path d="M60 44H98L104 102C104.5 107.5 100.2 112 94.6 112H60V44Z" fill="#00665A"/>
+                <path d="M31 15C31 11.7 33.7 9 37 9H83C86.3 9 89 11.7 89 15V19H31V15Z" fill="#F26F29"/>
+                <path d="M31 19H89L105 42H15L31 19Z" fill="#F26F29"/>
+                <path d="M43 19H55L52 42H33L43 19Z" fill="#DC5516"/>
+                <path d="M65 19H77L87 42H68L65 19Z" fill="#DC5516"/>
+                <path d="M15 42C15 47.5 19 52 24 52C29 52 33 47.5 33 42H15Z" fill="#E66424"/>
+                <path d="M33 42C33 47.5 37.5 52 42.5 52C47.5 52 52 47.5 52 42H33Z" fill="#DC5516"/>
+                <path d="M52 42C52 47.5 55.6 52 60 52C64.4 52 68 47.5 68 42H52Z" fill="#F26F29"/>
+                <path d="M68 42C68 47.5 72.5 52 77.5 52C82.5 52 87 47.5 87 42H68Z" fill="#DC5516"/>
+                <path d="M87 42C87 47.5 91 52 96 52C101 52 105 47.5 105 42H87Z" fill="#E66424"/>
+                <text x="60" y="92" text-anchor="middle" fill="#FFFFFF" font-size="37" font-weight="700" font-family="Noto Sans Bengali, sans-serif">হাট</text>
+              </svg>
+            </div>
+            <div class="apply-hero-text">
+              <h2>হাট (Haat)-এ আপনার অনলাইন দোকান খুলুন!</h2>
+              <p>আপনার পণ্য চট্টগ্রামে ১২ ঘণ্টায় এবং সারা বাংলাদেশে ২৪ ঘণ্টায় ক্রেতাদের কাছে পৌঁছে দিন। নতুন সেলার অ্যাকাউন্ট খুললে প্রথম ১ মাস সম্পূর্ণ ফ্রি সেল করুন—নিচের ফরমটি পূরণ করে ১১টি শর্তাবলিতে সম্মতি দিয়ে আবেদন জমা দিন।</p>
+              <div class="apply-hero-badges">
+                <span class="apply-hero-badge">✓ ১ম মাস সম্পূর্ণ ফ্রি (০% ভ্যাট/ট্যাক্স)</span>
+                <span class="apply-hero-badge">✓ নিজস্ব শপ আইডি</span>
+                <span class="apply-hero-badge">✓ Haat Control সেলার অ্যাপ</span>
+                <span class="apply-hero-badge">✓ শুক্রবার সাপ্তাহিক হাট সুবিধা</span>
+              </div>
             </div>
           </div>
 
@@ -1585,7 +1643,15 @@
             <!-- বাম কলাম: আবেদন ফরম -->
             <div class="dash-panel-card">
               <div class="dash-panel-head">
-                <div class="section-teal-title" style="margin:0;">১. ব্যক্তিগত ও দোকানের তথ্য</div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M22 44H98L104 102C104.5 107.5 100.2 112 94.6 112H25.4C19.8 112 15.5 107.5 16 102L22 44Z" fill="#007C6E"/>
+                    <path d="M31 15C31 11.7 33.7 9 37 9H83C86.3 9 89 11.7 89 15V19H31V15Z" fill="#F26F29"/>
+                    <path d="M31 19H89L105 42H15L31 19Z" fill="#F26F29"/>
+                    <text x="60" y="92" text-anchor="middle" fill="#FFFFFF" font-size="37" font-weight="700" font-family="Noto Sans Bengali, sans-serif">হাট</text>
+                  </svg>
+                  <div class="section-teal-title" style="margin:0;">১. ব্যক্তিগত ও দোকানের তথ্য</div>
+                </div>
                 <span class="dash-step-pill">ধাপ ১ / ২</span>
               </div>
 
@@ -1638,19 +1704,20 @@
                 <strong style="color:#E65100;display:block;margin-bottom:4px;">আবেদনের পর কী হবে?</strong>
                 • আবেদন জমা দেওয়ার সাথে সাথে একটি <strong>আবেদন নম্বর (APP-XXXXX)</strong> পাবেন।<br />
                 • হাট কর্তৃপক্ষ আপনার তথ্য যাচাই করে মোবাইল বা ইমেইলে যোগাযোগ করবে।<br />
-                • অনুমোদনের পর <strong>Haat Control</strong> অ্যাপে লগইন করে পণ্য আপলোড ও বিক্রি শুরু করতে পারবেন।
+                • অনুমোদনের পর <strong>Haat Control</strong> অ্যাপে লগইন করে প্রথম ১ মাস ফ্রি বিক্রি শুরু করতে পারবেন।
               </div>
             </div>
 
-            <!-- ডান কলাম: ১০টি শর্তাবলি ও সাবমিট -->
+            <!-- ডান কলাম: ১১টি শর্তাবলি ও সাবমিট -->
             <div class="dash-panel-card">
               <div class="dash-panel-head">
-                <div class="section-teal-title" style="margin:0;">২. বিক্রেতা নীতিমালা ও ১০টি শর্তাবলি</div>
+                <div class="section-teal-title" style="margin:0;">২. বিক্রেতা নীতিমালা ও ১১টি শর্তাবলি</div>
                 <span class="dash-step-pill">ধাপ ২ / ২</span>
               </div>
 
               <div class="terms-full-box">
                 <ol>
+                  <li class="terms-highlight"><strong>নতুন বিক্রেতার জন্য প্রথম ১ মাস সম্পূর্ণ ফ্রি:</strong> নতুন সেলার অ্যাকাউন্ট খুললে প্রথম ১ (এক) মাস সম্পূর্ণ ফ্রি বিক্রি করতে পারবেন—এই সময়ে আপনার কাছ থেকে কোনো ভ্যাট বা ট্যাক্স কিছুই কাটা হবে না। ২য় (দ্বিতীয়) মাস থেকে পণ্যের ক্যাটাগরি অনুযায়ী নির্ধারিত ভ্যাট ও ট্যাক্স প্রযোজ্য হবে।</li>
                   <li><strong>ভেজাল ও নিম্নমানের পণ্য নিষিদ্ধ:</strong> এই প্ল্যাটফর্মে কোনো ভেজাল, মেয়াদোত্তীর্ণ, নকল বা স্বাস্থ্যের জন্য ক্ষতিকর পণ্য বিক্রি করা সম্পূর্ণ নিষিদ্ধ।</li>
                   <li><strong>অবৈধ ও মাদকদ্রব্য নিষিদ্ধ:</strong> বাংলাদেশের প্রচলিত আইনে নিষিদ্ধ কোনো পণ্য, অস্ত্র, চোরাই মালামাল কিংবা যেকোনো ধরনের মাদকদ্রব্য বিক্রি বা প্রচার করা যাবে না।</li>
                   <li><strong>ছবি ও পণ্যের হুবহু মিল:</strong> পণ্যের যে ছবি, সাইজ, রঙ ও বিবরণ দেওয়া হবে, ক্রেতাকে ঠিক সেই মানের ও সেই পণ্যই সরবরাহ করতে হবে। ভালো পণ্যের ছবি দেখিয়ে নিম্নমানের বা ভিন্ন কোনো পণ্য পাঠানো যাবে না।</li>
@@ -1666,7 +1733,7 @@
 
               <label class="agree-check-row">
                 <input id="appAgreeCheck" type="checkbox" onchange="toggleSellerSubmitBtn()" />
-                <span>আমি উপরের সকল তথ্য সঠিক বলে ঘোষণা করছি এবং হাট (Haat)-এর ১০টি শর্তাবলি পড়ে সম্পূর্ণ সম্মতি প্রদান করছি।</span>
+                <span>আমি উপরের সকল তথ্য সঠিক বলে ঘোষণা করছি এবং হাট (Haat)-এর ১১টি শর্তাবলি পড়ে সম্পূর্ণ সম্মতি প্রদান করছি।</span>
               </label>
 
               <button class="btn-apply-unique" id="btnSubmitSellerApp" style="margin-top:14px;padding:13px;font-size:15.5px;" onclick="submitSellerApplicationNow()" disabled>আবেদন জমা দিন</button>
@@ -1682,7 +1749,7 @@
     <div class="photo-viewer-sheet">
       <div class="photo-viewer-top">
         <strong id="photoViewerCounter" style="font-size:15px;">1 / 1</strong>
-        <button class="icon-btn" style="color:#fff;" onclick="closeTopOverlay()">✕</button>
+        <button class="icon-btn" style="color:#fff;" onclick="closeTopOverlay()" aria-label="ছবি ভিউয়ার বন্ধ করুন">✕</button>
       </div>
       <div class="photo-viewer-main">
         <img id="photoViewerImg" src="" alt="Review Photo" />
@@ -1696,7 +1763,7 @@
     <div class="pay-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong style="font-size:17px;color:#1E293B;">মোবাইল ব্যাংকিং পেমেন্ট</strong>
-        <button class="icon-btn" onclick="closeTopOverlay()">✕</button>
+        <button class="icon-btn" onclick="closeTopOverlay()" aria-label="পেমেন্ট পপআপ বন্ধ করুন">✕</button>
       </div>
 
       <div class="pay-bill-banner">
@@ -1733,7 +1800,7 @@
     <div class="overlay-sheet chat-sheet">
       <div class="overlay-header teal-head">
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="icon-btn" onclick="closeTopOverlay()">←</button>
+          <button class="icon-btn" onclick="closeTopOverlay()" aria-label="ডিজিটাল সহকারী বন্ধ করুন">←</button>
           <div>
             <strong style="font-size:16px;display:block;line-height:1.2;">হাট ডিজিটাল সহকারী</strong>
             <span style="font-size:11.5px;color:#E0F2F1;">স্বয়ংক্রিয় সহায়তা • প্রমিত বাংলায়</span>
@@ -2452,7 +2519,6 @@
       };
     }
 
-    // শুধু অ্যাকাউন্ট করা (লগইন) ক্রেতাদের চ্যাটই Haat Control-এর assistant_logs-এ সেভ হবে
     function saveAssistantLog(userMessage, assistantReply, trackingId, reported = false) {
       if (!auth.currentUser) return Promise.resolve(null);
       return addDoc(collection(db, "assistant_logs"), {
@@ -2615,7 +2681,7 @@
     };
 
     window.submitSellerApplicationNow = async function() {
-      if (!document.getElementById("appAgreeCheck").checked) return showToast("আবেদন জমা দেওয়ার আগে ১০টি শর্তাবলিতে টিক দিন");
+      if (!document.getElementById("appAgreeCheck").checked) return showToast("আবেদন জমা দেওয়ার আগে ১১টি শর্তাবলিতে টিক দিন");
 
       const applicantName = (document.getElementById("appName").value || "").trim();
       const shopName = (document.getElementById("appShopName").value || "").trim();
