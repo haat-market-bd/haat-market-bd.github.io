@@ -990,6 +990,16 @@
     .btn-add-cart { flex: 1; background: var(--gold); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .btn-buy-now { flex: 1; background: var(--orange-bright); color: #fff; border: none; border-radius: 10px; padding: 12px 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 
+    /* ==================== ORDER PROCESSING & STOCK LOCK ==================== */
+    @keyframes haatSpin { to { transform: rotate(360deg); } }
+    .order-proc-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(15, 23, 42, 0.56); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .order-proc-backdrop.open { display: flex; }
+    .order-proc-card { width: 100%; max-width: 320px; background: #ffffff; border-radius: 18px; border: 1px solid #E0F2F1; padding: 24px 20px; text-align: center; box-shadow: 0 18px 46px rgba(0, 77, 64, 0.22); }
+    .order-proc-ring-wrap { position: relative; width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 50%; background: #F1F8F6; display: flex; align-items: center; justify-content: center; }
+    .order-proc-ring { position: absolute; inset: 6px; border-radius: 50%; border: 3.5px solid #B2DFDB; border-top-color: var(--teal); animation: haatSpin 0.85s linear infinite; }
+    .order-proc-brand { font-size: 13px; font-weight: 700; line-height: 1; }
+    .btn-add-cart:disabled, .btn-buy-now:disabled, .btn-teal-full:disabled, .btn-orange-pill:disabled, .btn-cart-icon:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 95; display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
     .modal-box { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 20px; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
@@ -1488,7 +1498,7 @@
               <input type="radio" name="payMethod" value="bKash / Nagad" onchange="togglePayNote()" />
               <span>বিকাশ / নগদ (bKash / Nagad)</span>
             </label>
-            <div id="mobilePayNote" style="display:none;font-size:12.5px;color:#AD1457;background:#FCE4EC;padding:8px 10px;border-radius:8px;margin-top:4px;">
+            <div id="mobilePayNote" style="display:none;font-size:12.5px;color:#E66424;background:#FFF8F2;border:1px solid #FFCCBC;padding:8px 10px;border-radius:8px;margin-top:4px;">
               ‘অর্ডার কনফার্ম করুন’ বাটনে চাপ দিলে bKash ও Nagad নম্বর এবং TrxID দেওয়ার পপ-আপ খুলবে।
             </div>
           </div>
@@ -1503,6 +1513,9 @@
             <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;" />
             <div style="display:flex;justify-content:space-between;font-size:16px;">
               <strong>সর্বমোট বিল</strong><strong style="color:var(--orange);" id="billGrandTotal">৳0</strong>
+            </div>
+            <div style="text-align:center;font-size:11.5px;font-weight:700;color:var(--teal);margin-top:8px;">
+              ✓ রিয়েল-টাইম স্টক যাচাই ও নিরাপদ অর্ডার
             </div>
           </div>
         </div>
@@ -1787,9 +1800,9 @@
       <div class="pay-verify-box">
         <div style="font-size:13.5px;font-weight:700;color:#1B5E20;margin-bottom:8px;">পেমেন্ট নিশ্চিত করার তথ্য দিন</div>
         <label class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন (সেন্ডার নম্বর):</label>
-        <input id="paySenderInput" class="field-input" type="tel" placeholder="যেমন: 017XXXXXXXX" />
+        <input id="paySenderInput" class="field-input" type="tel" maxlength="15" placeholder="যেমন: 017XXXXXXXX" />
         <label class="field-label">ট্রানজেকশন আইডি (TrxID):</label>
-        <input id="payTrxIdInput" class="field-input" type="text" placeholder="যেমন: BGH7X9K2M1" style="text-transform:uppercase;" />
+        <input id="payTrxIdInput" class="field-input" type="text" maxlength="24" placeholder="যেমন: BGH7X9K2M1" style="text-transform:uppercase;" />
         <button type="button" id="btnConfirmMobilePay" class="btn-teal-full" onclick="submitMobileBankingOrder()">অর্ডার সম্পন্ন করুন</button>
       </div>
     </div>
@@ -1820,6 +1833,20 @@
     </div>
   </div>
 
+  <!-- ==================== ORDER PROCESSING POPUP ==================== -->
+  <div class="order-proc-backdrop" id="orderProcessingPopup" aria-live="polite" aria-busy="true">
+    <div class="order-proc-card">
+      <div class="order-proc-ring-wrap">
+        <div class="order-proc-ring"></div>
+        <span class="order-proc-brand">
+          <span style="color:#00695C;">হা</span><span style="color:#F57224;">ট</span>
+        </span>
+      </div>
+      <div style="font-size:16px;font-weight:700;color:#00695C;">অর্ডার যাচাই ও নিশ্চিত হচ্ছে...</div>
+      <div style="font-size:12.5px;color:#546E7A;margin-top:6px;">পণ্যের স্টক যাচাই করে আপনার অর্ডার পাঠানো হচ্ছে। অনুগ্রহ করে একটু অপেক্ষা করুন।</div>
+    </div>
+  </div>
+
   <!-- ==================== GENERIC MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box" id="modalBox"></div>
@@ -1835,7 +1862,7 @@
     import {
       getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc,
       updateDoc, deleteDoc, query, where, orderBy, startAt, endAt, startAfter,
-      limit, onSnapshot, serverTimestamp, increment
+      limit, onSnapshot, serverTimestamp, increment, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // ==================== Firebase, Analytics, Cloudinary & Assistant Config ====================
@@ -1989,6 +2016,7 @@
     };
     let selectedMobileProvider = "bKash";
     let pendingOrderCheckoutData = null;
+    let isOrderSubmitting = false;
 
     let myOrders = [];
     let extraTrackedOrders = [];
@@ -2097,6 +2125,7 @@
           const pricing = computeCardPricing(p, navState.priceCtx);
           activeProduct = { ...p, price: pricing.price, regularPrice: pricing.oldPrice, discountPercent: pricing.disc };
           renderProductDetailsContent();
+          applyProductFooterStockUI();
           loadProductReviews(p.id);
         }
       }
@@ -2165,6 +2194,15 @@
       let digits = String(raw || "").replace(/[^0-9]/g, "");
       if (digits.startsWith("880") && digits.length === 13) digits = digits.slice(2);
       return digits;
+    }
+
+    function readNullableStock(data) {
+      if (!data || !Object.prototype.hasOwnProperty.call(data, "stockQuantity")) return null;
+      const val = data.stockQuantity;
+      if (val === null || val === undefined || val === "") return null;
+      const num = Number(String(val).trim());
+      if (!Number.isFinite(num)) return null;
+      return Math.max(0, Math.floor(num));
     }
 
     function optimizeCloudinaryImageUrl(url, width = 420) {
@@ -2303,6 +2341,10 @@
         discountPercent = Math.round(((regularPrice - price) / regularPrice) * 100);
       }
 
+      const stockQuantity = readNullableStock(d);
+      const rawInStock = d.inStock === undefined || d.inStock === null ? true : Boolean(d.inStock);
+      const computedInStock = rawInStock && (stockQuantity === null || stockQuantity > 0);
+
       return {
         id: docSnap.id,
         name: d.name || d.productName || d.title || "পণ্য",
@@ -2332,7 +2374,8 @@
         weeklyHaatDiscount: Number(d.weeklyHaatDiscount || 0),
         specialDiscount: Boolean(d.specialDiscount),
         specialDiscountPercent: Number(d.specialDiscountPercent || 0),
-        inStock: d.inStock === undefined || d.inStock === null ? true : Boolean(d.inStock),
+        stockQuantity,
+        inStock: computedInStock,
         createdAtMs: toMillis(d.createdAt)
       };
     }
@@ -2760,6 +2803,12 @@
     function getSavedStreet() { return localStorage.getItem(STREET_KEY) || ""; }
     function saveStreet(street) { localStorage.setItem(STREET_KEY, String(street || "").trim()); }
 
+    function getCartQtyForProduct(productId) {
+      return getCart()
+        .filter(x => x.productId === productId)
+        .reduce((sum, x) => sum + Number(x.quantity || 1), 0);
+    }
+
     function getItemDeliveryCost(item, customerDivision = "", customerDistrict = "") {
       if (item.freeDelivery) return 0;
       const prodArea = normalizeArea(item.deliveryDivision);
@@ -2820,7 +2869,7 @@
       });
     }
 
-    // ==================== Auto Auth ====================
+    // ==================== Auto Auth (No Web Welcome / Referral Bonus) ====================
     function randomHex(len) {
       const arr = new Uint8Array(Math.ceil(len / 2));
       crypto.getRandomValues(arr);
@@ -2840,9 +2889,28 @@
         user = cred.user;
         setLocalProfile({ auth_email: deviceEmail, auth_pass: devicePass });
       }
-      await setDoc(doc(db, "users", user.uid), {
-        role: "customer", name, phone: cleanPhone, address, updatedAt: serverTimestamp()
-      }, { merge: true });
+      const userRef = doc(db, "users", user.uid);
+      const existingUserSnap = await getDoc(userRef);
+      if (!existingUserSnap.exists()) {
+        await setDoc(userRef, {
+          role: "customer",
+          name,
+          phone: cleanPhone,
+          address,
+          signupPlatform: "web",
+          walletBalance: 0,
+          totalReferrals: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        await updateDoc(userRef, {
+          name,
+          phone: cleanPhone,
+          address,
+          updatedAt: serverTimestamp()
+        });
+      }
       setLocalProfile({ name, phone: cleanPhone, address });
       resetGuestChatCount();
       updateAssistantAccessUI();
@@ -3479,13 +3547,78 @@
       `;
     }
 
+    function applyProductFooterStockUI() {
+      const addBtn = document.querySelector("#productOverlay .btn-add-cart");
+      const buyBtn = document.querySelector("#productOverlay .btn-buy-now");
+      if (!addBtn || !buyBtn || !activeProduct) return;
+
+      const available = activeProduct.inStock && (activeProduct.stockQuantity === null || activeProduct.stockQuantity > 0);
+      addBtn.disabled = !available;
+      buyBtn.disabled = !available;
+      addBtn.textContent = available ? "কার্টে যোগ করুন" : "স্টক শেষ";
+      buyBtn.textContent = available ? "এখনই কিনুন" : "স্টক শেষ";
+    }
+
+    async function syncLatestProductOnDetails(productId, priceCtx = "home") {
+      try {
+        const snap = await getDoc(doc(db, "products", productId));
+        if (!activeProduct || activeProduct.id !== productId) return;
+        if (!snap.exists()) {
+          productMap.delete(productId);
+          allProducts = Array.from(productMap.values()).sort((a, b) => b.createdAtMs - a.createdAtMs);
+          activeProduct.inStock = false;
+          activeProduct.stockQuantity = 0;
+          applyProductFooterStockUI();
+          renderProducts();
+          if (navState.overlays.includes("discountOverlay")) renderDiscountProducts();
+          if (navState.overlays.includes("weeklyHaatOverlay")) renderWeeklyHaatProducts();
+          return;
+        }
+
+        const fresh = normalizeProduct(snap);
+        mergeProductDocs([snap]);
+        const pricing = computeCardPricing(fresh, priceCtx);
+        const deliveryChanged =
+          fresh.deliveryDivision !== activeProduct.deliveryDivision ||
+          fresh.divisionDeliveryCharge !== activeProduct.divisionDeliveryCharge ||
+          fresh.allBangladeshDeliveryCharge !== activeProduct.allBangladeshDeliveryCharge ||
+          fresh.deliveryCharge !== activeProduct.deliveryCharge ||
+          fresh.freeDelivery !== activeProduct.freeDelivery;
+
+        activeProduct = {
+          ...fresh,
+          price: pricing.price,
+          regularPrice: pricing.oldPrice,
+          discountPercent: pricing.disc
+        };
+
+        if (activeProduct.stockQuantity !== null && activeProduct.stockQuantity > 0 && activeQty > activeProduct.stockQuantity) {
+          activeQty = activeProduct.stockQuantity;
+          const span = document.getElementById("pdQtySpan");
+          if (span) span.textContent = activeQty;
+        }
+
+        if (deliveryChanged) {
+          renderProductDetailsContent();
+          loadProductReviews(productId);
+        }
+        applyProductFooterStockUI();
+      } catch {}
+    }
+
     window.quickAddToCart = function(productId, btnEl, priceCtx = "home") {
       const p = allProducts.find(x => x.id === productId);
       if (!p) return;
+      if (!p.inStock || (p.stockQuantity !== null && p.stockQuantity <= 0)) {
+        return showToast("দুঃখিত, পণ্যটির স্টক শেষ হয়ে গেছে।");
+      }
       if (p.sizes.length > 0 || p.colors.length > 0) {
         openProductDetails(productId, priceCtx);
         showToast("অনুগ্রহ করে সাইজ বা কালার বাছাই করুন");
         return;
+      }
+      if (p.stockQuantity !== null && getCartQtyForProduct(p.id) >= p.stockQuantity) {
+        return showToast("এই পণ্যের সর্বোচ্চ উপলব্ধ পরিমাণে পৌঁছেছেন");
       }
       const pricing = computeCardPricing(p, priceCtx);
       addToCartData({
@@ -3515,6 +3648,7 @@
       activeSelectedColor = p.colors[0] || "";
       activeQty = 1;
       renderProductDetailsContent();
+      applyProductFooterStockUI();
       const body = document.getElementById("productDetailsBody");
       if (body) body.scrollTop = 0;
 
@@ -3526,6 +3660,7 @@
       const nextOverlays = navState.overlays.filter(x => x !== "productOverlay");
       nextOverlays.push("productOverlay");
       pushNavState({ overlays: nextOverlays, productId: p.id, priceCtx }, false);
+      syncLatestProductOnDetails(productId, priceCtx);
       loadProductReviews(productId);
     };
 
@@ -3648,17 +3783,32 @@
       if (type === "size") activeSelectedSize = val;
       if (type === "color") activeSelectedColor = val;
       renderProductDetailsContent();
+      applyProductFooterStockUI();
       loadProductReviews(activeProduct.id);
     };
 
     window.changePdQty = function(delta) {
-      activeQty = Math.max(1, activeQty + delta);
-      document.getElementById("pdQtySpan").textContent = activeQty;
+      if (!activeProduct) return;
+      if (delta > 0 && activeProduct.stockQuantity !== null && activeQty >= activeProduct.stockQuantity) {
+        return showToast("এই পণ্যের সর্বোচ্চ উপলব্ধ পরিমাণে পৌঁছেছেন");
+      }
+      activeQty = Math.max(1, Math.min(99, activeQty + delta));
+      const span = document.getElementById("pdQtySpan");
+      if (span) span.textContent = activeQty;
     };
 
     window.addCurrentProductToCart = function(buyNow) {
       const p = activeProduct;
       if (!p) return;
+      if (!p.inStock || (p.stockQuantity !== null && p.stockQuantity <= 0)) {
+        return showToast("দুঃখিত, পণ্যটির স্টক শেষ হয়ে গেছে।");
+      }
+      if (p.stockQuantity !== null) {
+        const existingQty = buyNow ? 0 : getCartQtyForProduct(p.id);
+        if (existingQty + activeQty > p.stockQuantity) {
+          return showToast("এই পণ্যের সর্বোচ্চ উপলব্ধ পরিমাণে পৌঁছেছেন");
+        }
+      }
       const item = {
         productId: p.id, vendorId: p.vendorId, shopName: p.shopName,
         productName: p.name, unit: p.unit, imageUrl: p.imageUrls[0] || "",
@@ -3769,8 +3919,30 @@
       strip.style.display = viewerPhotos.length > 1 ? "flex" : "none";
     };
 
-    window.openReviewModal = function() {
+    window.openReviewModal = async function() {
       if (!auth.currentUser) return showToast("রিভিউ দিতে আগে Account ট্যাবে প্রোফাইল সেভ করুন");
+      if (!activeProduct || !activeProduct.id) return;
+
+      let hasDelivered = myOrders.some(
+        o => o.productId === activeProduct.id && String(o.status || "").toLowerCase() === "delivered"
+      );
+
+      if (!hasDelivered) {
+        try {
+          const snap = await getDocs(query(collection(db, "orders"), where("customerId", "==", auth.currentUser.uid), limit(80)));
+          hasDelivered = snap.docs.some(d => {
+            const od = d.data() || {};
+            return od.productId === activeProduct.id && String(od.status || "").toLowerCase() === "delivered";
+          });
+        } catch {
+          return showToast("ইন্টারনেট চেক করে আবার চেষ্টা করুন");
+        }
+      }
+
+      if (!hasDelivered) {
+        return showToast("পণ্যটি কিনে হাতে পাওয়ার (ডেলিভারি সম্পন্ন) পর রিভিউ দিতে পারবেন।");
+      }
+
       reviewSelectedFiles = [null, null, null];
       reviewPreviewDataUrls = ["", "", ""];
       openModal(`
@@ -3943,6 +4115,12 @@
     window.changeCartQty = function(idx, delta) {
       const items = getCart();
       if (!items[idx]) return;
+      if (delta > 0) {
+        const p = productMap.get(items[idx].productId);
+        if (p && p.stockQuantity !== null && getCartQtyForProduct(p.id) >= p.stockQuantity) {
+          return showToast("এই পণ্যের সর্বোচ্চ উপলব্ধ পরিমাণে পৌঁছেছেন");
+        }
+      }
       items[idx].quantity += delta;
       if (items[idx].quantity <= 0) items.splice(idx, 1);
       saveCart(items);
@@ -3956,7 +4134,7 @@
       renderCart();
     };
 
-    // ==================== CHECKOUT & SEMI-AUTO BKASH/NAGAD POPUP ====================
+    // ==================== CHECKOUT, ATOMIC STOCK & SEMI-AUTO BKASH/NAGAD POPUP ====================
     window.openCheckout = function(mode) {
       checkoutMode = mode;
       if (mode === "cart") checkoutItems = getCart();
@@ -3977,12 +4155,12 @@
     window.onDivisionChanged = function() {
       const div = document.getElementById("checkoutDivisionSelect").value;
       if (div) saveSelectedDivision(div);
-      renderCheckoutBill();
+      updateCheckoutBillTotalsOnly();
     };
 
     window.onDistrictChanged = function() {
       saveSelectedDistrict((document.getElementById("chkDistrict").value || "").trim());
-      renderCheckoutBill();
+      updateCheckoutBillTotalsOnly();
     };
 
     window.togglePayNote = function() {
@@ -3990,15 +4168,37 @@
       document.getElementById("mobilePayNote").style.display = val === "bKash / Nagad" ? "block" : "none";
     };
 
-    function renderCheckoutBill() {
+    function updateCheckoutBillTotalsOnly() {
       const selectedDiv = document.getElementById("checkoutDivisionSelect").value;
       const selectedDist = (document.getElementById("chkDistrict").value || "").trim();
       let totalProd = 0, totalDel = 0;
-      document.getElementById("checkoutItemsContainer").innerHTML = checkoutItems.map(item => {
+
+      checkoutItems.forEach((item, idx) => {
         const pTotal = item.unitPrice * item.quantity;
         const dCost = getItemDeliveryCost(item, selectedDiv, selectedDist);
         totalProd += pTotal;
         totalDel += dCost;
+        const priceEl = document.querySelector(`[data-chk-idx="${idx}"]`);
+        if (priceEl) {
+          priceEl.textContent = `৳${formatPrice(pTotal)} • ${dCost <= 0 ? "ফ্রি ডেলিভারি" : "ডেলিভারি ৳" + formatPrice(dCost)}`;
+        }
+      });
+
+      const grand = totalProd + totalDel;
+      document.getElementById("billProdTotal").textContent = "৳" + formatPrice(totalProd);
+      document.getElementById("billDelTotal").textContent = totalDel <= 0 ? "৳0 (ফ্রি)" : "৳" + formatPrice(totalDel);
+      document.getElementById("billDelTotal").style.color = totalDel <= 0 ? "var(--teal)" : "var(--text)";
+      document.getElementById("billGrandTotal").textContent = "৳" + formatPrice(grand);
+      document.getElementById("checkoutBottomTotal").textContent = "সর্বমোট: ৳" + formatPrice(grand);
+    }
+
+    function renderCheckoutBill() {
+      const selectedDiv = document.getElementById("checkoutDivisionSelect").value;
+      const selectedDist = (document.getElementById("chkDistrict").value || "").trim();
+
+      document.getElementById("checkoutItemsContainer").innerHTML = checkoutItems.map((item, idx) => {
+        const pTotal = item.unitPrice * item.quantity;
+        const dCost = getItemDeliveryCost(item, selectedDiv, selectedDist);
         const meta = [];
         if (item.selectedSize) meta.push("Size: " + item.selectedSize);
         if (item.selectedColor) meta.push("Color: " + item.selectedColor);
@@ -4011,7 +4211,7 @@
               <div style="flex:1;">
                 <div style="font-weight:700;font-size:14.5px;">${escapeHtml(item.productName)}</div>
                 <div style="font-size:12.5px;color:var(--muted);">${escapeHtml(meta.join(" • "))}</div>
-                <div style="font-size:13.5px;font-weight:700;color:var(--orange);margin-top:2px;">
+                <div data-chk-idx="${idx}" style="font-size:13.5px;font-weight:700;color:var(--orange);margin-top:2px;">
                   ৳${formatPrice(pTotal)} • ${dCost <= 0 ? "ফ্রি ডেলিভারি" : "ডেলিভারি ৳" + formatPrice(dCost)}
                 </div>
               </div>
@@ -4020,12 +4220,23 @@
         `;
       }).join("");
 
-      const grand = totalProd + totalDel;
-      document.getElementById("billProdTotal").textContent = "৳" + formatPrice(totalProd);
-      document.getElementById("billDelTotal").textContent = totalDel <= 0 ? "৳0 (ফ্রি)" : "৳" + formatPrice(totalDel);
-      document.getElementById("billDelTotal").style.color = totalDel <= 0 ? "var(--green)" : "var(--text)";
-      document.getElementById("billGrandTotal").textContent = "৳" + formatPrice(grand);
-      document.getElementById("checkoutBottomTotal").textContent = "সর্বমোট: ৳" + formatPrice(grand);
+      updateCheckoutBillTotalsOnly();
+    }
+
+    function isPlaceholderPaymentNumber(num) {
+      const s = String(num || "").trim();
+      if (!s || /x/i.test(s)) return true;
+      return s.replace(/[^0-9]/g, "").length < 10;
+    }
+
+    function showOrderProcessingPopup() {
+      const el = document.getElementById("orderProcessingPopup");
+      if (el) el.classList.add("open");
+    }
+
+    function hideOrderProcessingPopup() {
+      const el = document.getElementById("orderProcessingPopup");
+      if (el) el.classList.remove("open");
     }
 
     window.selectMobilePayProvider = function(provider) {
@@ -4034,28 +4245,39 @@
       const btnNagad = document.getElementById("btnPayTabNagad");
       const instEl = document.getElementById("payInstructionText");
       const numEl = document.getElementById("payReceiverNumberText");
+      const confirmBtn = document.getElementById("btnConfirmMobilePay");
 
       const totalTxt = pendingOrderCheckoutData ? `৳${formatPrice(pendingOrderCheckoutData.grandTotal)}` : "";
-      if (provider === "bKash") {
-        btnBkash.className = "pay-tab-btn active-bkash";
-        btnNagad.className = "pay-tab-btn";
-        instEl.textContent = `নিচের bKash (${paymentConfig.bkashType || "Personal"}) নম্বরে ${totalTxt} Send Money করুন:`;
-        numEl.textContent = paymentConfig.bkashNumber || "নম্বর সেট করা হয়নি";
+      const isBkash = provider === "bKash";
+      const receiverNum = isBkash ? paymentConfig.bkashNumber : paymentConfig.nagadNumber;
+      const accType = isBkash ? (paymentConfig.bkashType || "Personal") : (paymentConfig.nagadType || "Personal");
+      const actionWord = accType.toLowerCase() === "merchant" ? "Payment" : "Send Money";
+      const ready = !isPlaceholderPaymentNumber(receiverNum);
+
+      btnBkash.className = isBkash ? "pay-tab-btn active-bkash" : "pay-tab-btn";
+      btnNagad.className = !isBkash ? "pay-tab-btn active-nagad" : "pay-tab-btn";
+
+      if (ready) {
+        instEl.textContent = `নিচের ${provider} (${accType}) নম্বরে ${totalTxt} ${actionWord} করুন:`;
+        numEl.textContent = receiverNum;
+        numEl.style.color = "#0F172A";
+        if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = "অর্ডার সম্পন্ন করুন"; }
       } else {
-        btnBkash.className = "pay-tab-btn";
-        btnNagad.className = "pay-tab-btn active-nagad";
-        instEl.textContent = `নিচের Nagad (${paymentConfig.nagadType || "Personal"}) নম্বরে ${totalTxt} Send Money করুন:`;
-        numEl.textContent = paymentConfig.nagadNumber || "নম্বর সেট করা হয়নি";
+        instEl.textContent = `${provider} পেমেন্ট নম্বর এখনো সেট করা হয়নি। অন্য মাধ্যম অথবা Cash on Delivery বেছে নিন।`;
+        numEl.textContent = "নম্বর সেট করা হয়নি";
+        numEl.style.color = "#E66424";
+        if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = `${provider} এখনো চালু হয়নি`; }
       }
     };
 
     window.copyReceiverPayNumber = function() {
       const num = selectedMobileProvider === "bKash" ? paymentConfig.bkashNumber : paymentConfig.nagadNumber;
-      if (!num) return showToast("পেমেন্ট নম্বর এখনো সেট করা হয়নি");
+      if (isPlaceholderPaymentNumber(num)) return showToast("পেমেন্ট নম্বর এখনো সেট করা হয়নি");
       copyText(num);
     };
 
     window.placeOrderNow = async function() {
+      if (isOrderSubmitting) return;
       const selectedDiv = ensureCityLabel(document.getElementById("checkoutDivisionSelect").value);
       const custName = document.getElementById("chkName").value.trim();
       const custPhone = document.getElementById("chkPhone").value.trim();
@@ -4097,7 +4319,7 @@
 
       await executeOrderPlacement({
         paymentMethod: "Cash on Delivery",
-        paymentProvider: "",
+        paymentProvider: "COD",
         paymentSenderNumber: "",
         paymentReceiverNumber: "",
         paymentTrxId: "",
@@ -4106,20 +4328,21 @@
     };
 
     window.submitMobileBankingOrder = async function() {
+      if (isOrderSubmitting) return;
       const senderNum = normalizePhone(document.getElementById("paySenderInput").value || "");
-      const trxId = (document.getElementById("payTrxIdInput").value || "").trim().toUpperCase();
+      const trxId = (document.getElementById("payTrxIdInput").value || "").replace(/\s+/g, "").toUpperCase();
       const receiverNum = selectedMobileProvider === "bKash" ? paymentConfig.bkashNumber : paymentConfig.nagadNumber;
 
-      if (!receiverNum) return showToast("বর্তমানে এই পেমেন্ট নম্বরটি সক্রিয় নেই");
-      if (senderNum.length < 10) return showToast("যে নম্বর থেকে টাকা পাঠিয়েছেন সেই সঠিক নম্বরটি লিখুন");
-      if (trxId.length < 4) return showToast("সঠিক ট্রানজেকশন আইডি (TrxID) লিখুন");
+      if (isPlaceholderPaymentNumber(receiverNum)) return showToast("বর্তমানে এই পেমেন্ট নম্বরটি সক্রিয় নেই");
+      if (senderNum.length < 10) return showToast("যে নম্বর থেকে টাকা পাঠিয়েছেন সেই ১১ ডিজিটের নম্বরটি লিখুন");
+      if (trxId.length < 6) return showToast("সঠিক ট্রানজেকশন আইডি (TrxID) লিখুন");
 
       const btn = document.getElementById("btnConfirmMobilePay");
       btn.disabled = true;
       btn.textContent = "অর্ডার সম্পন্ন হচ্ছে...";
       try {
         await executeOrderPlacement({
-          paymentMethod: selectedMobileProvider,
+          paymentMethod: `${selectedMobileProvider} | ${senderNum} | TrxID: ${trxId}`,
           paymentProvider: selectedMobileProvider,
           paymentSenderNumber: senderNum,
           paymentReceiverNumber: receiverNum,
@@ -4127,23 +4350,30 @@
           paymentStatus: "pending_verification"
         });
       } finally {
-        btn.disabled = false;
-        btn.textContent = "অর্ডার সম্পন্ন করুন";
+        if (navState.overlays.includes("mobilePayOverlay")) {
+          selectMobilePayProvider(selectedMobileProvider);
+        } else {
+          btn.disabled = false;
+          btn.textContent = "অর্ডার সম্পন্ন করুন";
+        }
       }
     };
 
     async function executeOrderPlacement(payMeta) {
-      if (!pendingOrderCheckoutData) return;
+      if (!pendingOrderCheckoutData || isOrderSubmitting) return;
       const { selectedDiv, custName, custPhone, custDistrict, custThana, formattedAddr } = pendingOrderCheckoutData;
 
       const btn = document.getElementById("btnConfirmOrder");
+      isOrderSubmitting = true;
       btn.disabled = true;
       btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
+      showOrderProcessingPopup();
 
       try {
         const acc = await autoCreateOrUpdateAccount(custName, custPhone, formattedAddr);
         const trackingIds = [];
         let orderTotalValue = 0;
+        const preparedOrders = [];
 
         for (const item of checkoutItems) {
           const prodTotal = item.unitPrice * item.quantity;
@@ -4153,9 +4383,11 @@
           const sellerCode = generateSellerCode(item.vendorId);
           const random5 = 10000 + Math.floor(Math.random() * 90000);
           const trackingId = `${sellerCode}-${random5}`;
+          trackingIds.push(trackingId);
 
-          await addDoc(collection(db, "orders"), {
-            trackingId, sellerCode,
+          preparedOrders.push({
+            trackingId,
+            sellerCode,
             vendorId: item.vendorId || "",
             shopName: item.shopName || "দোকান",
             productId: item.productId || "",
@@ -4165,13 +4397,16 @@
             selectedColor: item.selectedColor || "",
             unit: item.unit || "পিস",
             unitPrice: item.unitPrice,
-            quantity: item.quantity,
+            quantity: Math.max(1, Number(item.quantity || 1)),
             productTotal: prodTotal,
             deliveryDivision: selectedDiv,
             deliveryDistrict: custDistrict,
             deliveryThana: custThana,
             deliveryCharge: delCharge,
             totalAmount: grandTotal,
+            walletDiscount: 0,
+            payableAmount: grandTotal,
+            orderPlatform: "web",
             customerId: acc.uid,
             customerName: acc.name,
             customerPhone: acc.phone,
@@ -4185,16 +4420,91 @@
             status: "pending",
             createdAt: serverTimestamp()
           });
-          trackingIds.push(trackingId);
         }
+
+        const updatedStockResults = [];
+
+        await runTransaction(db, async (transaction) => {
+          // ১. একই পণ্যের একাধিক ভ্যারিয়েন্ট থাকলে মোট পরিমাণ একসাথে যোগ করা
+          const requiredByProduct = new Map();
+          const nameByProduct = new Map();
+          preparedOrders.forEach(ord => {
+            if (!ord.productId) return;
+            requiredByProduct.set(ord.productId, (requiredByProduct.get(ord.productId) || 0) + ord.quantity);
+            if (!nameByProduct.has(ord.productId)) nameByProduct.set(ord.productId, ord.productName);
+          });
+
+          // ২. সব Read আগে (Firestore Transaction নিয়ম)
+          const prodRefMap = new Map();
+          const currentStockMap = new Map();
+          for (const [pId, totalReqQty] of requiredByProduct.entries()) {
+            const pName = nameByProduct.get(pId) || "পণ্য";
+            const pRef = doc(db, "products", pId);
+            const pSnap = await transaction.get(pRef);
+            prodRefMap.set(pId, pRef);
+
+            if (pSnap.exists()) {
+              const pData = pSnap.data() || {};
+              const stockQty = readNullableStock(pData);
+              if (pData.inStock === false || (stockQty !== null && stockQty <= 0)) {
+                const err = new Error(`দুঃখিত, "${pName}"-এর স্টক শেষ হয়ে গেছে।`);
+                err.isUserFriendly = true;
+                throw err;
+              }
+              if (stockQty !== null && stockQty < totalReqQty) {
+                const err = new Error(`দুঃখিত, "${pName}"-এর পর্যাপ্ত স্টক নেই।`);
+                err.isUserFriendly = true;
+                throw err;
+              }
+              if (stockQty !== null) {
+                currentStockMap.set(pId, stockQty);
+              }
+            }
+          }
+
+          // ৩. সব Write এখন
+          preparedOrders.forEach(ord => {
+            const orderRef = doc(collection(db, "orders"));
+            transaction.set(orderRef, ord);
+          });
+
+          for (const [pId, stockQty] of currentStockMap.entries()) {
+            const pRef = prodRefMap.get(pId);
+            const totalReqQty = requiredByProduct.get(pId) || 0;
+            const nextStock = Math.max(0, stockQty - totalReqQty);
+            transaction.update(pRef, {
+              stockQuantity: nextStock,
+              inStock: nextStock > 0
+            });
+            updatedStockResults.push({ pId, nextStock });
+          }
+        });
+
+        // লোকাল প্রোডাক্ট লিস্ট তাৎক্ষণিক আপডেট
+        updatedStockResults.forEach(({ pId, nextStock }) => {
+          if (nextStock <= 0) {
+            productMap.delete(pId);
+          } else if (productMap.has(pId)) {
+            const p = productMap.get(pId);
+            p.stockQuantity = nextStock;
+            p.inStock = true;
+            productMap.set(pId, p);
+          }
+        });
+        allProducts = Array.from(productMap.values()).sort((a, b) => b.createdAtMs - a.createdAtMs);
+        renderProducts();
+        if (navState.overlays.includes("discountOverlay")) renderDiscountProducts();
+        if (navState.overlays.includes("weeklyHaatOverlay")) renderWeeklyHaatProducts();
 
         sendAnalyticsEvent("purchase", { currency: "BDT", value: orderTotalValue, transaction_id: trackingIds.join(",") });
 
         if (checkoutMode === "cart") saveCart([]);
         const joined = trackingIds.join(", ");
         const payConfirmLine = payMeta.paymentTrxId
-          ? `<div style="font-size:12.5px;color:#1B5E20;margin-top:4px;">💳 ${escapeHtml(payMeta.paymentProvider)} • TrxID: <strong>${escapeHtml(payMeta.paymentTrxId)}</strong></div>`
+          ? `<div style="font-size:12.5px;color:#00695C;margin-top:4px;">💳 ${escapeHtml(payMeta.paymentProvider)} • TrxID: <strong>${escapeHtml(payMeta.paymentTrxId)}</strong></div>`
           : "";
+
+        hideOrderProcessingPopup();
 
         document.getElementById("modalBox").innerHTML = `
           <div class="modal-title" style="color:var(--green);">✅ অর্ডার সফল হয়েছে!</div>
@@ -4211,8 +4521,11 @@
         `;
         pushNavState({ overlays: [], modal: true }, true);
       } catch (e) {
-        showToast("অর্ডার পাঠাতে সমস্যা হয়েছে: " + e.message);
+        hideOrderProcessingPopup();
+        const msg = e && e.message ? e.message : "ইন্টারনেট চেক করে আবার চেষ্টা করুন।";
+        showToast(e && e.isUserFriendly ? msg : ("অর্ডার পাঠাতে সমস্যা হয়েছে: " + msg));
       } finally {
+        isOrderSubmitting = false;
         btn.disabled = false;
         btn.textContent = "অর্ডার কনফার্ম করুন";
       }
